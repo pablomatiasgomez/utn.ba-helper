@@ -27,7 +27,7 @@
     margin: 10px 0;
 }
 
-.utnba-helper .plan-tracking a > .dependency-tooltip {
+.utnba-helper .plan-tracking .dependency-info > .dependency-tooltip {
     text-shadow: none;
     white-space: nowrap;
     position: relative;
@@ -48,13 +48,19 @@
     box-shadow: 0 8px 8px -5px #a0a0a0;
 }
 
-.utnba-helper .plan-tracking a > .dependency-tooltip {
+.utnba-helper .plan-tracking .dependency-info > .dependency-tooltip {
     text-decoration: none;
     position: absolute;
     margin-left: 0.6rem;
 }
 
-.utnba-helper .plan-tracking a:hover > .dependency-tooltip {
+.utnba-helper .plan-tracking .dependency-info {
+    cursor: help;
+}
+
+/* Shown on hover, and on keyboard focus (the span has tabindex="0") */
+.utnba-helper .plan-tracking .dependency-info:hover > .dependency-tooltip,
+.utnba-helper .plan-tracking .dependency-info:focus > .dependency-tooltip {
     display: inline;
     text-decoration: none;
 }
