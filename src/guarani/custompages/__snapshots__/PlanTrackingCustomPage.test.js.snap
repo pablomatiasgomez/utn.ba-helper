@@ -1,0 +1,363 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`PlanTrackingCustomPage renders the page 1`] = `
+"<h3>Plan O95A</h3><div><table><tbody><tr><td>Peso académico (hasta CL2026)</td><td><b>18 <small>(11*4 - 5*4 - 3*2)</small> <sup>a</sup></b></td></tr><tr><td>Peso académico (desde CL2027)</td><td><b>-8 <small>(11*4 - 7*3 - 19*1 - 17*1 + 5*1)</small> <sup>b</sup></b></td></tr><tr><td>Cantidad de materias aprobadas</td><td><b>4</b></td></tr><tr><td>Cantidad de finales desaprobados</td><td><b>2</b></td></tr><tr><td>Promedio de notas ponderadas<sup>c</sup> con desaprobados</td><td><b>5.75</b></td></tr><tr><td>Promedio de notas ponderadas<sup>c</sup> sin desaprobados</td><td><b>7</b></td></tr><tr><td>Promedio de notas originales<sup>c</sup> con desaprobados</td><td><b>5.75</b></td></tr><tr><td>Promedio de notas originales<sup>c</sup> sin desaprobados</td><td><b>7</b></td></tr></tbody></table>
+				<div class="grades-summary-notes">
+					<div class="footnote"><sup>a</sup> Peso académico (hasta CL2026): Materias Aprobadas * 11 - años de carrera * 5 - finales desaprobados * 3</div>
+					<div class="footnote">
+						<sup>b</sup> Peso académico (desde CL2027): 11 * MAp_total - 7 * FAd_total - 19 * FAu_ciclo - 17 * MAb_ciclo + 5 * MR_ciclo.<br>
+						Calculado según <a href="https://drive.google.com/file/d/1JgPpygNPqBlHwwuYtwX7a7Qq0oWrKwXs/view" target="_blank">resolución 2902/25</a>, considerando ciclo lectivo 2025 como "último ciclo", donde:
+						<ul>
+							<li><b>MAp_total</b>: cantidad total de materias aprobadas (con final, promocionadas o acreditadas) desde el inicio de la actividad académica.</li>
+							<li><b>FAd_total</b>: cantidad de finales adeudados desde el inicio de la actividad académica.</li>
+							<li><b>FAu_ciclo</b>: cantidad de finales ausentes en el último ciclo lectivo (se inscribe a una mesa de final, no se presenta y no se da de baja durante el período de preinscripción del turno).</li>
+							<li><b>MAb_ciclo</b>: cantidad de materias abandonadas en el último ciclo lectivo. Se considera abandonada cuando no se presentó al menos a 1 de las instancias (inicial o recuperatorios) de cada evaluación prevista por la cátedra.</li>
+							<li><b>MR_ciclo</b>: cantidad de materias regularizadas en el último ciclo lectivo.</li>
+						</ul>
+					</div>
+					<div class="footnote"><sup>c</sup> La nota ponderada es calculada por el "UTN.BA Helper" según <a href="https://www.frba.utn.edu.ar/wp-content/uploads/2019/09/ordenanza_1549.pdf" target="_blank">Ordenanza Nº 1549</a>.</div>
+				</div></div><hr><div>
+			<table class="plan-tracking">
+				<tbody>
+					<tr><th>Nivel 1</th><th>Nivel 2</th><th>Nivel 5</th></tr>
+					<tr><td>
+					
+					
+					<div class="course level-1 " style="background-color:#55bb55;color:#000000">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								<s>Firmada [950220] Ingeniería Civil I</s>
+							</span>
+						</span>
+						<div class="text-small">[950220]  - Aprobada</div>
+						<div class="text-medium">Ingeniería Civil I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950220" target="_blank">↗</a></div>
+					</div>
+					
+					
+					<div class="course level-1 " style="background-color:#55bb55;color:#000000">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								<s>Firmada [950605] Física I</s>
+							</span>
+						</span>
+						<div class="text-small">[950605]  - Aprobada</div>
+						<div class="text-medium">Física I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950605" target="_blank">↗</a></div>
+					</div>
+					
+					
+					<div class="course level-1 " style="background-color:#55bb55;color:#000000">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								<s>Firmada [950701] Álgebra y Geometría Analítica</s>
+							</span>
+						</span>
+						<div class="text-small">[950701]  - Aprobada</div>
+						<div class="text-medium">Álgebra y Geometría Analítica<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950701" target="_blank">↗</a></div>
+					</div>
+					
+					
+					<div class="course level-1 " style="background-color:#55bb55;color:#000000">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								<s>Firmada [951604] Ingeniería y Sociedad</s>
+							</span>
+						</span>
+						<div class="text-small">[951604]  - Aprobada</div>
+						<div class="text-medium">Ingeniería y Sociedad<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951604" target="_blank">↗</a></div>
+					</div>
+					
+					
+					<div class="course level-1 " style="background-color:#ff8c42;color:#000000">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								Firmada [950299] Fundamentos de Informática
+							</span>
+						</span>
+						<div class="text-small">[950299]  - Cursando</div>
+						<div class="text-medium">Fundamentos de Informática<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950299" target="_blank">↗</a></div>
+					</div>
+					
+					
+					<div class="course level-1 " style="background-color:#ffcc00;color:#000000">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								<s>Firmada [950702] Análisis Matemático I</s>
+							</span>
+						</span>
+						<div class="text-small">[950702]  - Puede rendir final</div>
+						<div class="text-medium">Análisis Matemático I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950702" target="_blank">↗</a></div>
+					</div>
+					
+					
+					<div class="course level-1 " style="background-color:#ffcc00;color:#000000">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								<s>Firmada [951407] Química General</s>
+							</span>
+						</span>
+						<div class="text-small">[951407]  - Puede rendir final (vencida)</div>
+						<div class="text-medium">Química General<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951407" target="_blank">↗</a></div>
+					</div>
+					
+					
+					<div class="course level-1 " style="background-color:#5555bb;color:#f1f1f1">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								Firmada [951601] Sistemas de Representación
+							</span>
+						</span>
+						<div class="text-small">[951601]  - Puede cursar</div>
+						<div class="text-medium">Sistemas de Representación<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951601" target="_blank">↗</a></div>
+					</div></td><td>
+					
+					
+					<div class="course level-2 " style="background-color:#ffcc00;color:#000000">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								<s>Firmada [950701] Álgebra y Geometría Analítica</s><br><s>Firmada [950702] Análisis Matemático I</s>
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								<s>Firmada [950703] Análisis Matemático II</s><br><s>Aprobada [950701] Álgebra y Geometría Analítica</s><br>Aprobada [950702] Análisis Matemático I
+							</span>
+						</span>
+						<div class="text-small">[950703]  - Firmada</div>
+						<div class="text-medium">Análisis Matemático II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950703" target="_blank">↗</a></div>
+					</div>
+					
+					
+					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								<s>Firmada [950605] Física I</s><br><s>Firmada [950701] Álgebra y Geometría Analítica</s><br><s>Firmada [950702] Análisis Matemático I</s>
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								Firmada [950221] Estabilidad<br><s>Aprobada [950605] Física I</s><br><s>Aprobada [950701] Álgebra y Geometría Analítica</s><br>Aprobada [950702] Análisis Matemático I
+							</span>
+						</span>
+						<div class="text-small">[950221]  - Puede cursar</div>
+						<div class="text-medium">Estabilidad<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950221" target="_blank">↗</a></div>
+					</div>
+					
+					
+					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								<s>Firmada [950220] Ingeniería Civil I</s><br><s>Firmada [950605] Física I</s>
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								Firmada [950222] Ingeniería Civil II<br><s>Aprobada [950220] Ingeniería Civil I</s><br><s>Aprobada [950605] Física I</s>
+							</span>
+						</span>
+						<div class="text-small">[950222]  - Puede cursar</div>
+						<div class="text-medium">Ingeniería Civil II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950222" target="_blank">↗</a></div>
+					</div>
+					
+					
+					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								<s>Firmada [950605] Física I</s><br><s>Firmada [951407] Química General</s>
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								Firmada [950297] Tecnología de los Materiales<br><s>Aprobada [950605] Física I</s><br>Aprobada [951407] Química General
+							</span>
+						</span>
+						<div class="text-small">[950297]  - Puede cursar</div>
+						<div class="text-medium">Tecnología de los Materiales<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950297" target="_blank">↗</a></div>
+					</div>
+					
+					
+					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								<s>Firmada [950605] Física I</s><br><s>Firmada [950702] Análisis Matemático I</s>
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								Firmada [950606] Física II<br><s>Aprobada [950605] Física I</s><br>Aprobada [950702] Análisis Matemático I
+							</span>
+						</span>
+						<div class="text-small">[950606]  - Puede cursar</div>
+						<div class="text-medium">Física II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950606" target="_blank">↗</a></div>
+					</div>
+					
+					
+					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								<s>Firmada [950701] Álgebra y Geometría Analítica</s><br><s>Firmada [950702] Análisis Matemático I</s>
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								Firmada [950704] Probabilidad y Estadística<br><s>Aprobada [950701] Álgebra y Geometría Analítica</s><br>Aprobada [950702] Análisis Matemático I
+							</span>
+						</span>
+						<div class="text-small">[950704]  - Puede cursar</div>
+						<div class="text-medium">Probabilidad y Estadística<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950704" target="_blank">↗</a></div>
+					</div>
+					
+					
+					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								Firmada [951602] Inglés Técnico Nivel I
+							</span>
+						</span>
+						<div class="text-small">[951602]  - Puede cursar</div>
+						<div class="text-medium">Inglés Técnico Nivel I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951602" target="_blank">↗</a></div>
+					</div></td><td>
+					
+					
+					<div class="course level-5 " style="background-color:#7e7e7e;color:#000000">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								Firmada [950226] <br>Firmada [950229] <br>Aprobada [950224] <br>Aprobada [950227] <br>Aprobada [950244] <br>Aprobada [950262] 
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								Firmada [950231] Análisis Estructural II<br>Aprobada [950226] <br>Aprobada [950229] 
+							</span>
+						</span>
+						<div class="text-small">[950231] </div>
+						<div class="text-medium">Análisis Estructural II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950231" target="_blank">↗</a></div>
+					</div>
+					
+					
+					<div class="course level-5 " style="background-color:#7e7e7e;color:#000000">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								Firmada [950229] <br>Firmada [950247] <br>Firmada [950293] <br>Firmada [950294] <br>Firmada [950296] <br>Firmada [950309] <br>Aprobada [950222] Ingeniería Civil II<br>Aprobada [950224] <br>Aprobada [950225] <br>Aprobada [950227] <br>Aprobada [951603] 
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								Firmada [950234] Organización y Conducción de Obras<br>Aprobada [950229] <br>Aprobada [950247] <br>Aprobada [950293] <br>Aprobada [950294] <br>Aprobada [950296] <br>Aprobada [950298] <br>Aprobada [950309] 
+							</span>
+						</span>
+						<div class="text-small">[950234] </div>
+						<div class="text-medium">Organización y Conducción de Obras<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950234" target="_blank">↗</a></div>
+					</div>
+					<hr><div>Electivas:</div>
+					<a href="#" class="show-electives" data-level="5">&gt; Mostrar todas</a>
+					<div class="course level-5 hidden" style="background-color:#7e7e7e;color:#000000">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								Firmada [950224] <br><s>Firmada [950703] Análisis Matemático II</s><br>Aprobada [950221] Estabilidad<br><s>Aprobada [950701] Álgebra y Geometría Analítica</s><br>Aprobada [950702] Análisis Matemático I
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								Firmada [950238] Elasticidad y Plasticidad<br>Aprobada [950224] <br>Aprobada [950703] Análisis Matemático II
+							</span>
+						</span>
+						<div class="text-small">[950238] </div>
+						<div class="text-medium">Elasticidad y Plasticidad<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950238" target="_blank">↗</a></div>
+					</div>
+					
+					
+					<div class="course level-5 hidden" style="background-color:#7e7e7e;color:#000000">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								Firmada [950290] <br>Aprobada [950225] <br>Aprobada [950227] <br>Aprobada [950230] <br>Aprobada [950244] 
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								Firmada [950241] Construcción de Carreteras<br>Aprobada [950290] 
+							</span>
+						</span>
+						<div class="text-small">[950241] </div>
+						<div class="text-medium">Construcción de Carreteras<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950241" target="_blank">↗</a></div>
+					</div>
+					
+					
+					<div class="course level-5 hidden" style="background-color:#7e7e7e;color:#000000">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								Firmada [950229] <br>Firmada [950230] <br>Aprobada [950225] 
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								Firmada [950248] Geología Aplicada<br>Aprobada [950229] <br>Aprobada [950230] 
+							</span>
+						</span>
+						<div class="text-small">[950248] </div>
+						<div class="text-medium">Geología Aplicada<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950248" target="_blank">↗</a></div>
+					</div>
+					
+					
+					<div class="course level-5 hidden" style="background-color:#7e7e7e;color:#000000">
+						<span class="dependency-info" tabindex="0" style="float: right;">
+							<i class="icon-info-sign"></i>
+							<span class="dependency-tooltip">
+								<u>Para cursar</u>:<br>
+								Firmada [950229] <br>Firmada [950244] <br>Aprobada [950227] 
+								<br><br>
+								<u>Para rendir final</u>:<br>
+								Firmada [950249] Prefabricación<br>Aprobada [950229] <br>Aprobada [950244] 
+							</span>
+						</span>
+						<div class="text-small">[950249] </div>
+						<div class="text-medium">Prefabricación<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950249" target="_blank">↗</a></div>
+					</div></td></tr>
+				</tbody>
+			</table>
+		</div>"
+`;

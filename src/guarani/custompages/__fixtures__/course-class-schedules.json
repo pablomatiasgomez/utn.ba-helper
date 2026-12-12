@@ -1,0 +1,131 @@
+[
+	{
+		"year": 2026,
+		"quarter": "A",
+		"classCode": "O4052",
+		"courseCode": "950226",
+		"branch": "CAMPUS",
+		"schedules": [
+			{
+				"day": "FRIDAY",
+				"shift": "NIGHT",
+				"firstHour": 1,
+				"lastHour": 5
+			}
+		]
+	},
+	{
+		"year": 2025,
+		"quarter": "A",
+		"classCode": "O4052",
+		"courseCode": "950226",
+		"branch": "CAMPUS",
+		"schedules": [
+			{
+				"day": "FRIDAY",
+				"shift": "NIGHT",
+				"firstHour": 1,
+				"lastHour": 5
+			}
+		],
+		"professors": [
+			{
+				"name": "DOCENTE ANONIMO B",
+				"kind": "DOCENTE",
+				"role": "ADJUNTO",
+				"overallScore": 89.98
+			},
+			{
+				"name": "DOCENTE ANONIMO C",
+				"kind": "DOCENTE",
+				"role": "ADJUNTO",
+				"overallScore": 96.64
+			},
+			{
+				"name": "DOCENTE ANONIMO D",
+				"kind": "AUXILIAR",
+				"role": "JEFE DE TP",
+				"overallScore": 90.69
+			}
+		]
+	},
+	{
+		"year": 2025,
+		"quarter": "A",
+		"classCode": "O4051",
+		"courseCode": "950226",
+		"branch": "CAMPUS",
+		"schedules": [
+			{
+				"day": "TUESDAY",
+				"shift": "NIGHT",
+				"firstHour": 0,
+				"lastHour": 4
+			}
+		],
+		"professors": [
+			{
+				"name": "DOCENTE ANONIMO E",
+				"kind": "DOCENTE",
+				"role": "ADJUNTO",
+				"overallScore": 94.86
+			},
+			{
+				"name": "DOCENTE ANONIMO F",
+				"kind": "AUXILIAR",
+				"role": "JEFE DE TP",
+				"overallScore": 95.72
+			}
+		]
+	},
+	{
+		"year": 2024,
+		"quarter": "A",
+		"classCode": "O4052",
+		"courseCode": "950226",
+		"branch": "CAMPUS",
+		"schedules": [
+			{
+				"day": "FRIDAY",
+				"shift": "NIGHT",
+				"firstHour": 1,
+				"lastHour": 5
+			}
+		],
+		"professors": [
+			{
+				"name": "DOCENTE ANONIMO B",
+				"kind": "DOCENTE",
+				"role": "ADJUNTO",
+				"overallScore": 89.98
+			},
+			{
+				"name": "DOCENTE ANONIMO D",
+				"kind": "AUXILIAR",
+				"role": "JEFE DE TP",
+				"overallScore": 90.69
+			}
+		]
+	},
+	{
+		"year": 2024,
+		"quarter": "A",
+		"classCode": "O4051",
+		"courseCode": "950226",
+		"branch": null,
+		"schedules": null,
+		"professors": [
+			{
+				"name": "DOCENTE ANONIMO E",
+				"kind": "DOCENTE",
+				"role": "ADJUNTO",
+				"overallScore": 94.86
+			},
+			{
+				"name": "DOCENTE ANONIMO F",
+				"kind": "AUXILIAR",
+				"role": "JEFE DE TP"
+			}
+		]
+	}
+]

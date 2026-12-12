@@ -1,0 +1,87 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ProfessorsSearchCustomPage renders only the search box when no professor is selected 1`] = `"<div class="search-section"><span>Buscar docente: </span><input type="text" placeholder="Minimo 3 caracteres..."><a href="#" class="btn btn-info btn-small">Buscar</a><hr></div><div style="display: none;"><h2>Resultados de busqueda</h2><table><tbody></tbody></table><hr></div><div></div><div></div><div></div>"`;
+
+exports[`ProfessorsSearchCustomPage renders the classes and surveys of the professor in the url 1`] = `
+"<div class="search-section"><span>Buscar docente: </span><input type="text" placeholder="Minimo 3 caracteres..."><a href="#" class="btn btn-info btn-small">Buscar</a><hr></div><div style="display: none;"><h2>Resultados de busqueda</h2><table><tbody></tbody></table><hr></div><div><h2 class="professor-title">Resultados para DOCENTE ANONIMO A</h2><hr></div><div style="">
+			<h3>Cursos en los que estuvo presente en los últimos 3 años (incluyendo el actual)</h3>
+			<table>
+				<tbody>
+					<tr><th colspan="2">Cuatr.</th><th>Materia</th><th>Curso</th><th>Anexo</th><th>Horario</th><th>Profesores</th></tr>
+					<tr>
+				<td>2026</td>
+				<td>A</td>
+				<td><a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=072528" target="_blank">Planificacion y Control de la Produccion</a></td>
+				<td>I4054</td>
+				<td>CAMPUS</td>
+				<td>Viernes (Noche) 18:15hs a 21:30hs</td>
+				<td><ul class="no-margin"><li style="font-size: 13px">DOCENTE ANONIMO I (ADJUNTO)</li><li style="font-size: 11px">DOCENTE ANONIMO A (JEFE DE TP)</li></ul></td>
+			</tr><tr>
+				<td>2026</td>
+				<td>A</td>
+				<td><a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=072528" target="_blank">Planificacion y Control de la Produccion</a></td>
+				<td>I4051</td>
+				<td>CAMPUS</td>
+				<td>Martes (Noche) 19:00hs a 22:15hs</td>
+				<td><ul class="no-margin"><li style="font-size: 13px">DOCENTE ANONIMO J (ADJUNTO)</li><li style="font-size: 13px">DOCENTE ANONIMO A (ADJUNTO)</li></ul></td>
+			</tr><tr>
+				<td>2025</td>
+				<td>A</td>
+				<td><a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=072528" target="_blank">Planificacion y Control de la Produccion</a></td>
+				<td>I4055</td>
+				<td>CAMPUS</td>
+				<td>Lunes (Noche) 19:00hs a 22:15hs</td>
+				<td><ul class="no-margin"><li style="font-size: 13px">DOCENTE ANONIMO A (ADJUNTO)</li><li style="font-size: 11px">DOCENTE ANONIMO K (AYUDANTE 1RA)</li></ul></td>
+			</tr><tr>
+				<td>2025</td>
+				<td>A</td>
+				<td><a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=072528" target="_blank">Planificacion y Control de la Produccion</a></td>
+				<td>I4054</td>
+				<td>CAMPUS</td>
+				<td>Viernes (Noche) 18:15hs a 21:30hs</td>
+				<td><ul class="no-margin"><li style="font-size: 13px">DOCENTE ANONIMO I (ADJUNTO)</li><li style="font-size: 11px">DOCENTE ANONIMO A (JEFE DE TP)</li></ul></td>
+			</tr>
+				</tbody>
+			</table>
+		<hr></div><div style=""><h3>Encuesta de tipo DOCENTE</h3><div class="historical-score-chart"><canvas></canvas></div>
+				<h4>Puntajes</h4>
+				<div class="overall-score">General: <span style="border: 1px solid grey; background-color: rgba(25, 177, 53, 1)">83.84</span></div>
+				<table class="percentage-questions">
+					<tbody>
+						<tr><th>Pregunta</th><th>Promedio</th><th>Muestra</th></tr>
+						<tr><td>¿Asiste regularmente a clases?</td><td style="background-color: rgba(25, 177, 53, 1)">89.59</td><td>122</td></tr><tr><td>¿Cumple con las fechas establecidas en el Calendario Académico?</td><td style="background-color: rgba(25, 177, 53, 1)">90.25</td><td>120</td></tr><tr><td>¿Da a conocer la forma de evaluación que se va a aplicar en la asignatura?</td><td style="background-color: rgba(25, 177, 53, 1)">82.93</td><td>116</td></tr>
+					</tbody>
+				</table>
+			
+				<h4>Comentarios</h4>
+				<table class="text-questions">
+					<tbody>
+						<tr><th>Mencione las características del docente que ayudaron en su aprendizaje</th><th>Realice las observaciones y aclaraciones que crea convenientes sobre las puntuaciones asignadas</th><th>Mencione los aspectos del proceso de enseñanza que deberían mejorarse</th></tr>
+						
+					<tr><td class="group-key" colspan="3">2023 A - Planificacion y Control de la Produccion (072528)</td></tr>
+					<tr><td style="color: #19B135"><i>"Explica muy claro"</i><hr><i>"Responde todas las consultas"</i></td><td style="color: #000000"><i>"Sin comentarios"</i></td><td style="color: #D51C26"><i>"Podría dar más ejemplos"</i><hr><i>"&lt;b&gt;no es html&lt;/b&gt; &amp; &lt;img src=x onerror="alert(1)"&gt;"</i></td></tr>
+				
+					</tbody>
+				</table>
+			<hr><h3>Encuesta de tipo AUXILIAR</h3><div class="historical-score-chart"><canvas></canvas></div>
+				<h4>Puntajes</h4>
+				<div class="overall-score">General: <span style="border: 1px solid grey; background-color: rgba(25, 177, 53, 1)">82.73</span></div>
+				<table class="percentage-questions">
+					<tbody>
+						<tr><th>Pregunta</th><th>Promedio</th><th>Muestra</th></tr>
+						<tr><td>Al momento de realizar los trabajos prácticos ¿Tiene la preparación previa adecuada?</td><td style="background-color: rgba(25, 177, 53, 1)">80.23</td><td>64</td></tr><tr><td>En caso de corresponder: ¿Promueve el trabajo en equipo?</td><td style="background-color: rgba(25, 177, 53, 1)">81.69</td><td>62</td></tr><tr><td>La resolución de trabajos prácticos y/o experiencias de laboratorio ¿Permitió comprender mejor la materia?</td><td style="background-color: rgba(244, 210, 36, 1)">79.54</td><td>65</td></tr>
+					</tbody>
+				</table>
+			
+				<h4>Comentarios</h4>
+				<table class="text-questions">
+					<tbody>
+						<tr><th>Mencione las características del auxiliar docente que ayudaron en su aprendizaje</th><th>Mencione los aspectos del proceso de enseñanza referidos a los trabajos prácticos del aula, que pueden mejorarse.</th></tr>
+						
+					<tr><td class="group-key" colspan="2">2023 A - Planificacion y Control de la Produccion (072528)</td></tr>
+					<tr><td style="color: #19B135"><i>"Explica muy claro"</i><hr><i>"Responde todas las consultas"</i></td><td style="color: #D51C26"><i>"Podría dar más ejemplos"</i><hr><i>"&lt;b&gt;no es html&lt;/b&gt; &amp; &lt;img src=x onerror="alert(1)"&gt;"</i></td></tr>
+				
+					</tbody>
+				</table>
+			<hr></div>"
+`;

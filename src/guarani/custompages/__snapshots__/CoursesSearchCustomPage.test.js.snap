@@ -1,0 +1,68 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`CoursesSearchCustomPage renders only the search box when no course is selected 1`] = `"<div class="search-section"><span>Buscar por nombre o código de materia: </span><input type="text" placeholder="Minimo 3 caracteres..."><a href="#" class="btn btn-info btn-small">Buscar</a><hr></div><div style="display: none;"><h2>Resultados de busqueda</h2><table><tbody></tbody></table><hr></div><div style="display: none;"><h2>Resultados para </h2><table><tbody></tbody></table><hr></div>"`;
+
+exports[`CoursesSearchCustomPage renders the classes of the course in the url 1`] = `
+"<div class="search-section"><span>Buscar por nombre o código de materia: </span><input type="text" placeholder="Minimo 3 caracteres..."><a href="#" class="btn btn-info btn-small">Buscar</a><hr></div><div style="display: none;"><h2>Resultados de busqueda</h2><table><tbody></tbody></table><hr></div><div style=""><h2>Resultados para 950226</h2><table><tbody>
+				<tr><th colspan="2">Cuatr.</th><th>Curso</th><th>Anexo</th><th>Horario</th><th>Profesores</th></tr>
+				<tr class="">
+					<td>2026</td>
+					<td>A</td>
+					<td>O4052</td>
+					<td>CAMPUS</td>
+					<td>Viernes (Noche) 19:00hs a 23:00hs</td>
+					<td><ul class="no-margin"></ul></td>
+				</tr><tr class="top-border">
+					<td>2025</td>
+					<td>A</td>
+					<td>O4052</td>
+					<td>CAMPUS</td>
+					<td>Viernes (Noche) 19:00hs a 23:00hs</td>
+					<td><ul class="no-margin"><li style="font-size: 13px">
+		<span style="border: 1px solid grey; background-color: rgba(25, 177, 53, 1)">89.98</span>
+		<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20docentes&amp;professorName=DOCENTE%20ANONIMO%20B" target="_blank">DOCENTE ANONIMO B</a> (ADJUNTO)
+	</li><li style="font-size: 13px">
+		<span style="border: 1px solid grey; background-color: rgba(25, 177, 53, 1)">96.64</span>
+		<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20docentes&amp;professorName=DOCENTE%20ANONIMO%20C" target="_blank">DOCENTE ANONIMO C</a> (ADJUNTO)
+	</li><li style="font-size: 11px">
+		<span style="border: 1px solid grey; background-color: rgba(25, 177, 53, 1)">90.69</span>
+		<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20docentes&amp;professorName=DOCENTE%20ANONIMO%20D" target="_blank">DOCENTE ANONIMO D</a> (JEFE DE TP)
+	</li></ul></td>
+				</tr><tr class="">
+					<td>2025</td>
+					<td>A</td>
+					<td>O4051</td>
+					<td>CAMPUS</td>
+					<td>Martes (Noche) 18:15hs a 22:15hs</td>
+					<td><ul class="no-margin"><li style="font-size: 13px">
+		<span style="border: 1px solid grey; background-color: rgba(25, 177, 53, 1)">94.86</span>
+		<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20docentes&amp;professorName=DOCENTE%20ANONIMO%20E" target="_blank">DOCENTE ANONIMO E</a> (ADJUNTO)
+	</li><li style="font-size: 11px">
+		<span style="border: 1px solid grey; background-color: rgba(25, 177, 53, 1)">95.72</span>
+		<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20docentes&amp;professorName=DOCENTE%20ANONIMO%20F" target="_blank">DOCENTE ANONIMO F</a> (JEFE DE TP)
+	</li></ul></td>
+				</tr><tr class="top-border">
+					<td>2024</td>
+					<td>A</td>
+					<td>O4052</td>
+					<td>CAMPUS</td>
+					<td>Viernes (Noche) 19:00hs a 23:00hs</td>
+					<td><ul class="no-margin"><li style="font-size: 13px">
+		<span style="border: 1px solid grey; background-color: rgba(25, 177, 53, 1)">89.98</span>
+		<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20docentes&amp;professorName=DOCENTE%20ANONIMO%20B" target="_blank">DOCENTE ANONIMO B</a> (ADJUNTO)
+	</li><li style="font-size: 11px">
+		<span style="border: 1px solid grey; background-color: rgba(25, 177, 53, 1)">90.69</span>
+		<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20docentes&amp;professorName=DOCENTE%20ANONIMO%20D" target="_blank">DOCENTE ANONIMO D</a> (JEFE DE TP)
+	</li></ul></td>
+				</tr><tr class="">
+					<td>2024</td>
+					<td>A</td>
+					<td>O4051</td>
+					<td>-</td>
+					<td>-</td>
+					<td><ul class="no-margin"><li style="font-size: 13px">
+		<span style="border: 1px solid grey; background-color: rgba(25, 177, 53, 1)">94.86</span>
+		<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20docentes&amp;professorName=DOCENTE%20ANONIMO%20E" target="_blank">DOCENTE ANONIMO E</a> (ADJUNTO)
+	</li><li style="font-size: 11px">DOCENTE ANONIMO F (JEFE DE TP)</li></ul></td>
+				</tr><tr style="display: none;"><td colspan="6"><a href="#">Ver mas resultados...</a></td></tr></tbody></table><hr></div>"
+`;
