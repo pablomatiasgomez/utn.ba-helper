@@ -55,7 +55,6 @@ export class DataCollector {
 			},
 		];
 
-		let shouldSaveLastTimeCollected = false;
 		let methodsToRun = collectMethods.filter(collectMethod => {
 			// Never collected or min time has passed.
 			return !lastTimeCollected[collectMethod.key] || Date.now() - lastTimeCollected[collectMethod.key] > collectMethod.minTime;
@@ -70,12 +69,8 @@ export class DataCollector {
 				span.fail();
 				throw e;
 			}
-			// If at least one collect method is executed, we need to save the last time collected info to the store.
-			shouldSaveLastTimeCollected = true;
+			// Saved after each successful collection, so that if a later one fails, the ones that succeeded are not collected again.
 			lastTimeCollected[collectMethod.key] = Date.now();
-		}
-
-		if (shouldSaveLastTimeCollected) {
 			await this.#store.saveLastTimeCollected(hashedStudentId, lastTimeCollected);
 		}
 	}
