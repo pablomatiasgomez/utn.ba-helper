@@ -80,10 +80,7 @@ import {InscripcionAExamenesPage} from './pages/InscripcionAExamenesPage.js';
 
 		handleCurrentPage();
 
-		// Subscribe to ajax page changes (some of these events are created in the foreground script)
+		// Subscribe to ajax page changes (these events are dispatched by foreground.js, which runs in the page's MAIN world)
 		window.addEventListener("locationchange", handleCurrentPage);
-
-		// Append the foreground script that will subscribe to all the needed events.
-		utils.runAsync('injectForeground', () => utils.injectScript("guarani/foreground.js", true));
 	});
 })();

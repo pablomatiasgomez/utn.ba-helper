@@ -10,20 +10,6 @@ export class Utils {
 		this.#apiConnector = apiConnector;
 	}
 
-	injectScript(filePath, removeAfterLoad = false) {
-		return new Promise((resolve, reject) => {
-			let script = document.createElement('script');
-			script.type = 'text/javascript';
-			script.src = chrome.runtime.getURL(filePath);
-			script.onload = () => {
-				if (removeAfterLoad) script.remove();
-				resolve();
-			};
-			script.onerror = () => reject(new Error(`Failed to load script: ${filePath}`));
-			document.head.appendChild(script);
-		});
-	}
-
 	/**
 	 * Wraps a function that is triggered from an async event, and handles errors by logging them to the api.
 	 */
