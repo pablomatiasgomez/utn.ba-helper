@@ -101,14 +101,26 @@ describe('DataCollector', () => {
 			expect(apiConnector.postCourses).toHaveBeenCalledTimes(1);
 		});
 
-		it('throws and does not save any collection time when a collection fails', async () => {
-			// Note that the class schedules were already posted, but they will be collected again next time.
+		it('throws when a collection fails, keeping the collection times of the ones that succeeded', async () => {
 			pagesDataParser.getStudentPlanCourses.mockRejectedValue(new Error("Guaraní failure"));
 
 			await expect(dataCollector.collectBackgroundDataIfNeeded()).rejects.toThrow("Guaraní failure");
 
 			expect(apiConnector.postClassSchedules).toHaveBeenCalledTimes(1);
-			expect(await store.readLastTimeCollected(HASHED_STUDENT_ID)).toEqual({});
+			expect(await store.readLastTimeCollected(HASHED_STUDENT_ID)).toEqual({schedules: now});
+		});
+
+		it('only retries the collections that failed', async () => {
+			pagesDataParser.getStudentPlanCourses.mockRejectedValueOnce(new Error("Guaraní failure"));
+			await expect(dataCollector.collectBackgroundDataIfNeeded()).rejects.toThrow("Guaraní failure");
+			jest.clearAllMocks();
+
+			now += 1000;
+			await dataCollector.collectBackgroundDataIfNeeded();
+
+			expect(apiConnector.postClassSchedules).not.toHaveBeenCalled();
+			expect(apiConnector.postCourses).toHaveBeenCalledTimes(1);
+			expect(await store.readLastTimeCollected(HASHED_STUDENT_ID)).toEqual({schedules: now - 1000, planCourses: now});
 		});
 	});
 
