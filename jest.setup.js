@@ -30,6 +30,12 @@ class FakeStorageArea {
 		}
 	}
 
+	async remove(keys) {
+		for (let key of (Array.isArray(keys) ? keys : [keys])) {
+			delete this.#data[key];
+		}
+	}
+
 	clear() {
 		this.#data = {};
 	}

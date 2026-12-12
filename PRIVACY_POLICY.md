@@ -4,7 +4,7 @@
 
 # Política de Privacidad - UTN.BA Helper (Español)
 
-**Última actualización:** Enero 2026
+**Última actualización:** Diciembre 2026
 
 ## Introducción
 
@@ -58,9 +58,9 @@ Los datos recopilados se utilizan para:
 
 ### Almacenamiento Local (en tu dispositivo)
 
-- **Chrome Storage:** Almacenamos tu identificador hasheado y preferencias localmente usando `chrome.storage.sync`.
-- **Local Storage del navegador:** Guardamos marcas de tiempo de la última recopilación de datos para evitar envíos
-  duplicados.
+- **Chrome Storage:** Almacenamos tu identificador hasheado y las marcas de tiempo de la última recopilación de datos
+  (para evitar envíos duplicados) localmente usando `chrome.storage.local`. Estos datos no se sincronizan con tu cuenta
+  de Google ni son accesibles por las páginas web.
 
 ### Almacenamiento en Servidor
 
@@ -123,7 +123,7 @@ Si tienes preguntas sobre esta política de privacidad o sobre el manejo de tus 
 
 # Privacy Policy - UTN.BA Helper (English)
 
-**Last updated:** January 2026
+**Last updated:** December 2026
 
 ## Introduction
 
@@ -177,8 +177,9 @@ Collected data is used to:
 
 ### Local Storage (on your device)
 
-- **Chrome Storage:** We store your hashed identifier and preferences locally using `chrome.storage.sync`.
-- **Browser Local Storage:** We save timestamps of the last data collection to avoid duplicate submissions.
+- **Chrome Storage:** We store your hashed identifier and the timestamps of the last data collection (to avoid duplicate
+  submissions) locally using `chrome.storage.local`. This data is not synced to your Google account and is not accessible
+  to web pages.
 
 ### Server Storage
 

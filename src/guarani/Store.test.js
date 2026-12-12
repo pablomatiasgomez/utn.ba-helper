@@ -12,10 +12,19 @@ describe('Store', () => {
 			expect(await store.readHashedStudentIdFromStore()).toBeUndefined();
 		});
 
-		it('reads what was saved, from the sync storage', async () => {
+		it('reads what was saved, from the local storage', async () => {
 			await store.saveHashedStudentIdToStore(-123456);
 			expect(await store.readHashedStudentIdFromStore()).toBe(-123456);
-			expect(await chrome.storage.sync.get("UtnBaHelper.HashedStudentId")).toEqual({"UtnBaHelper.HashedStudentId": -123456});
+			expect(await chrome.storage.local.get("UtnBaHelper.HashedStudentId")).toEqual({"UtnBaHelper.HashedStudentId": -123456});
+		});
+
+		it('removes the legacy key from the sync storage when saving, without migrating it', async () => {
+			await chrome.storage.sync.set({"UtnBaHelper.HashedStudentId": -111});
+			expect(await store.readHashedStudentIdFromStore()).toBeUndefined();
+
+			await store.saveHashedStudentIdToStore(-123456);
+			expect(await chrome.storage.sync.get(null)).toEqual({});
+			expect(await store.readHashedStudentIdFromStore()).toBe(-123456);
 		});
 	});
 
