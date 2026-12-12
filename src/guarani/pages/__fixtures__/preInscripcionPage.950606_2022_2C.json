@@ -1,0 +1,299 @@
+{
+	"cod": "1",
+	"cont": "    <div id='insc_alternativas' aria-live='polite' class=\"pagelet\">    \t\t\t<h2 id=\"titulo\">Preinscripción para Física II</h2>\n\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\n<div class=\"inscripcion-alternativa\">\n    <h4>Horarios para alternativa 1</h4>\n    <form id=\"form-inscripcion-alternativa\" class=\"form-horizontal centrado\" method=\"post\" action=\"https://guarani.frba.utn.edu.ar/autogestion/grado/cursada/inscribir_alternativa\">\n\n                            <input type=\"hidden\" name=\"__csrf\" value=\"CSRF\" class=\"btn btn-primary\"  />\n\n\n                <input type=\"hidden\" value=\"1\" name=\"alternativa\">\n\n                <input type=\"hidden\" value=\"ACTIVIDAD\" name=\"actividad\">\n\n        <select id=\"comision\" name=\"comision\" style=\"width: 85%\">\n            <option disabled selected value=\"nopar0\">Seleccionar una comision</option>\n                            <option value=\"4e52be9f76339f0941716afdf7a1a715904879e2\"\n                        >\n                    Sede Campus | Mi(m) 08:30 a 12:30, Vi(m) 08:30 a 12:30 | 2022 2do Cuatrimestre\n                </option>\n                            <option value=\"e67c7554db4ae4830347840c18df949982b2d757\"\n                        >\n                    Sede Campus | Ma(m) 08:30 a 12:30, Ju(m) 08:30 a 12:30 | 2022 2do Cuatrimestre\n                </option>\n                            <option value=\"5d32d939f714dc3f2118ca4951e1592bc4b26063\"\n                        >\n                    Virtual | Lu(m) 08:30 a 12:30, Ju(m) 08:30 a 12:30 | 2022 2do Cuatrimestre\n                </option>\n                            <option value=\"d7b744ba49101e9fd7fc23a7694ead887b25915b\"\n                        >\n                    Virtual | Lu(m) 08:30 a 12:30, Mi(m) 08:30 a 12:30 | 2022 2do Cuatrimestre\n                </option>\n                            <option value=\"46b9c2275c3f340e73132bfebc286d7ebbebe256\"\n                        >\n                    Virtual | Ma(t) 14:15 a 18:15, Ju(t) 14:15 a 18:15 | 2022 2do Cuatrimestre\n                </option>\n                            <option value=\"8ea0ce47f24e4e44bb454a9335b1bb1e8ebefacb\"\n                        >\n                    Sede Campus | Lu(t) 14:15 a 18:15, Mi(t) 14:15 a 18:15 | 2022 2do Cuatrimestre\n                </option>\n                            <option value=\"fd3366a6ff0746b296b7df209d2230a540e1b2f1\"\n                        >\n                    Virtual | Ma(t) 14:15 a 18:15, Ju(t) 14:15 a 18:15 | 2022 2do Cuatrimestre\n                </option>\n                            <option value=\"68d77b4c1e4a85df77b8b5c729aeb02c175846c4\"\n                        >\n                    Sede Campus | Ma(n) 19:00 a 23:00, Ju(n) 19:00 a 23:00 | 2022 2do Cuatrimestre\n                </option>\n                            <option value=\"d258a2cd5e0e9b83696f357aa1de13b5182ea133\"\n                        >\n                    Virtual | Lu(n) 19:00 a 23:00, Ju(n) 19:00 a 23:00 | 2022 2do Cuatrimestre\n                </option>\n                            <option value=\"b5ce017c068d02038d1d8ec02aa000689a4a743a\"\n                        >\n                    Virtual | Mi(n) 19:00 a 23:00, Vi(n) 19:00 a 23:00 | 2022 2do Cuatrimestre\n                </option>\n                            <option value=\"5263f11b959f0cc95c6d6d2ed7b6a4f30a19ff9e\"\n                        >\n                    Sede Campus | Ma(n) 19:00 a 23:00, Vi(n) 19:00 a 23:00 | 2022 2do Cuatrimestre\n                </option>\n                            <option value=\"07aa6b9b464e60fa493413115aae73b641986a43\"\n                        >\n                    Virtual | Lu(n) 19:00 a 23:00, Mi(n) 19:00 a 23:00 | 2022 2do Cuatrimestre\n                </option>\n                    </select>\n\n    <button id=\"btn-inscribir\" type=\"submit\" data-toggle=\"tooltip\"\n            data-placement=\"bottom\"\n    >\n        Guardar\n    </button>\n\n    </form>\n</div>\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\n\t\n\t<hr style=\"border-top: 1px solid #c0c0c0\">\n\n    </div>",
+	"agenda": {
+		"comisiones": {
+			"4e52be9f76339f0941716afdf7a1a715904879e2": {
+				"comision": "44674",
+				"comision_nombre": "Z2521",
+				"periodo": "35656",
+				"periodo_nombre": "Grado Segundo Cuatrimestre 2022",
+				"actividad_nombre": "Física II",
+				"actividad_codigo": "950606",
+				"actividad": "2619",
+				"ubicacion_nombre": "Sede Campus",
+				"ubicacion": "2",
+				"horario": "Mie 08:30 a 12:30 - Vie 08:30 a 12:30",
+				"horas_catedra": [
+					{
+						"dia_semana": "Miercoles",
+						"hora_catedra_inicio": "2",
+						"hora_catedra_fin": "6"
+					},
+					{
+						"dia_semana": "Viernes",
+						"hora_catedra_inicio": "2",
+						"hora_catedra_fin": "6"
+					}
+				]
+			},
+			"e67c7554db4ae4830347840c18df949982b2d757": {
+				"comision": "44678",
+				"comision_nombre": "Z2522",
+				"periodo": "35656",
+				"periodo_nombre": "Grado Segundo Cuatrimestre 2022",
+				"actividad_nombre": "Física II",
+				"actividad_codigo": "950606",
+				"actividad": "2619",
+				"ubicacion_nombre": "Sede Campus",
+				"ubicacion": "2",
+				"horario": "Mar 08:30 a 12:30 - Jue 08:30 a 12:30",
+				"horas_catedra": [
+					{
+						"dia_semana": "Martes",
+						"hora_catedra_inicio": "2",
+						"hora_catedra_fin": "6"
+					},
+					{
+						"dia_semana": "Jueves",
+						"hora_catedra_inicio": "2",
+						"hora_catedra_fin": "6"
+					}
+				]
+			},
+			"5d32d939f714dc3f2118ca4951e1592bc4b26063": {
+				"comision": "44683",
+				"comision_nombre": "Z2523",
+				"periodo": "35656",
+				"periodo_nombre": "Grado Segundo Cuatrimestre 2022",
+				"actividad_nombre": "Física II",
+				"actividad_codigo": "950606",
+				"actividad": "2619",
+				"ubicacion_nombre": "Virtual",
+				"ubicacion": "10",
+				"horario": "Lun 08:30 a 12:30 - Jue 08:30 a 12:30",
+				"horas_catedra": [
+					{
+						"dia_semana": "Lunes",
+						"hora_catedra_inicio": "2",
+						"hora_catedra_fin": "6"
+					},
+					{
+						"dia_semana": "Jueves",
+						"hora_catedra_inicio": "2",
+						"hora_catedra_fin": "6"
+					}
+				]
+			},
+			"d7b744ba49101e9fd7fc23a7694ead887b25915b": {
+				"comision": "44684",
+				"comision_nombre": "Z2524",
+				"periodo": "35656",
+				"periodo_nombre": "Grado Segundo Cuatrimestre 2022",
+				"actividad_nombre": "Física II",
+				"actividad_codigo": "950606",
+				"actividad": "2619",
+				"ubicacion_nombre": "Virtual",
+				"ubicacion": "10",
+				"horario": "Lun 08:30 a 12:30 - Mie 08:30 a 12:30",
+				"horas_catedra": [
+					{
+						"dia_semana": "Lunes",
+						"hora_catedra_inicio": "2",
+						"hora_catedra_fin": "6"
+					},
+					{
+						"dia_semana": "Miercoles",
+						"hora_catedra_inicio": "2",
+						"hora_catedra_fin": "6"
+					}
+				]
+			},
+			"46b9c2275c3f340e73132bfebc286d7ebbebe256": {
+				"comision": "44685",
+				"comision_nombre": "Z2541",
+				"periodo": "35656",
+				"periodo_nombre": "Grado Segundo Cuatrimestre 2022",
+				"actividad_nombre": "Física II",
+				"actividad_codigo": "950606",
+				"actividad": "2619",
+				"ubicacion_nombre": "Virtual",
+				"ubicacion": "10",
+				"horario": "Mar 14:15 a 18:15 - Jue 14:15 a 18:15",
+				"horas_catedra": [
+					{
+						"dia_semana": "Martes",
+						"hora_catedra_inicio": "9",
+						"hora_catedra_fin": "13"
+					},
+					{
+						"dia_semana": "Jueves",
+						"hora_catedra_inicio": "9",
+						"hora_catedra_fin": "13"
+					}
+				]
+			},
+			"8ea0ce47f24e4e44bb454a9335b1bb1e8ebefacb": {
+				"comision": "44686",
+				"comision_nombre": "Z2542",
+				"periodo": "35656",
+				"periodo_nombre": "Grado Segundo Cuatrimestre 2022",
+				"actividad_nombre": "Física II",
+				"actividad_codigo": "950606",
+				"actividad": "2619",
+				"ubicacion_nombre": "Sede Campus",
+				"ubicacion": "2",
+				"horario": "Lun 14:15 a 18:15 - Mie 14:15 a 18:15",
+				"horas_catedra": [
+					{
+						"dia_semana": "Lunes",
+						"hora_catedra_inicio": "9",
+						"hora_catedra_fin": "13"
+					},
+					{
+						"dia_semana": "Miercoles",
+						"hora_catedra_inicio": "9",
+						"hora_catedra_fin": "13"
+					}
+				]
+			},
+			"fd3366a6ff0746b296b7df209d2230a540e1b2f1": {
+				"comision": "44687",
+				"comision_nombre": "Z2599",
+				"periodo": "35656",
+				"periodo_nombre": "Grado Segundo Cuatrimestre 2022",
+				"actividad_nombre": "Física II",
+				"actividad_codigo": "950606",
+				"actividad": "2619",
+				"ubicacion_nombre": "Virtual",
+				"ubicacion": "10",
+				"horario": "Mar 14:15 a 18:15 - Jue 14:15 a 18:15",
+				"horas_catedra": [
+					{
+						"dia_semana": "Martes",
+						"hora_catedra_inicio": "9",
+						"hora_catedra_fin": "13"
+					},
+					{
+						"dia_semana": "Jueves",
+						"hora_catedra_inicio": "9",
+						"hora_catedra_fin": "13"
+					}
+				]
+			},
+			"68d77b4c1e4a85df77b8b5c729aeb02c175846c4": {
+				"comision": "44688",
+				"comision_nombre": "Z2571",
+				"periodo": "35656",
+				"periodo_nombre": "Grado Segundo Cuatrimestre 2022",
+				"actividad_nombre": "Física II",
+				"actividad_codigo": "950606",
+				"actividad": "2619",
+				"ubicacion_nombre": "Sede Campus",
+				"ubicacion": "2",
+				"horario": "Mar 19:00 a 23:00 - Jue 19:00 a 23:00",
+				"horas_catedra": [
+					{
+						"dia_semana": "Martes",
+						"hora_catedra_inicio": "16",
+						"hora_catedra_fin": "20"
+					},
+					{
+						"dia_semana": "Jueves",
+						"hora_catedra_inicio": "16",
+						"hora_catedra_fin": "20"
+					}
+				]
+			},
+			"d258a2cd5e0e9b83696f357aa1de13b5182ea133": {
+				"comision": "44689",
+				"comision_nombre": "Z2572",
+				"periodo": "35656",
+				"periodo_nombre": "Grado Segundo Cuatrimestre 2022",
+				"actividad_nombre": "Física II",
+				"actividad_codigo": "950606",
+				"actividad": "2619",
+				"ubicacion_nombre": "Virtual",
+				"ubicacion": "10",
+				"horario": "Lun 19:00 a 23:00 - Jue 19:00 a 23:00",
+				"horas_catedra": [
+					{
+						"dia_semana": "Lunes",
+						"hora_catedra_inicio": "16",
+						"hora_catedra_fin": "20"
+					},
+					{
+						"dia_semana": "Jueves",
+						"hora_catedra_inicio": "16",
+						"hora_catedra_fin": "20"
+					}
+				]
+			},
+			"b5ce017c068d02038d1d8ec02aa000689a4a743a": {
+				"comision": "44690",
+				"comision_nombre": "Z2573",
+				"periodo": "35656",
+				"periodo_nombre": "Grado Segundo Cuatrimestre 2022",
+				"actividad_nombre": "Física II",
+				"actividad_codigo": "950606",
+				"actividad": "2619",
+				"ubicacion_nombre": "Virtual",
+				"ubicacion": "10",
+				"horario": "Mie 19:00 a 23:00 - Vie 19:00 a 23:00",
+				"horas_catedra": [
+					{
+						"dia_semana": "Miercoles",
+						"hora_catedra_inicio": "16",
+						"hora_catedra_fin": "20"
+					},
+					{
+						"dia_semana": "Viernes",
+						"hora_catedra_inicio": "16",
+						"hora_catedra_fin": "20"
+					}
+				]
+			},
+			"5263f11b959f0cc95c6d6d2ed7b6a4f30a19ff9e": {
+				"comision": "44691",
+				"comision_nombre": "Z2574",
+				"periodo": "35656",
+				"periodo_nombre": "Grado Segundo Cuatrimestre 2022",
+				"actividad_nombre": "Física II",
+				"actividad_codigo": "950606",
+				"actividad": "2619",
+				"ubicacion_nombre": "Sede Campus",
+				"ubicacion": "2",
+				"horario": "Mar 19:00 a 23:00 - Vie 19:00 a 23:00",
+				"horas_catedra": [
+					{
+						"dia_semana": "Martes",
+						"hora_catedra_inicio": "16",
+						"hora_catedra_fin": "20"
+					},
+					{
+						"dia_semana": "Viernes",
+						"hora_catedra_inicio": "16",
+						"hora_catedra_fin": "20"
+					}
+				]
+			},
+			"07aa6b9b464e60fa493413115aae73b641986a43": {
+				"comision": "44692",
+				"comision_nombre": "Z2575",
+				"periodo": "35656",
+				"periodo_nombre": "Grado Segundo Cuatrimestre 2022",
+				"actividad_nombre": "Física II",
+				"actividad_codigo": "950606",
+				"actividad": "2619",
+				"ubicacion_nombre": "Virtual",
+				"ubicacion": "10",
+				"horario": "Lun 19:00 a 23:00 - Mie 19:00 a 23:00",
+				"horas_catedra": [
+					{
+						"dia_semana": "Lunes",
+						"hora_catedra_inicio": "16",
+						"hora_catedra_fin": "20"
+					},
+					{
+						"dia_semana": "Miercoles",
+						"hora_catedra_inicio": "16",
+						"hora_catedra_fin": "20"
+					}
+				]
+			}
+		},
+		"cursadas": [],
+		"alternativas": []
+	},
+	"alternativa": "1"
+}

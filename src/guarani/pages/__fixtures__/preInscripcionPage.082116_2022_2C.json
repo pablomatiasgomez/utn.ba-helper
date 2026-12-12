@@ -1,0 +1,68 @@
+{
+	"cod": "1",
+	"cont": "    <div id='insc_alternativas' aria-live='polite' class=\"pagelet\">    \t\t\t<h2 id=\"titulo\">Preinscripción para Ciberseguridad</h2>\n\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\n<div class=\"inscripcion-alternativa\">\n    <h4>Horarios para alternativa 1</h4>\n    <form id=\"form-inscripcion-alternativa\" class=\"form-horizontal centrado\" method=\"post\" action=\"https://guarani.frba.utn.edu.ar/autogestion/grado/cursada/inscribir_alternativa\">\n\n                            <input type=\"hidden\" name=\"__csrf\" value=\"CSRF\" class=\"btn btn-primary\"  />\n\n\n                <input type=\"hidden\" value=\"1\" name=\"alternativa\">\n\n                <input type=\"hidden\" value=\"ACTIVIDAD\" name=\"actividad\">\n\n        <select id=\"comision\" name=\"comision\" style=\"width: 85%\">\n            <option disabled selected value=\"nopar0\">Seleccionar una comision</option>\n                            <option value=\"8bc43b5acd073020d9fd411a20f94ccdf3a3880c\"\n                        >\n                    Virtual | Sa(m) 09:15 a 12:30 | 2022 2do Cuatrimestre\n                </option>\n                            <option value=\"cd903fadd52edcfd4dfc4154151ee667b64b92cc\"\n                        >\n                    Virtual | Ju(n) 19:00 a 22:15 | 2022 2do Cuatrimestre\n                </option>\n                            <option value=\"a41d552a8332d12b45aaadc57c28698cba236e16\"\n                        >\n                    Virtual | Lu(n) 19:00 a 22:15 | 2022 2do Cuatrimestre\n                </option>\n                    </select>\n\n    <button id=\"btn-inscribir\" type=\"submit\" data-toggle=\"tooltip\"\n            data-placement=\"bottom\"\n    >\n        Guardar\n    </button>\n\n    </form>\n</div>\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\n\t\n\t<hr style=\"border-top: 1px solid #c0c0c0\">\n\n    </div>",
+	"agenda": {
+		"comisiones": {
+			"8bc43b5acd073020d9fd411a20f94ccdf3a3880c": {
+				"comision": "44622",
+				"comision_nombre": "K3511",
+				"periodo": "35656",
+				"periodo_nombre": "Grado Segundo Cuatrimestre 2022",
+				"actividad_nombre": "Ciberseguridad",
+				"actividad_codigo": "082116",
+				"actividad": "5489",
+				"ubicacion_nombre": "Virtual",
+				"ubicacion": "10",
+				"horario": "Sab 09:15 a 12:30",
+				"horas_catedra": [
+					{
+						"dia_semana": "Sabado",
+						"hora_catedra_inicio": "3",
+						"hora_catedra_fin": "6"
+					}
+				]
+			},
+			"cd903fadd52edcfd4dfc4154151ee667b64b92cc": {
+				"comision": "44624",
+				"comision_nombre": "K3552",
+				"periodo": "35656",
+				"periodo_nombre": "Grado Segundo Cuatrimestre 2022",
+				"actividad_nombre": "Ciberseguridad",
+				"actividad_codigo": "082116",
+				"actividad": "5489",
+				"ubicacion_nombre": "Virtual",
+				"ubicacion": "10",
+				"horario": "Jue 19:00 a 22:15",
+				"horas_catedra": [
+					{
+						"dia_semana": "Jueves",
+						"hora_catedra_inicio": "16",
+						"hora_catedra_fin": "19"
+					}
+				]
+			},
+			"a41d552a8332d12b45aaadc57c28698cba236e16": {
+				"comision": "44623",
+				"comision_nombre": "K3551",
+				"periodo": "35656",
+				"periodo_nombre": "Grado Segundo Cuatrimestre 2022",
+				"actividad_nombre": "Ciberseguridad",
+				"actividad_codigo": "082116",
+				"actividad": "5489",
+				"ubicacion_nombre": "Virtual",
+				"ubicacion": "10",
+				"horario": "Lun 19:00 a 22:15",
+				"horas_catedra": [
+					{
+						"dia_semana": "Lunes",
+						"hora_catedra_inicio": "16",
+						"hora_catedra_fin": "19"
+					}
+				]
+			}
+		},
+		"cursadas": [],
+		"alternativas": []
+	},
+	"alternativa": "1"
+}
