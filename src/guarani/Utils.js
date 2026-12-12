@@ -57,17 +57,20 @@ export class Utils {
 	}
 
 	waitForElementToHide(selector) {
+		// Matches jQuery's :visible — element absent or has zero offset dimensions.
+		let isHidden = () => {
+			let el = document.querySelector(selector);
+			return !el || (el.offsetWidth === 0 && el.offsetHeight === 0);
+		};
 		return new Promise((resolve) => {
-			let check = () => {
-				let el = document.querySelector(selector);
-				// Matches jQuery's :visible — element absent or has zero offset dimensions.
-				if (!el || (el.offsetWidth === 0 && el.offsetHeight === 0)) {
-					resolve();
-				} else {
-					setTimeout(check, 100);
-				}
-			};
-			check();
+			if (isHidden()) return resolve();
+			// The element may be hidden by removing it, or by changing its (or an ancestor's) style or class.
+			let observer = new MutationObserver(() => {
+				if (!isHidden()) return;
+				observer.disconnect();
+				resolve();
+			});
+			observer.observe(document.documentElement, {childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class", "hidden"]});
 		});
 	}
 }
