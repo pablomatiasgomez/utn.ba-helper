@@ -46,7 +46,7 @@ global.chrome = {
 	runtime: {
 		sendMessage: () => {
 		},
-		getURL: (path) => `chrome-extension://test-extension/${path}`,
+		getManifest: () => ({version: "1.2.3"}),
 	},
 	storage: {
 		local: new FakeStorageArea(),
