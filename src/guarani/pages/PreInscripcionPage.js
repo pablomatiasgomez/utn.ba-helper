@@ -1,6 +1,6 @@
 import './PreInscripcionPage.css';
 import {Consts} from '../Consts.js';
-import {getProfessorLi} from '../custompages/RenderHelpers.js';
+import {escapeHtml, getProfessorLi} from '../custompages/RenderHelpers.js';
 
 export class PreInscripcionPage {
 	#pagesDataParser;
@@ -31,8 +31,8 @@ export class PreInscripcionPage {
 
 		let createFilterOptions = opts => {
 			return Array.from(opts).map(opt => `
-				<input type="checkbox" checked id="${opt}" value="${opt}">
-				<label for="${opt}">${opt}</label>
+				<input type="checkbox" checked id="${escapeHtml(opt)}" value="${escapeHtml(opt)}">
+				<label for="${escapeHtml(opt)}">${escapeHtml(opt)}</label>
 			`).join(" | ");
 		}
 
@@ -121,7 +121,7 @@ export class PreInscripcionPage {
 				// Set an optionId in the option text to identify in the table that is added later.
 				optionId++;
 				let textParts = option.textContent.split("|").map(t => t.trim());
-				optionDetails.push(textParts.join("<br>") + "<br>" + classSchedule.classCode);
+				optionDetails.push(textParts.map(escapeHtml).join("<br>") + "<br>" + escapeHtml(classSchedule.classCode));
 
 				option.textContent = `(${optionId}) | ${option.textContent} | ${classSchedule.classCode}`;
 				option.setAttribute("data-option-id", optionId);
@@ -140,11 +140,11 @@ export class PreInscripcionPage {
 			Object.entries(previousProfessors)
 				.sort((a, b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0))
 				.forEach(([year, classes]) => {
-					content += `<li>${year}<ul class="no-margin">`;
+					content += `<li>${escapeHtml(year)}<ul class="no-margin">`;
 					Object.entries(classes)
 						.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
 						.forEach(([newClassCode, professors]) => {
-							content += `<li>${newClassCode}<ul class="no-margin">`;
+							content += `<li>${escapeHtml(newClassCode)}<ul class="no-margin">`;
 							professors.forEach(professor => {
 								content += getProfessorLi(professor);
 							});
@@ -191,6 +191,8 @@ export class PreInscripcionPage {
 			let previousProfessorsTableBody = document.querySelector("#insc_alternativas .utnba-helper .previous-professors tbody");
 			this.#utils.runAsync("addPreviousProfessorsTable", () => this.#addPreviousProfessorsTable(alternativesCombo, filtersDiv, previousProfessorsTableBody));
 		};
+		// TODO replace this fixed delay with a MutationObserver on #insc_alternativas that waits for the combo to be re-rendered.
+		//  Not done yet as it can only be tested during a pre-inscripción period.
 		this.#addPreviousProfessorsTableEventWithDelayFn = () => setTimeout(this.#addPreviousProfessorsTableEventFn, 500);
 
 		window.addEventListener("__utn_ba_event_comision_preinscripta", this.#addPreviousProfessorsTableEventFn);

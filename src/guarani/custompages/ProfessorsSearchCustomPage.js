@@ -3,7 +3,7 @@ import './ProfessorsSearchCustomPage.css';
 import {Chart} from 'chart.js/auto';
 import {log} from "@embrace-io/web-sdk";
 import {CustomPages} from './CustomPages.js';
-import {getColorForAvg, getOverallScoreSpan, getProfessorLi, getSchedulesAsString} from './RenderHelpers.js';
+import {escapeHtml, getColorForAvg, getOverallScoreSpan, getProfessorLi, getSchedulesAsString} from './RenderHelpers.js';
 
 const SENTIMENT_COLORS = {
 	"POSITIVE": "#19B135",
@@ -87,7 +87,7 @@ export class ProfessorsSearchCustomPage {
 		log.message("Searching professors", 'info', {attributes: {query: query}});
 		let results = await this.#services.apiConnector.searchProfessors(query);
 		let trs = results.map(item => {
-			return `<tr><td><a href="#">${item.value}</a></td><td>${item.data.surveysCount}</td><td>${item.data.classScheduleOccurrences}</td></tr>`;
+			return `<tr><td><a href="#">${escapeHtml(item.value)}</a></td><td>${escapeHtml(item.data.surveysCount)}</td><td>${escapeHtml(item.data.classScheduleOccurrences)}</td></tr>`;
 		}).join("");
 		this.#searchResultsDiv.style.display = "";
 		let tbody = this.#searchResultsDiv.querySelector("table tbody");
@@ -104,7 +104,8 @@ export class ProfessorsSearchCustomPage {
 	#retrieveProfessorData(professorName) {
 		this.#professorResultsTitleDiv.style.display = "";
 		this.#professorResultsTitleDiv.scrollIntoView({behavior: "smooth"});
-		this.#professorResultsTitleDiv.innerHTML = `<h2 class="professor-title">Resultados para ${professorName}</h2><hr>`;
+		// professorName may come from the URL, so it must be escaped.
+		this.#professorResultsTitleDiv.innerHTML = `<h2 class="professor-title">Resultados para ${escapeHtml(professorName)}</h2><hr>`;
 		return Promise.all([
 			this.#retrieveProfessorCourses(professorName),
 			this.#retrieveSurveyResults(professorName),
@@ -121,11 +122,11 @@ export class ProfessorsSearchCustomPage {
 				return getProfessorLi(professor);
 			}).join("");
 			return `<tr>
-				<td>${classSchedule.year}</td>
-				<td>${classSchedule.quarter}</td>
-				<td><a class="no-ajax" href="${CustomPages.getCourseResultsUrl(classSchedule.courseCode)}" target="_blank">${classSchedule.courseName}</a></td>
-				<td>${classSchedule.classCode}</td>
-				<td>${classSchedule.branch || "-"}</td>
+				<td>${escapeHtml(classSchedule.year)}</td>
+				<td>${escapeHtml(classSchedule.quarter)}</td>
+				<td><a class="no-ajax" href="${escapeHtml(CustomPages.getCourseResultsUrl(classSchedule.courseCode))}" target="_blank">${escapeHtml(classSchedule.courseName)}</a></td>
+				<td>${escapeHtml(classSchedule.classCode)}</td>
+				<td>${escapeHtml(classSchedule.branch || "-")}</td>
 				<td>${getSchedulesAsString(classSchedule.schedules)}</td>
 				<td><ul class="no-margin">${professorLis}</ul></td>
 			</tr>`;
@@ -155,14 +156,14 @@ export class ProfessorsSearchCustomPage {
 	}
 
 	#appendSurveyResults(surveyKind, results) {
-		this.#surveyResultDiv.insertAdjacentHTML("beforeend", `<h3>Encuesta de tipo ${surveyKind}</h3>`);
+		this.#surveyResultDiv.insertAdjacentHTML("beforeend", `<h3>Encuesta de tipo ${escapeHtml(surveyKind)}</h3>`);
 
 		if (results.historicalScores && Object.keys(results.historicalScores).length) {
-			let canvasId = `historical-score-${surveyKind}`;
-
-			this.#surveyResultDiv.insertAdjacentHTML("beforeend", `
-				<div class="historical-score-chart"><canvas id="${canvasId}"></canvas></div>
-			`);
+			let chartDiv = document.createElement("div");
+			chartDiv.className = "historical-score-chart";
+			let canvas = document.createElement("canvas");
+			chartDiv.appendChild(canvas);
+			this.#surveyResultDiv.appendChild(chartDiv);
 
 			let minYear, maxYear;
 			Object.values(results.historicalScores).forEach(historicalScores => {
@@ -173,7 +174,6 @@ export class ProfessorsSearchCustomPage {
 				});
 			});
 
-			let canvas = document.getElementById(canvasId);
 			new Chart(canvas, {
 					type: 'line',
 					data: {
@@ -238,7 +238,7 @@ export class ProfessorsSearchCustomPage {
 
 		if (results.percentageFields.length) {
 			let percentageRows = results.percentageFields.map(item => {
-				return `<tr><td>${item.question}</td><td style="background-color: ${getColorForAvg(item.average)}">${item.average}</td><td>${item.count}</td></tr>`;
+				return `<tr><td>${escapeHtml(item.question)}</td><td style="background-color: ${getColorForAvg(item.average)}">${escapeHtml(item.average)}</td><td>${escapeHtml(item.count)}</td></tr>`;
 			}).join("");
 			this.#surveyResultDiv.insertAdjacentHTML("beforeend", `
 				<h4>Puntajes</h4>
@@ -260,7 +260,7 @@ export class ProfessorsSearchCustomPage {
 			});
 			let sentimentsSorted = Object.keys(questionsBySentiment).sort().reverse();
 			let textHeaderColumns = sentimentsSorted.map(sentiment => {
-				return `<th>${questionsBySentiment[sentiment]}</th>`;
+				return `<th>${escapeHtml(questionsBySentiment[sentiment])}</th>`;
 			}).join("");
 
 			// Now for each group create rows:
@@ -274,12 +274,13 @@ export class ProfessorsSearchCustomPage {
 			let textValueRows = Object.keys(answersByGroup).sort().reverse().map(groupKey => {
 				let textValueColumns = sentimentsSorted.map(sentiment => {
 					let values = answersByGroup[groupKey][sentiment] || [];
-					let answers = values.map(answer => `<i>"${answer}"</i>`).join(`<hr>`);
+					// Answers are free text written by students in the surveys, so they must be escaped.
+					let answers = values.map(answer => `<i>"${escapeHtml(answer)}"</i>`).join(`<hr>`);
 					return `<td style="color: ${SENTIMENT_COLORS[sentiment]}">${answers}</td>`;
 				}).join("");
 
 				return `
-					<tr><td class="group-key" colspan="${sentimentsSorted.length}">${groupKey}</td></tr>
+					<tr><td class="group-key" colspan="${sentimentsSorted.length}">${escapeHtml(groupKey)}</td></tr>
 					<tr>${textValueColumns}</tr>
 				`;
 			}).join("");

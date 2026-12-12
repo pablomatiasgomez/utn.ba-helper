@@ -1,6 +1,5 @@
 import {trace} from "@embrace-io/web-sdk";
 
-const LOCAL_STORAGE_DATA_COLLECTOR_KEY = "UtnBaHelper.DataCollector";
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
 export class DataCollector {
@@ -38,10 +37,10 @@ export class DataCollector {
 	 */
 	async collectBackgroundDataIfNeeded() {
 		let hashedStudentId = this.#getHashedStudentId();
-		// Save hashedStudentId to local storage, so that it can be used for surveys collection.
+		// Save hashedStudentId to the extension store, so that it can be used for surveys collection (from kolla).
 		await this.#store.saveHashedStudentIdToStore(hashedStudentId);
 
-		let lastTimeCollected = this.#getLastTimeCollectedForStudentId(hashedStudentId);
+		let lastTimeCollected = await this.#store.readLastTimeCollected(hashedStudentId);
 
 		let collectMethods = [
 			{
@@ -71,13 +70,13 @@ export class DataCollector {
 				span.fail();
 				throw e;
 			}
-			// If at least one collect method is executed, we need to save the last time collected info to local storage.
+			// If at least one collect method is executed, we need to save the last time collected info to the store.
 			shouldSaveLastTimeCollected = true;
 			lastTimeCollected[collectMethod.key] = Date.now();
 		}
 
 		if (shouldSaveLastTimeCollected) {
-			this.#saveLastTimeCollected(hashedStudentId, lastTimeCollected);
+			await this.#store.saveLastTimeCollected(hashedStudentId, lastTimeCollected);
 		}
 	}
 
@@ -98,31 +97,6 @@ export class DataCollector {
 	}
 
 	// -----
-
-	#getLastTimeCollectedByHashedStudentId() {
-		let lastTimeCollectedByHashedStudentId;
-		try {
-			// Don't know why, but some cases were failing with json parsing errors... We simply consider those as not present.
-			lastTimeCollectedByHashedStudentId = JSON.parse(localStorage.getItem(LOCAL_STORAGE_DATA_COLLECTOR_KEY));
-		} catch (e) {
-			console.error(`Error parsing localStorage item...`, e);
-		}
-		if (!lastTimeCollectedByHashedStudentId) {
-			lastTimeCollectedByHashedStudentId = {};
-			localStorage.setItem(LOCAL_STORAGE_DATA_COLLECTOR_KEY, JSON.stringify(lastTimeCollectedByHashedStudentId));
-		}
-		return lastTimeCollectedByHashedStudentId;
-	}
-
-	#getLastTimeCollectedForStudentId(hashedStudentId) {
-		return this.#getLastTimeCollectedByHashedStudentId()[hashedStudentId] || {};
-	}
-
-	#saveLastTimeCollected(hashedStudentId, lastTimeCollected) {
-		let lastTimeCollectedByHashedStudentId = this.#getLastTimeCollectedByHashedStudentId();
-		lastTimeCollectedByHashedStudentId[hashedStudentId] = lastTimeCollected;
-		localStorage.setItem(LOCAL_STORAGE_DATA_COLLECTOR_KEY, JSON.stringify(lastTimeCollectedByHashedStudentId));
-	}
 
 	// Used to make the studentId anonymous.
 	#hashCode(str) {

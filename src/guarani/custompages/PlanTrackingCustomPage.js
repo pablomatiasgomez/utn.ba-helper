@@ -2,6 +2,7 @@ import './PlanTrackingCustomPage.css';
 
 import {CustomPages} from './CustomPages.js';
 import {getCicloLectivo} from '../CicloLectivo.js';
+import {escapeHtml} from './RenderHelpers.js';
 
 const TRANSLATIONS = {
 	"SIGNED": "Firmada",
@@ -27,7 +28,7 @@ export class PlanTrackingCustomPage {
 	#createPage(planCode, coursesHistory) {
 		let promises = [];
 
-		this.#container.insertAdjacentHTML("beforeend", `<h3>Plan ${planCode}</h3>`);
+		this.#container.insertAdjacentHTML("beforeend", `<h3>Plan ${escapeHtml(planCode)}</h3>`);
 
 		this.#gradesSummaryDiv = document.createElement("div");
 		this.#container.appendChild(this.#gradesSummaryDiv);
@@ -208,14 +209,14 @@ export class PlanTrackingCustomPage {
 					divClass = "hidden";
 					if (!showExtraElectivesButtonAdded) {
 						showExtraElectivesButtonAdded = true;
-						showExtraElectivesButton = `<a href="#" class="show-electives" data-level="${level}">> Mostrar todas</a>`;
+						showExtraElectivesButton = `<a href="#" class="show-electives" data-level="${escapeHtml(level)}">> Mostrar todas</a>`;
 					}
 				}
 
 				let getDependenciesLines = dependencyKind => course.dependencies
 					.filter(dependency => dependency.kind === dependencyKind)
 					.map(dependency => {
-						let line = `${TRANSLATIONS[dependency.requirement]} [${dependency.courseCode}] ${courseNamesByCode[dependency.courseCode] || ""}`;
+						let line = `${TRANSLATIONS[dependency.requirement]} [${escapeHtml(dependency.courseCode)}] ${escapeHtml(courseNamesByCode[dependency.courseCode] || "")}`;
 						if (hasCourse(dependency.requirement, dependency.courseCode)) line = `<s>${line}</s>`;
 						return line;
 					})
@@ -224,7 +225,7 @@ export class PlanTrackingCustomPage {
 				return `
 					${hr}
 					${showExtraElectivesButton}
-					<div class="course level-${level} ${divClass}" style="background-color:${backgroundColor};color:${color}">
+					<div class="course level-${escapeHtml(level)} ${divClass}" style="background-color:${backgroundColor};color:${color}">
 						<a href="#" class="dependency-info" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -235,8 +236,8 @@ export class PlanTrackingCustomPage {
 								${getDependenciesLines("TAKE_FINAL_EXAM")}
 							</span>
 						</a>
-						<div class="text-small">[${course.courseCode}] ${status ? " - " + status : ""}</div>
-						<div class="text-medium">${course.courseName}<a class="no-ajax" href="${CustomPages.getCourseResultsUrl(course.courseCode)}" target="_blank">&#x2197;</a></div>
+						<div class="text-small">[${escapeHtml(course.courseCode)}] ${status ? " - " + status : ""}</div>
+						<div class="text-medium">${escapeHtml(course.courseName)}<a class="no-ajax" href="${escapeHtml(CustomPages.getCourseResultsUrl(course.courseCode))}" target="_blank">&#x2197;</a></div>
 					</div>`;
 			}).join("");
 		};
@@ -246,7 +247,7 @@ export class PlanTrackingCustomPage {
 			.map(course => course.level))]
 			.sort();
 
-		let ths = levels.map(level => `<th>Nivel ${level}</th>`).join("");
+		let ths = levels.map(level => `<th>Nivel ${escapeHtml(level)}</th>`).join("");
 		let tds = levels.map(level => `<td>${getCoursesHtml(level)}</td>`).join("");
 		this.#planDiv.innerHTML = `
 			<table class="plan-tracking">
