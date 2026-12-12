@@ -1,0 +1,164 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`preInscripcionPage renders the previous professors table and filters 1`] = `
+"    			<h2 id="titulo">Preinscripción para Física II</h2>
+					
+											
+
+					<div class="utnba-helper">
+						<div class="alert info">
+							<h3 style="text-align: center;">UTN.BA HELPER - Información importante</h3>
+							<p><b>La información sobre profesores anteriores es provista por el "UTN.BA Helper" y no es parte del sistema de la UTN.</b></p>
+							<p>La intención de esta tabla es, en base a datos colectados por el "UTN.BA Helper", intentar predecir que profesor va a estar en cada cursada, basándonos en los profesores que estuvieron en cursadas anteriores.
+							</p><p>Para cada horario presentado en el combo de abajo, se muestra un item en la tabla, que puede ser identificado por el ID que es agregado al texto de cada opción, y que es mostrado en cada fila de la tabla.</p>
+						</div>
+						<div class="filters">
+							<h3 id="titulo">Filtros</h3>
+						
+			<div class="filter">
+				<span style="font-weight: bold;">Sede: </span>
+				
+				<input type="checkbox" checked="" id="Sede Campus" value="Sede Campus">
+				<label for="Sede Campus">Sede Campus</label>
+			 | 
+				<input type="checkbox" checked="" id="Virtual" value="Virtual">
+				<label for="Virtual">Virtual</label>
+			
+			</div>
+			<div class="filter">
+				<span style="font-weight: bold;">Cuatrimestre: </span>
+				
+				<input type="checkbox" checked="" id="2022 2do Cuatrimestre" value="2022 2do Cuatrimestre">
+				<label for="2022 2do Cuatrimestre">2022 2do Cuatrimestre</label>
+			
+			</div>
+			<div class="filter">
+				<span style="font-weight: bold;">Turno: </span>
+				
+				<input type="checkbox" checked="" id="Lu(m)" value="Lu(m)">
+				<label for="Lu(m)">Lu(m)</label>
+			 | 
+				<input type="checkbox" checked="" id="Lu(t)" value="Lu(t)">
+				<label for="Lu(t)">Lu(t)</label>
+			 | 
+				<input type="checkbox" checked="" id="Lu(n)" value="Lu(n)">
+				<label for="Lu(n)">Lu(n)</label>
+			 | 
+				<input type="checkbox" checked="" id="Ma(m)" value="Ma(m)">
+				<label for="Ma(m)">Ma(m)</label>
+			 | 
+				<input type="checkbox" checked="" id="Ma(t)" value="Ma(t)">
+				<label for="Ma(t)">Ma(t)</label>
+			 | 
+				<input type="checkbox" checked="" id="Ma(n)" value="Ma(n)">
+				<label for="Ma(n)">Ma(n)</label>
+			 | 
+				<input type="checkbox" checked="" id="Mi(m)" value="Mi(m)">
+				<label for="Mi(m)">Mi(m)</label>
+			 | 
+				<input type="checkbox" checked="" id="Mi(t)" value="Mi(t)">
+				<label for="Mi(t)">Mi(t)</label>
+			 | 
+				<input type="checkbox" checked="" id="Mi(n)" value="Mi(n)">
+				<label for="Mi(n)">Mi(n)</label>
+			 | 
+				<input type="checkbox" checked="" id="Ju(m)" value="Ju(m)">
+				<label for="Ju(m)">Ju(m)</label>
+			 | 
+				<input type="checkbox" checked="" id="Ju(t)" value="Ju(t)">
+				<label for="Ju(t)">Ju(t)</label>
+			 | 
+				<input type="checkbox" checked="" id="Ju(n)" value="Ju(n)">
+				<label for="Ju(n)">Ju(n)</label>
+			 | 
+				<input type="checkbox" checked="" id="Vi(m)" value="Vi(m)">
+				<label for="Vi(m)">Vi(m)</label>
+			 | 
+				<input type="checkbox" checked="" id="Vi(n)" value="Vi(n)">
+				<label for="Vi(n)">Vi(n)</label>
+			
+			</div>
+			<a href="#" class="btn btn-info btn-small">Filtrar</a>
+		</div>
+						<div class="previous-professors">
+							<h3 id="titulo">Profesores en años anteriores</h3>
+							<table><tbody><tr><th>ID</th><th>Detalle</th><th>Profesores en años anteriores</th></tr><tr data-option-id="1"><td>(1)</td><td>Sede Campus<br>Mi(m) 08:30 a 12:30, Vi(m) 08:30 a 12:30<br>2022 2do Cuatrimestre<br>Z2521</td><td><ul class="no-margin"><li>2021<ul class="no-margin"><li>Z2051<ul class="no-margin"><li style="font-size: 13px">
+		<span style="border: 1px solid grey; background-color: rgba(213, 28, 38, 1)">55</span>
+		<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20docentes&amp;professorName=DOCENTE%20ANONIMO%20C" target="_blank">DOCENTE ANONIMO C</a> (ADJUNTO)
+	</li></ul></li><li>Z2052<ul class="no-margin"><li style="font-size: 13px">
+		<span style="border: 1px solid grey; background-color: rgba(25, 177, 53, 1)">85</span>
+		<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20docentes&amp;professorName=DOCENTE%20ANONIMO%20A" target="_blank">DOCENTE ANONIMO A</a> (TITULAR)
+	</li><li style="font-size: 11px">DOCENTE ANONIMO B (AYUDANTE 1RA)</li></ul></li></ul></li><li>2020<ul class="no-margin"><li>Z2051<ul class="no-margin"><li style="font-size: 13px">
+		<span style="border: 1px solid grey; background-color: rgba(25, 177, 53, 1)">85</span>
+		<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20docentes&amp;professorName=DOCENTE%20ANONIMO%20A" target="_blank">DOCENTE ANONIMO A</a> (TITULAR)
+	</li></ul></li></ul></li></ul></td></tr><tr data-option-id="2"><td>(2)</td><td>Sede Campus<br>Ma(m) 08:30 a 12:30, Ju(m) 08:30 a 12:30<br>2022 2do Cuatrimestre<br>Z2522</td><td><ul class="no-margin"><li>2021<ul class="no-margin"><li>Z2053<ul class="no-margin"><li style="font-size: 13px">
+		<span style="border: 1px solid grey; background-color: rgba(244, 210, 36, 1)">70</span>
+		<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20docentes&amp;professorName=DOCENTE%20ANONIMO%20D" target="_blank">DOCENTE ANONIMO D</a> (ASOCIADO)
+	</li></ul></li></ul></li></ul></td></tr><tr data-option-id="3"><td>(3)</td><td>Virtual<br>Lu(m) 08:30 a 12:30, Ju(m) 08:30 a 12:30<br>2022 2do Cuatrimestre<br>Z2523</td><td><ul class="no-margin"></ul></td></tr><tr data-option-id="4"><td>(4)</td><td>Virtual<br>Lu(m) 08:30 a 12:30, Mi(m) 08:30 a 12:30<br>2022 2do Cuatrimestre<br>Z2524</td><td><ul class="no-margin"></ul></td></tr><tr data-option-id="5"><td>(5)</td><td>Virtual<br>Ma(t) 14:15 a 18:15, Ju(t) 14:15 a 18:15<br>2022 2do Cuatrimestre<br>Z2541</td><td><ul class="no-margin"></ul></td></tr><tr data-option-id="6"><td>(6)</td><td>Sede Campus<br>Lu(t) 14:15 a 18:15, Mi(t) 14:15 a 18:15<br>2022 2do Cuatrimestre<br>Z2542</td><td><ul class="no-margin"></ul></td></tr><tr data-option-id="7"><td>(7)</td><td>Virtual<br>Ma(t) 14:15 a 18:15, Ju(t) 14:15 a 18:15<br>2022 2do Cuatrimestre<br>Z2599</td><td><ul class="no-margin"></ul></td></tr><tr data-option-id="8"><td>(8)</td><td>Sede Campus<br>Ma(n) 19:00 a 23:00, Ju(n) 19:00 a 23:00<br>2022 2do Cuatrimestre<br>Z2571</td><td><ul class="no-margin"></ul></td></tr><tr data-option-id="9"><td>(9)</td><td>Virtual<br>Lu(n) 19:00 a 23:00, Ju(n) 19:00 a 23:00<br>2022 2do Cuatrimestre<br>Z2572</td><td><ul class="no-margin"></ul></td></tr><tr data-option-id="10"><td>(10)</td><td>Virtual<br>Mi(n) 19:00 a 23:00, Vi(n) 19:00 a 23:00<br>2022 2do Cuatrimestre<br>Z2573</td><td><ul class="no-margin"></ul></td></tr><tr data-option-id="11"><td>(11)</td><td>Sede Campus<br>Ma(n) 19:00 a 23:00, Vi(n) 19:00 a 23:00<br>2022 2do Cuatrimestre<br>Z2574</td><td><ul class="no-margin"></ul></td></tr><tr data-option-id="12"><td>(12)</td><td>Virtual<br>Lu(n) 19:00 a 23:00, Mi(n) 19:00 a 23:00<br>2022 2do Cuatrimestre<br>Z2575</td><td><ul class="no-margin"></ul></td></tr></tbody></table>
+						</div>
+						<hr>
+					</div>
+				<div class="inscripcion-alternativa">
+    <h4>Horarios para alternativa 1</h4>
+    <form id="form-inscripcion-alternativa" class="form-horizontal centrado" method="post" action="https://guarani.frba.utn.edu.ar/autogestion/grado/cursada/inscribir_alternativa">
+
+                            <input type="hidden" name="__csrf" value="CSRF" class="btn btn-primary">
+
+
+                <input type="hidden" value="1" name="alternativa">
+
+                <input type="hidden" value="ACTIVIDAD" name="actividad">
+
+        <select id="comision" name="comision" style="width: 85%">
+            <option disabled="" selected="" value="nopar0">Seleccionar una comision</option>
+                            <option value="4e52be9f76339f0941716afdf7a1a715904879e2" data-option-id="1">(1) | 
+                    Sede Campus | Mi(m) 08:30 a 12:30, Vi(m) 08:30 a 12:30 | 2022 2do Cuatrimestre
+                 | Z2521</option>
+                            <option value="e67c7554db4ae4830347840c18df949982b2d757" data-option-id="2">(2) | 
+                    Sede Campus | Ma(m) 08:30 a 12:30, Ju(m) 08:30 a 12:30 | 2022 2do Cuatrimestre
+                 | Z2522</option>
+                            <option value="5d32d939f714dc3f2118ca4951e1592bc4b26063" data-option-id="3">(3) | 
+                    Virtual | Lu(m) 08:30 a 12:30, Ju(m) 08:30 a 12:30 | 2022 2do Cuatrimestre
+                 | Z2523</option>
+                            <option value="d7b744ba49101e9fd7fc23a7694ead887b25915b" data-option-id="4">(4) | 
+                    Virtual | Lu(m) 08:30 a 12:30, Mi(m) 08:30 a 12:30 | 2022 2do Cuatrimestre
+                 | Z2524</option>
+                            <option value="46b9c2275c3f340e73132bfebc286d7ebbebe256" data-option-id="5">(5) | 
+                    Virtual | Ma(t) 14:15 a 18:15, Ju(t) 14:15 a 18:15 | 2022 2do Cuatrimestre
+                 | Z2541</option>
+                            <option value="8ea0ce47f24e4e44bb454a9335b1bb1e8ebefacb" data-option-id="6">(6) | 
+                    Sede Campus | Lu(t) 14:15 a 18:15, Mi(t) 14:15 a 18:15 | 2022 2do Cuatrimestre
+                 | Z2542</option>
+                            <option value="fd3366a6ff0746b296b7df209d2230a540e1b2f1" data-option-id="7">(7) | 
+                    Virtual | Ma(t) 14:15 a 18:15, Ju(t) 14:15 a 18:15 | 2022 2do Cuatrimestre
+                 | Z2599</option>
+                            <option value="68d77b4c1e4a85df77b8b5c729aeb02c175846c4" data-option-id="8">(8) | 
+                    Sede Campus | Ma(n) 19:00 a 23:00, Ju(n) 19:00 a 23:00 | 2022 2do Cuatrimestre
+                 | Z2571</option>
+                            <option value="d258a2cd5e0e9b83696f357aa1de13b5182ea133" data-option-id="9">(9) | 
+                    Virtual | Lu(n) 19:00 a 23:00, Ju(n) 19:00 a 23:00 | 2022 2do Cuatrimestre
+                 | Z2572</option>
+                            <option value="b5ce017c068d02038d1d8ec02aa000689a4a743a" data-option-id="10">(10) | 
+                    Virtual | Mi(n) 19:00 a 23:00, Vi(n) 19:00 a 23:00 | 2022 2do Cuatrimestre
+                 | Z2573</option>
+                            <option value="5263f11b959f0cc95c6d6d2ed7b6a4f30a19ff9e" data-option-id="11">(11) | 
+                    Sede Campus | Ma(n) 19:00 a 23:00, Vi(n) 19:00 a 23:00 | 2022 2do Cuatrimestre
+                 | Z2574</option>
+                            <option value="07aa6b9b464e60fa493413115aae73b641986a43" data-option-id="12">(12) | 
+                    Virtual | Lu(n) 19:00 a 23:00, Mi(n) 19:00 a 23:00 | 2022 2do Cuatrimestre
+                 | Z2575</option>
+                    </select>
+
+    <button id="btn-inscribir" type="submit" data-toggle="tooltip" data-placement="bottom">
+        Guardar
+    </button>
+
+    </form>
+</div>
+									
+				
+	
+	<hr style="border-top: 1px solid #c0c0c0">
+
+    "
+`;

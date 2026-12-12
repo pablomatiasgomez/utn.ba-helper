@@ -24,7 +24,7 @@ import {PagesDataParser} from './PagesDataParser.js';
 		}
 		log.message("Entering kolla survey", 'info', {attributes: {location_href: location.href}});
 
-		document.getElementById("btn-terminar").addEventListener("mousedown", () => {
+		document.getElementById("btn-finalizar").addEventListener("mousedown", () => {
 			utils.runAsync("surveyFinished", async function surveyFinished() {
 				let hashedStudentId = await store.readHashedStudentIdFromStore();
 				if (!hashedStudentId) throw new Error(`Couldn't find hashedStudentId within form url ${location.href}.`);

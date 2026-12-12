@@ -65,6 +65,39 @@ describe('PagesDataParser.parseKollaSurveyForm with a captured survey', () => {
 	});
 });
 
+describe('PagesDataParser.parseKollaSurveyForm with surveys recorded in 2021', () => {
+	// Pending surveys recorded in 2021 (anonymized: professor names and tokens), to cover other survey kinds, periods and roles.
+	const readSurvey = name => fs.readFileSync(path.resolve(__dirname, './__fixtures__/kolla/', name), 'utf8');
+	let pagesDataParser = new PagesDataParser({logHTML: jest.fn()});
+
+	const docente = {surveyKind: "DOCENTE", year: 2021};
+	const auxiliar = {surveyKind: "AUXILIAR", year: 2021};
+	it.each([
+		["survey_2021_1C_two_professors.html", 26, [
+			{...docente, quarter: "1C", classCode: "K4053", courseCode: "082029", professorName: "DOCENTE ANONIMO B", professorRole: "TITULAR"},
+			{...docente, quarter: "1C", classCode: "K4053", courseCode: "082029", professorName: "DOCENTE ANONIMO C", professorRole: "TITULAR"},
+		]],
+		["survey_2021_1C_adjunto.html", 26, [
+			{...docente, quarter: "1C", classCode: "K5054", courseCode: "082039", professorName: "DOCENTE ANONIMO D", professorRole: "ADJUNTO"},
+		]],
+		["survey_2021_A_two_auxiliares.html", 17, [
+			{...auxiliar, quarter: "A", classCode: "R1023", courseCode: "950452", professorName: "DOCENTE ANONIMO E", professorRole: "AYUDANTE 2DA"},
+			{...auxiliar, quarter: "A", classCode: "R1023", courseCode: "950452", professorName: "DOCENTE ANONIMO F", professorRole: "AYUDANTE 1RA"},
+		]],
+		["survey_2021_A_responsable_de_catedra.html", 26, [
+			{...docente, quarter: "A", classCode: "Z2052", courseCode: "950606", professorName: "DOCENTE ANONIMO G", professorRole: "TITULAR"},
+		]],
+	])('parses %s', (name, questionsCount, expectedSurveys) => {
+		let html = readSurvey(name);
+		let surveys = pagesDataParser.parseKollaSurveyForm(parseDoc(html), html);
+		expect(surveys.map(({surveyFieldValues, ...survey}) => survey)).toEqual(expectedSurveys);
+		surveys.forEach(survey => {
+			expect(survey.surveyFieldValues).toHaveLength(questionsCount);
+			expect(survey.surveyFieldValues.every(field => field.question && field.value === null)).toBe(true);
+		});
+	});
+});
+
 describe('PagesDataParser.getProfessorClassesFromSurveys with a pending survey', () => {
 	// Synthetic Guaraní responses: the captured inicio_alumno had no pending surveys, so one link is added to the list,
 	// and the survey page returns the iframe pointing to the captured kolla form.
