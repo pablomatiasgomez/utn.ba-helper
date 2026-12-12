@@ -1,6 +1,6 @@
 import {log} from "@embrace-io/web-sdk";
 
-import {getProfessorLi, getSchedulesAsString} from './RenderHelpers.js';
+import {escapeHtml, getProfessorLi, getSchedulesAsString} from './RenderHelpers.js';
 
 export class CoursesSearchCustomPage {
 	static menuName = "Buscar cursos";
@@ -81,7 +81,7 @@ export class CoursesSearchCustomPage {
 		log.message("Searching courses", 'info', {attributes: {query: query}});
 		let results = await this.#services.apiConnector.searchCourses(query);
 		let trs = results.map(item => {
-			return `<tr><td>${item.value}</td><td><a href="#">${item.data}</a></td></tr>`;
+			return `<tr><td>${escapeHtml(item.value)}</td><td><a href="#">${escapeHtml(item.data)}</a></td></tr>`;
 		}).join("");
 		this.#searchResultsDiv.style.display = "";
 		let tbody = this.#searchResultsDiv.querySelector("table tbody");
@@ -124,10 +124,10 @@ export class CoursesSearchCustomPage {
 			this.#lastYear = classSchedule.year;
 			this.#lastQuarter = classSchedule.quarter;
 			return `<tr class="${trClass}">
-					<td>${classSchedule.year}</td>
-					<td>${classSchedule.quarter}</td>
-					<td>${classSchedule.classCode}</td>
-					<td>${classSchedule.branch || "-"}</td>
+					<td>${escapeHtml(classSchedule.year)}</td>
+					<td>${escapeHtml(classSchedule.quarter)}</td>
+					<td>${escapeHtml(classSchedule.classCode)}</td>
+					<td>${escapeHtml(classSchedule.branch || "-")}</td>
 					<td>${getSchedulesAsString(classSchedule.schedules)}</td>
 					<td><ul class="no-margin">${professorLis}</ul></td>
 				</tr>`;
