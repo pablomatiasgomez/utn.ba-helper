@@ -16,20 +16,20 @@
         "*://*.guarani.frba.utn.edu.ar/*"
       ],
       "js": [
-        "guarani/foreground.js"
+        "guarani/main.js"
       ],
-      "world": "MAIN"
+      "css": [
+        "guarani/main.css"
+      ]
     },
     {
       "matches": [
         "*://*.guarani.frba.utn.edu.ar/*"
       ],
       "js": [
-        "guarani/main.js"
+        "guarani/foreground.js"
       ],
-      "css": [
-        "guarani/main.css"
-      ]
+      "world": "MAIN"
     },
     {
       "matches": [

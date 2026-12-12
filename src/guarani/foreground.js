@@ -1,24 +1,53 @@
+// This script runs in the page's MAIN world (see manifest.json), so it can patch the page's history functions and access the page's `kernel`.
+// Errors thrown here are not visible to the isolated world (where Embrace and our error handling live),
+// so we catch them and forward them through an event that main.js listens to.
 (function () {
+	let reportError = (name, e) => {
+		console.error(`Error while executing foreground.${name}`, e);
+		// The detail is sent as a JSON string: it crosses from the MAIN world to the isolated world, and plain objects are not always readable there.
+		window.dispatchEvent(new CustomEvent("__utn_ba_event_foreground_error", {
+			detail: JSON.stringify({
+				name: name,
+				errorName: e?.name,
+				message: e?.message ?? String(e),
+				stack: e?.stack,
+			}),
+		}));
+	};
+	let wrap = (name, fn) => function () {
+		try {
+			return fn.apply(this, arguments);
+		} catch (e) {
+			reportError(name, e);
+		}
+	};
+
 	// Used in all pages to know when we navigate through the app
-	window.history.pushState = (f => function pushState() {
-		f.apply(this, arguments); // pushState returns void so no need to return value.
-		window.dispatchEvent(new Event("locationchange"));
-	})(window.history.pushState);
+	wrap("history", () => {
+		window.history.pushState = (f => function pushState() {
+			f.apply(this, arguments); // pushState returns void so no need to return value.
+			window.dispatchEvent(new Event("locationchange"));
+		})(window.history.pushState);
 
-	window.history.replaceState = (f => function replaceState() {
-		f.apply(this, arguments); // replaceState returns void so no need to return value.
-		window.dispatchEvent(new Event("locationchange"));
-	})(window.history.replaceState);
+		window.history.replaceState = (f => function replaceState() {
+			f.apply(this, arguments); // replaceState returns void so no need to return value.
+			window.dispatchEvent(new Event("locationchange"));
+		})(window.history.replaceState);
 
-	window.addEventListener('popstate', () => {
-		window.dispatchEvent(new Event("locationchange"));
-	});
+		window.addEventListener('popstate', () => {
+			window.dispatchEvent(new Event("locationchange"));
+		});
+	})();
 
 	//------------
 
 	// Events used in PreInscriptionPage:
-	kernel.evts.escuchar("comision_preinscripta", e => window.dispatchEvent(new CustomEvent("__utn_ba_event_comision_preinscripta", {detail: e})), true);
-	kernel.evts.escuchar("comision_despreinscripta", e => window.dispatchEvent(new CustomEvent("__utn_ba_event_comision_despreinscripta", {detail: e})), true);
-	kernel.evts.escuchar("setear_comisiones_insc_alternativa", e => window.dispatchEvent(new CustomEvent("__utn_ba_event_setear_comisiones_insc_alternativa", {detail: e})), true);
-
+	wrap("kernelEvents", () => {
+		let forwardKernelEvent = kernelEventName => kernel.evts.escuchar(kernelEventName, wrap(`kernelEvent.${kernelEventName}`, e => {
+			window.dispatchEvent(new CustomEvent(`__utn_ba_event_${kernelEventName}`, {detail: e}));
+		}), true);
+		forwardKernelEvent("comision_preinscripta");
+		forwardKernelEvent("comision_despreinscripta");
+		forwardKernelEvent("setear_comisiones_insc_alternativa");
+	})();
 })();

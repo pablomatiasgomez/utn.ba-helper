@@ -18,6 +18,17 @@ import {InscripcionAExamenesPage} from './pages/InscripcionAExamenesPage.js';
 
 	let apiConnector = new ApiConnector();
 	let utils = new Utils(apiConnector);
+
+	// Errors from foreground.js (MAIN world) are forwarded here so they go through the same error handling.
+	// Registered synchronously, before anything else, so we don't miss errors thrown while foreground.js starts up.
+	window.addEventListener("__utn_ba_event_foreground_error", event => utils.runAsync("foreground", () => {
+		let detail = JSON.parse(event.detail);
+		let error = new Error(detail.message);
+		if (detail.errorName) error.name = detail.errorName;
+		if (detail.stack) error.stack = detail.stack;
+		error.name = `${error.name} [foreground.${detail.name}]`;
+		throw error;
+	}));
 	utils.runAsync("main", async function main() {
 		let store = new Store();
 		let pagesDataParser = new PagesDataParser(utils);
