@@ -191,6 +191,8 @@ export class PreInscripcionPage {
 			let previousProfessorsTableBody = document.querySelector("#insc_alternativas .utnba-helper .previous-professors tbody");
 			this.#utils.runAsync("addPreviousProfessorsTable", () => this.#addPreviousProfessorsTable(alternativesCombo, filtersDiv, previousProfessorsTableBody));
 		};
+		// TODO replace this fixed delay with a MutationObserver on #insc_alternativas that waits for the combo to be re-rendered.
+		//  Not done yet as it can only be tested during a pre-inscripción period.
 		this.#addPreviousProfessorsTableEventWithDelayFn = () => setTimeout(this.#addPreviousProfessorsTableEventFn, 500);
 
 		window.addEventListener("__utn_ba_event_comision_preinscripta", this.#addPreviousProfessorsTableEventFn);
