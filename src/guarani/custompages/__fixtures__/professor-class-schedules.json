@@ -1,0 +1,114 @@
+[
+	{
+		"year": 2026,
+		"quarter": "A",
+		"classCode": "I4054",
+		"courseCode": "072528",
+		"branch": "CAMPUS",
+		"schedules": [
+			{
+				"day": "FRIDAY",
+				"shift": "NIGHT",
+				"firstHour": 0,
+				"lastHour": 3
+			}
+		],
+		"professors": [
+			{
+				"name": "DOCENTE ANONIMO I",
+				"kind": "DOCENTE",
+				"role": "ADJUNTO"
+			},
+			{
+				"name": "DOCENTE ANONIMO A",
+				"kind": "AUXILIAR",
+				"role": "JEFE DE TP"
+			}
+		],
+		"courseName": "Planificacion y Control de la Produccion"
+	},
+	{
+		"year": 2026,
+		"quarter": "A",
+		"classCode": "I4051",
+		"courseCode": "072528",
+		"branch": "CAMPUS",
+		"schedules": [
+			{
+				"day": "TUESDAY",
+				"shift": "NIGHT",
+				"firstHour": 1,
+				"lastHour": 4
+			}
+		],
+		"professors": [
+			{
+				"name": "DOCENTE ANONIMO J",
+				"kind": "DOCENTE",
+				"role": "ADJUNTO"
+			},
+			{
+				"name": "DOCENTE ANONIMO A",
+				"kind": "DOCENTE",
+				"role": "ADJUNTO"
+			}
+		],
+		"courseName": "Planificacion y Control de la Produccion"
+	},
+	{
+		"year": 2025,
+		"quarter": "A",
+		"classCode": "I4055",
+		"courseCode": "072528",
+		"branch": "CAMPUS",
+		"schedules": [
+			{
+				"day": "MONDAY",
+				"shift": "NIGHT",
+				"firstHour": 1,
+				"lastHour": 4
+			}
+		],
+		"professors": [
+			{
+				"name": "DOCENTE ANONIMO A",
+				"kind": "DOCENTE",
+				"role": "ADJUNTO"
+			},
+			{
+				"name": "DOCENTE ANONIMO K",
+				"kind": "AUXILIAR",
+				"role": "AYUDANTE 1RA"
+			}
+		],
+		"courseName": "Planificacion y Control de la Produccion"
+	},
+	{
+		"year": 2025,
+		"quarter": "A",
+		"classCode": "I4054",
+		"courseCode": "072528",
+		"branch": "CAMPUS",
+		"schedules": [
+			{
+				"day": "FRIDAY",
+				"shift": "NIGHT",
+				"firstHour": 0,
+				"lastHour": 3
+			}
+		],
+		"professors": [
+			{
+				"name": "DOCENTE ANONIMO I",
+				"kind": "DOCENTE",
+				"role": "ADJUNTO"
+			},
+			{
+				"name": "DOCENTE ANONIMO A",
+				"kind": "AUXILIAR",
+				"role": "JEFE DE TP"
+			}
+		],
+		"courseName": "Planificacion y Control de la Produccion"
+	}
+]

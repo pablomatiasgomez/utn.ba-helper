@@ -1,0 +1,671 @@
+[
+	{
+		"planCode": "O95A",
+		"level": 1,
+		"courseCode": "950220",
+		"courseName": "Ingeniería Civil I",
+		"elective": false,
+		"dependencies": [
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "950220"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 2,
+		"courseCode": "950221",
+		"courseName": "Estabilidad",
+		"elective": false,
+		"dependencies": [
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950605"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950701"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950702"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "950221"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950605"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950701"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950702"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 2,
+		"courseCode": "950222",
+		"courseName": "Ingeniería Civil II",
+		"elective": false,
+		"dependencies": [
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950220"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950605"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "950222"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950220"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950605"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 2,
+		"courseCode": "950297",
+		"courseName": "Tecnología de los Materiales",
+		"elective": false,
+		"dependencies": [
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950605"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "951407"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "950297"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950605"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "951407"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 1,
+		"courseCode": "950299",
+		"courseName": "Fundamentos de Informática",
+		"elective": false,
+		"dependencies": [
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "950299"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 1,
+		"courseCode": "950605",
+		"courseName": "Física I",
+		"elective": false,
+		"dependencies": [
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "950605"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 2,
+		"courseCode": "950606",
+		"courseName": "Física II",
+		"elective": false,
+		"dependencies": [
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950605"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950702"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "950606"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950605"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950702"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 1,
+		"courseCode": "950701",
+		"courseName": "Álgebra y Geometría Analítica",
+		"elective": false,
+		"dependencies": [
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "950701"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 1,
+		"courseCode": "950702",
+		"courseName": "Análisis Matemático I",
+		"elective": false,
+		"dependencies": [
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "950702"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 2,
+		"courseCode": "950703",
+		"courseName": "Análisis Matemático II",
+		"elective": false,
+		"dependencies": [
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950701"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950702"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "950703"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950701"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950702"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 2,
+		"courseCode": "950704",
+		"courseName": "Probabilidad y Estadística",
+		"elective": false,
+		"dependencies": [
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950701"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950702"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "950704"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950701"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950702"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 1,
+		"courseCode": "951407",
+		"courseName": "Química General",
+		"elective": false,
+		"dependencies": [
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "951407"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 1,
+		"courseCode": "951601",
+		"courseName": "Sistemas de Representación",
+		"elective": false,
+		"dependencies": [
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "951601"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 2,
+		"courseCode": "951602",
+		"courseName": "Inglés Técnico Nivel I",
+		"elective": false,
+		"dependencies": [
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "951602"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 1,
+		"courseCode": "951604",
+		"courseName": "Ingeniería y Sociedad",
+		"elective": false,
+		"dependencies": [
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "951604"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 5,
+		"courseCode": "950231",
+		"courseName": "Análisis Estructural II",
+		"elective": false,
+		"dependencies": [
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950226"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950229"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "950224"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "950227"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "950244"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "950262"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "950231"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950226"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950229"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 5,
+		"courseCode": "950234",
+		"courseName": "Organización y Conducción de Obras",
+		"elective": false,
+		"dependencies": [
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950229"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950247"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950293"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950294"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950296"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950309"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "950222"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "950224"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "950225"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "950227"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "951603"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "950234"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950229"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950247"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950293"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950294"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950296"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950298"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950309"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 5,
+		"courseCode": "950238",
+		"courseName": "Elasticidad y Plasticidad",
+		"elective": true,
+		"dependencies": [
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950224"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950703"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "950221"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "950701"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "950702"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "950238"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950224"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950703"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 5,
+		"courseCode": "950241",
+		"courseName": "Construcción de Carreteras",
+		"elective": true,
+		"dependencies": [
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950290"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "950225"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "950227"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "950230"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "950244"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "950241"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950290"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 5,
+		"courseCode": "950248",
+		"courseName": "Geología Aplicada",
+		"elective": true,
+		"dependencies": [
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950229"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950230"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "950225"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "950248"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950229"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950230"
+			}
+		]
+	},
+	{
+		"planCode": "O95A",
+		"level": 5,
+		"courseCode": "950249",
+		"courseName": "Prefabricación",
+		"elective": true,
+		"dependencies": [
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950229"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "SIGNED",
+				"courseCode": "950244"
+			},
+			{
+				"kind": "REGISTER",
+				"requirement": "PASSED",
+				"courseCode": "950227"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "SIGNED",
+				"courseCode": "950249"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950229"
+			},
+			{
+				"kind": "TAKE_FINAL_EXAM",
+				"requirement": "PASSED",
+				"courseCode": "950244"
+			}
+		]
+	}
+]
