@@ -1,0 +1,23 @@
+[
+	{
+		"value": "DOCENTE ANONIMO A",
+		"data": {
+			"classScheduleOccurrences": 21,
+			"surveysCount": 220
+		}
+	},
+	{
+		"value": "DOCENTE ANONIMO G",
+		"data": {
+			"classScheduleOccurrences": 26,
+			"surveysCount": 183
+		}
+	},
+	{
+		"value": "DOCENTE ANONIMO H",
+		"data": {
+			"classScheduleOccurrences": 19,
+			"surveysCount": 183
+		}
+	}
+]
