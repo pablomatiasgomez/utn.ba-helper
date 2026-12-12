@@ -226,7 +226,7 @@ export class PlanTrackingCustomPage {
 					${hr}
 					${showExtraElectivesButton}
 					<div class="course level-${escapeHtml(level)} ${divClass}" style="background-color:${backgroundColor};color:${color}">
-						<a href="#" class="dependency-info" style="float: right;">
+						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
 								<u>Para ${TRANSLATIONS["REGISTER"].toLowerCase()}</u>:<br>
@@ -235,7 +235,7 @@ export class PlanTrackingCustomPage {
 								<u>Para ${TRANSLATIONS["TAKE_FINAL_EXAM"].toLowerCase()}</u>:<br>
 								${getDependenciesLines("TAKE_FINAL_EXAM")}
 							</span>
-						</a>
+						</span>
 						<div class="text-small">[${escapeHtml(course.courseCode)}] ${status ? " - " + status : ""}</div>
 						<div class="text-medium">${escapeHtml(course.courseName)}<a class="no-ajax" href="${escapeHtml(CustomPages.getCourseResultsUrl(course.courseCode))}" target="_blank">&#x2197;</a></div>
 					</div>`;
@@ -258,10 +258,6 @@ export class PlanTrackingCustomPage {
 			</table>
 		`;
 
-		// The dependency info link only shows a tooltip on hover, so clicking it should not navigate.
-		this.#planDiv.addEventListener("click", e => {
-			if (e.target.closest("a.dependency-info")) e.preventDefault();
-		});
 		this.#planDiv.querySelectorAll("table .show-electives").forEach(element => {
 			element.addEventListener("click", e => {
 				let level = element.getAttribute("data-level");
