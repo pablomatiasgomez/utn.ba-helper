@@ -225,7 +225,7 @@ export class PlanTrackingCustomPage {
 					${hr}
 					${showExtraElectivesButton}
 					<div class="course level-${level} ${divClass}" style="background-color:${backgroundColor};color:${color}">
-						<a href="#" onclick="return false" style="float: right;">
+						<a href="#" class="dependency-info" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
 								<u>Para ${TRANSLATIONS["REGISTER"].toLowerCase()}</u>:<br>
@@ -257,6 +257,10 @@ export class PlanTrackingCustomPage {
 			</table>
 		`;
 
+		// The dependency info link only shows a tooltip on hover, so clicking it should not navigate.
+		this.#planDiv.addEventListener("click", e => {
+			if (e.target.closest("a.dependency-info")) e.preventDefault();
+		});
 		this.#planDiv.querySelectorAll("table .show-electives").forEach(element => {
 			element.addEventListener("click", e => {
 				let level = element.getAttribute("data-level");
