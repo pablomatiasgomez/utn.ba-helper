@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@embrace-io/web-sdk": "^2.33.0",
-    "chart.js": "^4.6.2"
+    "chart.js": "^4.6.3"
   },
   "devDependencies": {
     "@embrace-io/web-cli": "^2.33.0",
@@ -25,7 +25,7 @@
     "jest-environment-jsdom": "^30.5.2",
     "mini-css-extract-plugin": "^2.10.2",
     "webpack": "^5.113.0",
-    "webpack-cli": "^7.3.1"
+    "webpack-cli": "^7.3.3"
   },
   "overrides": {
     "jest": {
