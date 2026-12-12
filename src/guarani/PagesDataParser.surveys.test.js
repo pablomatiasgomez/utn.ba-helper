@@ -1,0 +1,108 @@
+import {jest} from '@jest/globals';
+
+import fs from "node:fs";
+import path from "node:path";
+
+const __dirname = import.meta.dirname;
+
+const backgroundFetch = jest.fn();
+jest.unstable_mockModule('../BackgroundMessaging.js', () => ({backgroundFetch}));
+const {PagesDataParser} = await import('./PagesDataParser.js');
+
+/**
+ * Tests the parsing of kolla surveys, using a pending survey captured from kolla (anonymized: professor name and tokens).
+ */
+const SURVEY_PENDING_HTML = fs.readFileSync(path.resolve(__dirname, './__fixtures__/kolla/survey_pending.html'), 'utf8');
+const INICIO_ALUMNO = JSON.parse(fs.readFileSync(path.resolve(__dirname, './__fixtures__/guarani-responses/inicio_alumno.json'), 'utf8'));
+
+const QUESTIONS_COUNT = 17;
+const RADIO_QUESTIONS_COUNT = 14;
+const EXPECTED_SURVEY = {
+	surveyKind: "AUXILIAR",
+	year: 2026,
+	quarter: "2C",
+	classCode: "V4573",
+	courseCode: "231141",
+	professorName: "DOCENTE ANONIMO A",
+	professorRole: "AYUDANTE 1RA",
+};
+
+const parseDoc = html => new DOMParser().parseFromString(html, "text/html");
+
+describe('PagesDataParser.parseKollaSurveyForm with a captured survey', () => {
+	let pagesDataParser = new PagesDataParser({logHTML: jest.fn()});
+
+	it('parses the survey of a pending form, without answers', () => {
+		let surveys = pagesDataParser.parseKollaSurveyForm(parseDoc(SURVEY_PENDING_HTML), SURVEY_PENDING_HTML);
+		expect(surveys).toHaveLength(1);
+		expect(surveys[0]).toMatchObject(EXPECTED_SURVEY);
+		expect(surveys[0].surveyFieldValues).toHaveLength(QUESTIONS_COUNT);
+		expect(surveys[0].surveyFieldValues.every(field => field.value === null)).toBe(true);
+		expect(surveys[0].surveyFieldValues[0].question).toBe("¿El auxiliar asiste regularmente a las clases teóricas y prácticas?");
+		expect(surveys[0].surveyFieldValues[16].question).toBe("Realice las observaciones que crea conveniente.");
+	});
+
+	it('parses the answers of a completed form, as done when the user submits it', () => {
+		let doc = parseDoc(SURVEY_PENDING_HTML);
+		let groups = Array.from(doc.querySelectorAll(".encuesta .panel-info .panel-body .form-group"));
+		// Radios are ordered from 100% to 10%, and the last one is "No opina": answer each question with a different option.
+		groups.slice(0, RADIO_QUESTIONS_COUNT).forEach((group, i) => group.querySelectorAll("input[type=radio]")[i % 11].checked = true);
+		groups[RADIO_QUESTIONS_COUNT].querySelector("textarea").value = "Explica muy bien <b>los</b> prácticos";
+		// The other two textareas are left empty.
+
+		let [survey] = pagesDataParser.parseKollaSurveyForm(doc, SURVEY_PENDING_HTML);
+		expect(survey).toMatchObject(EXPECTED_SURVEY);
+		expect(survey.surveyFieldValues.map(field => field.value)).toEqual([
+			100, 90, 80, 70, 60, 50, 40, 30, 20, 10, null /* No opina */, 100, 90, 80,
+			"Explica muy bien <b>los</b> prácticos", null, null,
+		]);
+	});
+
+	it('returns no surveys when the form was already completed', () => {
+		let doc = parseDoc(SURVEY_PENDING_HTML);
+		doc.body.insertAdjacentHTML("afterbegin", `<div class="alert alert-success">La encuesta 'Operaciones Unitarias I (231141) - Comisión: V4573' ya ha sido respondida.</div>`);
+		expect(pagesDataParser.parseKollaSurveyForm(doc, SURVEY_PENDING_HTML)).toEqual([]);
+	});
+});
+
+describe('PagesDataParser.getProfessorClassesFromSurveys with a pending survey', () => {
+	// Synthetic Guaraní responses: the captured inicio_alumno had no pending surveys, so one link is added to the list,
+	// and the survey page returns the iframe pointing to the captured kolla form.
+	const SURVEY_URL = "https://guarani.frba.utn.edu.ar/autogestion/grado/encuestas_kolla/index/12345";
+	const KOLLA_URL = "https://kolla.frba.utn.edu.ar/?ai=kolla||40000112&tm=1&h=53&t=TOKEN";
+	const inicioWithPendingSurvey = () => {
+		let inicio = JSON.parse(JSON.stringify(INICIO_ALUMNO));
+		let emptyList = `<div class=\\"alert alert-warning text-center text-warning\\">No hay encuestas pendientes para completar<\\/div>`;
+		if (!inicio.cont.includes(emptyList)) throw new Error("Empty surveys list not found in fixture");
+		inicio.cont = inicio.cont.replace(emptyList, `<li><a href=\\"${SURVEY_URL.replaceAll("/", "\\/")}\\">Operaciones Unitarias I<\\/a><\\/li>`);
+		return inicio;
+	};
+	const okResponse = body => ({ok: true, status: 200, text: async () => JSON.stringify(body)});
+
+	let pagesDataParser;
+	beforeEach(() => {
+		global.fetch = jest.fn(async url => {
+			if (url === "/autogestion/grado/inicio_alumno") return okResponse(inicioWithPendingSurvey());
+			if (url === `${SURVEY_URL}?terminos_condiciones=true`) return okResponse({cod: "1", cont: `<div><iframe src="${KOLLA_URL}"></iframe></div>`});
+			throw new Error(`Unexpected fetch ${url}`);
+		});
+		backgroundFetch.mockResolvedValue(SURVEY_PENDING_HTML);
+		pagesDataParser = new PagesDataParser({logHTML: jest.fn()});
+	});
+
+	it('returns the professor class of each pending survey', async () => {
+		await expect(pagesDataParser.getProfessorClassesFromSurveys()).resolves.toEqual([{
+			year: 2026,
+			quarter: "2C",
+			classCode: "V4573",
+			courseCode: "231141",
+			professors: [{name: "DOCENTE ANONIMO A", kind: "AUXILIAR", role: "AYUDANTE 1RA"}],
+		}]);
+		expect(backgroundFetch).toHaveBeenCalledWith({url: KOLLA_URL});
+	});
+
+	it('throws when the survey page does not have the kolla iframe', async () => {
+		fetch.mockImplementation(async url => url.includes("inicio_alumno") ? okResponse(inicioWithPendingSurvey()) : okResponse({cod: "1", cont: "<div></div>"}));
+		await expect(pagesDataParser.getProfessorClassesFromSurveys()).rejects.toThrow(`Could not get kolla url for siuUrl: ${SURVEY_URL}?terminos_condiciones=true`);
+	});
+});
