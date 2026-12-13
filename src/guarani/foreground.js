@@ -2,6 +2,10 @@
 // Errors thrown here are not visible to the isolated world (where Embrace and our error handling live),
 // so we catch them and forward them through an event that main.js listens to.
 (function () {
+	// Guaraní also serves non-HTML documents (e.g. PDF exports like /autogestion/grado/actuacion_provisoria/generar_pdf_promociones),
+	// which match our content script pattern but have no `kernel`, so there is nothing to do there.
+	if (document.contentType !== "text/html") return;
+
 	let reportError = (name, e) => {
 		console.error(`Error while executing foreground.${name}`, e);
 		// The detail is sent as a JSON string: it crosses from the MAIN world to the isolated world, and plain objects are not always readable there.

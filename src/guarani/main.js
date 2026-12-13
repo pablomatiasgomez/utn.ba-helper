@@ -14,6 +14,9 @@ import {PreInscripcionPage} from './pages/PreInscripcionPage.js';
 import {InscripcionAExamenesPage} from './pages/InscripcionAExamenesPage.js';
 
 (function () {
+	// Skip non-HTML documents (e.g. PDF exports), they match our content script pattern but there is nothing to handle there.
+	if (document.contentType !== "text/html") return;
+
 	initializeEmbrace("main");
 
 	let apiConnector = new ApiConnector();
