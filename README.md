@@ -70,5 +70,12 @@ UTN.BA Helper facilita el uso de la web de la UTN - FRBA.
 |   Failed | Desaprobada |
 
 
-## Stargazers over time
-[![Stargazers over time](https://starchart.cc/pablomatiasgomez/utn.ba-helper.svg?variant=adaptive)](https://starchart.cc/pablomatiasgomez/utn.ba-helper)
+## Star History
+
+<a href="https://www.star-history.com/?type=date&repos=pablomatiasgomez%2Futn.ba-helper">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=pablomatiasgomez/utn.ba-helper&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=pablomatiasgomez/utn.ba-helper&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=pablomatiasgomez/utn.ba-helper&type=date&legend=top-left" />
+ </picture>
+</a>
