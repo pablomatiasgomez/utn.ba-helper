@@ -51,7 +51,12 @@ export class ExtensionMessageError extends Error {
 
 // Errors that we don't want to log to our backend
 const IGNORED_ERROR_TYPES = [LoggedOutError, GuaraniBackendError, MissingStudentIdError, ProfileNotHandledError, ExtensionMessageError];
-const IGNORED_ERROR_MESSAGES = ["Extension context invalidated"];
+const IGNORED_ERROR_MESSAGES = [
+	"Extension context invalidated",
+	// Thrown by chrome.storage when Chrome can't access its LevelDB files in the user's profile (disk full, permissions, corrupted profile).
+	// e.g. "IO error: .../MANIFEST-000001: Unable to create sequential file (ChromeMethodBFE: 7::NewSequentialFile::4)"
+	"IO error: ",
+];
 
 /**
  * Checks if the given error or any error in its cause chain is of a type that should be ignored.

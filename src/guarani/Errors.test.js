@@ -28,6 +28,11 @@ describe('isIgnoredError', () => {
 		expect(isIgnoredError(error)).toBe(false);
 	});
 
+	it('should return true for chrome.storage IO errors', () => {
+		const error = new Error('IO error: .../MANIFEST-000001: Unable to create sequential file (ChromeMethodBFE: 7::NewSequentialFile::4)');
+		expect(isIgnoredError(error)).toBe(true);
+	});
+
 	it('should return false for generic Error', () => {
 		const error = new Error('Generic error');
 		expect(isIgnoredError(error)).toBe(false);
