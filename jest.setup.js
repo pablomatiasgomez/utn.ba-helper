@@ -4,7 +4,7 @@ global.TextEncoder = TextEncoder;
 global.TextDecoder = TextDecoder;
 
 /**
- * In-memory fake of a chrome.storage area (local, sync), using the promise based API.
+ * In-memory fake of a chrome.storage area, using the promise based API.
  * Values are JSON cloned on the way in and out, like the real storage (which serializes them),
  * so tests catch code that relies on mutating an object it read without saving it.
  */
@@ -50,12 +50,10 @@ global.chrome = {
 	},
 	storage: {
 		local: new FakeStorageArea(),
-		sync: new FakeStorageArea(),
 	},
 };
 
 beforeEach(() => {
 	chrome.storage.local.clear();
-	chrome.storage.sync.clear();
 	localStorage.clear();
 });

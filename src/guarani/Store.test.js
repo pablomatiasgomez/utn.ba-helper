@@ -17,15 +17,6 @@ describe('Store', () => {
 			expect(await store.readHashedStudentIdFromStore()).toBe(-123456);
 			expect(await chrome.storage.local.get("UtnBaHelper.HashedStudentId")).toEqual({"UtnBaHelper.HashedStudentId": -123456});
 		});
-
-		it('removes the legacy key from the sync storage when saving, without migrating it', async () => {
-			await chrome.storage.sync.set({"UtnBaHelper.HashedStudentId": -111});
-			expect(await store.readHashedStudentIdFromStore()).toBeUndefined();
-
-			await store.saveHashedStudentIdToStore(-123456);
-			expect(await chrome.storage.sync.get(null)).toEqual({});
-			expect(await store.readHashedStudentIdFromStore()).toBe(-123456);
-		});
 	});
 
 	describe('lastTimeCollected', () => {
@@ -50,12 +41,6 @@ describe('Store', () => {
 			await store.saveLastTimeCollected(1, {schedules: 1000, planCourses: 500});
 			await store.saveLastTimeCollected(1, {schedules: 3000});
 			expect(await store.readLastTimeCollected(1)).toEqual({schedules: 3000});
-		});
-
-		it('removes the legacy key from the page localStorage, without migrating it', async () => {
-			localStorage.setItem("UtnBaHelper.DataCollector", JSON.stringify({1: {schedules: 1000}}));
-			expect(await store.readLastTimeCollected(1)).toEqual({});
-			expect(localStorage.getItem("UtnBaHelper.DataCollector")).toBeNull();
 		});
 	});
 });
