@@ -1,0 +1,68 @@
+/* Its parts go straight into the toolbar of the page. */
+.utnba-helper .uh-planner-toolbar {
+    display: contents;
+}
+
+.utnba-helper .uh-planner-toolbar .view {
+    grid-area: 1 / 1;
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.utnba-helper .uh-nothing-pending {
+    margin: 24px 0;
+    text-align: center;
+}
+
+.utnba-helper .uh-planner-toolbar .uh-year-stepper {
+    grid-area: 1 / 2;
+    order: 2;
+}
+
+.utnba-helper .uh-planner-footer .summary {
+    margin: 12px 0 0;
+    font-size: 14px;
+}
+
+.utnba-helper .uh-planner-footer .notes {
+    margin: 12px 0 0;
+    color: #626262;
+    font-size: 13px;
+}
+
+.utnba-helper .uh-planner-footer .keyboard-help {
+    display: none;
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1000;
+    margin: 0;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    padding: 7px 12px;
+    background: #ffffff;
+    color: #626262;
+    font-size: 13px;
+}
+
+.utnba-helper .uh-planner-footer .keyboard-help kbd {
+    border: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: #1c1c1c;
+    font: inherit;
+    font-weight: bold;
+}
+
+/* Only for people using the keyboard. */
+.utnba-helper:has(.course:focus-visible, .course :focus-visible) .uh-planner-footer .keyboard-help {
+    display: block;
+}
+
+.utnba-helper:has(.uh-toast:not(:empty)) .uh-planner-footer .keyboard-help {
+    display: none;
+}

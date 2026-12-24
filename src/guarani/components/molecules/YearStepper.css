@@ -1,0 +1,40 @@
+.utnba-helper .uh-year-stepper {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.utnba-helper .uh-year-stepper .neighbor,
+.utnba-helper .uh-year-stepper .selected {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border: 0;
+    border-radius: 50%;
+    padding: 0;
+    background: none;
+    color: #767676;
+    transition: transform 0.15s, background-color 0.15s, color 0.15s;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.utnba-helper .uh-year-stepper button.neighbor {
+    cursor: pointer;
+}
+
+.utnba-helper .uh-year-stepper button.neighbor:hover {
+    background: #f1f1f1;
+    color: #1c1c1c;
+    transform: scale(1.2);
+}
+
+.utnba-helper .uh-year-stepper .selected {
+    color: #1c1c1c;
+    font-weight: 600;
+    transform: scale(1.3);
+}

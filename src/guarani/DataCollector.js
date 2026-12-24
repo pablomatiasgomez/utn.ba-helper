@@ -14,7 +14,7 @@ export class DataCollector {
 		this.#apiConnector = apiConnector;
 	}
 
-	#getHashedStudentId() {
+	getHashedStudentId() {
 		if (this.#hashedStudentId) return this.#hashedStudentId;
 
 		let studentId = this.#pagesDataParser.getStudentId();
@@ -26,7 +26,7 @@ export class DataCollector {
 	 * Sends the user stat with the hashed student it to keep data anonymous.
 	 */
 	logUserStat(pesoAcademico, pesoAcademicoCL2027, passingGradesAverage, allGradesAverage, passingGradesCount, failingGradesCount) {
-		return this.#apiConnector.logUserStat(this.#getHashedStudentId(), pesoAcademico, pesoAcademicoCL2027, passingGradesAverage, allGradesAverage, passingGradesCount, failingGradesCount);
+		return this.#apiConnector.logUserStat(this.getHashedStudentId(), pesoAcademico, pesoAcademicoCL2027, passingGradesAverage, allGradesAverage, passingGradesCount, failingGradesCount);
 	}
 
 	/**
@@ -36,7 +36,7 @@ export class DataCollector {
 	 * @returns {Promise<void>}
 	 */
 	async collectBackgroundDataIfNeeded() {
-		let hashedStudentId = this.#getHashedStudentId();
+		let hashedStudentId = this.getHashedStudentId();
 		// Save hashedStudentId to the extension store, so that it can be used for surveys collection (from kolla).
 		await this.#store.saveHashedStudentIdToStore(hashedStudentId);
 

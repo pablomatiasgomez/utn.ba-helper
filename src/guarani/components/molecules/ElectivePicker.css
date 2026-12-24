@@ -1,0 +1,59 @@
+.utnba-helper .uh-elective-picker h4 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.utnba-helper .uh-elective-picker p {
+    margin: 0 0 10px;
+    color: #626262;
+    font-size: 13px;
+}
+
+.utnba-helper .uh-elective-picker .options {
+    max-height: min(320px, 50vh);
+    margin: 0 -8px 10px;
+    border-top: 1px solid #dcdcdc;
+    overflow: auto;
+}
+
+.utnba-helper .uh-elective-picker .options h5 {
+    margin: 10px 8px 2px;
+    color: #626262;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.utnba-helper .uh-elective-picker .options button {
+    display: block;
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 6px;
+    padding: 6px 8px;
+    background: none;
+    color: #1c1c1c;
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.utnba-helper .uh-elective-picker .options button:hover:enabled,
+.utnba-helper .uh-elective-picker .options button[aria-pressed="true"] {
+    background: #ededed;
+}
+
+.utnba-helper .uh-elective-picker .options button[aria-pressed="true"] {
+    font-weight: bold;
+}
+
+.utnba-helper .uh-elective-picker .options button:disabled {
+    color: #626262;
+    cursor: default;
+}
+
+.utnba-helper .uh-elective-picker .options small {
+    display: block;
+    color: #626262;
+    font-weight: normal;
+}

@@ -1,0 +1,132 @@
+.utnba-helper .plan-tracking .course:focus-visible {
+    outline: 3px solid #1c1c1c;
+    outline-offset: 1px;
+}
+
+.utnba-helper .plan-tracking .course .star {
+    margin-left: 3px;
+}
+
+.utnba-helper .plan-tracking .course .uh-only-for {
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.utnba-helper .plan-tracking .uh-elective-place {
+    cursor: pointer;
+}
+
+.utnba-helper .plan-tracking .uh-elective-place .text-medium {
+    display: flex;
+    align-items: center;
+}
+
+.utnba-helper .uh-elective {
+    flex: 1;
+    min-width: 0;
+    min-height: 24px;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.utnba-helper .uh-elective.empty {
+    font-weight: normal;
+}
+
+.utnba-helper .uh-elective-place:hover .uh-elective {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* The extra space is for the outline of the cards, and it does not move the board. */
+.utnba-helper .uh-year-board {
+    margin: -6px -7px 0;
+    padding: 6px 7px 7px;
+    overflow: auto hidden;
+    scroll-margin: 12px 0;
+    view-timeline: --uh-year-board;
+}
+
+/* Moving with the keyboard, the cards stop below the years. */
+.utnba-helper .uh-years .course {
+    scroll-margin-top: 48px;
+}
+
+.utnba-helper .uh-years {
+    display: grid;
+    gap: 0 8px;
+    min-height: 340px;
+}
+
+.utnba-helper .plan-tracking .course[draggable="true"] {
+    cursor: grab;
+    transition: transform 0.15s, background-color 0.25s, opacity 0.15s;
+}
+
+.utnba-helper .plan-tracking .course[draggable="true"]:hover {
+    transform: rotate(-2deg);
+}
+
+.utnba-helper .plan-tracking .course.dragging {
+    opacity: 0.35;
+}
+
+.utnba-helper .uh-tray {
+    box-sizing: border-box;
+    margin-top: 10px;
+    border: 1px dashed #dcdcdc;
+    border-radius: 6px;
+    padding: 8px;
+    color: #626262;
+    font-size: 13px;
+}
+
+/* Without anything inside it only shows up while you drag. */
+.utnba-helper .uh-tray:not(.open):not(:has(.course:not(.hidden))) {
+    display: none;
+}
+
+.utnba-helper .uh-tray.over {
+    background: #f1f1f1;
+    box-shadow: inset 0 0 0 2px #1c1c1c;
+}
+
+.utnba-helper .uh-tray .courses {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0 6px;
+}
+
+.utnba-helper .uh-tray .course {
+    box-sizing: border-box;
+    width: 220px;
+    max-width: 100%;
+    margin: 6px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .utnba-helper .plan-tracking .course[draggable="true"] {
+        transition: none;
+    }
+}
+
+@media (max-width: 979px) {
+    .utnba-helper .uh-tray {
+        text-align: center;
+    }
+
+    .utnba-helper .uh-tray .courses {
+        justify-content: center;
+    }
+
+    .utnba-helper .uh-tray .course {
+        text-align: left;
+    }
+}

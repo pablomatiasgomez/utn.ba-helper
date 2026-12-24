@@ -1,26 +1,32 @@
-.utnba-helper .plan-tracking {
-    width: 100%;
+.utnba-helper .plan-tracking-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+    margin: 32px 0 16px;
 }
 
-.utnba-helper .plan-tracking tbody td {
-    vertical-align: top;
+.utnba-helper .plan-tracking-heading h3 {
+    margin: 0;
 }
 
-.utnba-helper .plan-tracking tbody .course {
-    margin: 10px 0;
-    border: 1px solid black;
-    border-radius: 2px;
-    padding: 4px;
+.utnba-helper .plan-tracking-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
 }
 
-.utnba-helper .plan-tracking tbody .course .text-small {
-    font-size: 11px;
-    text-align: center;
-}
+@media (max-width: 767px) {
+    .utnba-helper .plan-tracking-heading {
+        justify-content: center;
+    }
 
-.utnba-helper .plan-tracking tbody .course .text-medium {
-    font-size: 13px;
-    text-align: center;
+    .utnba-helper .plan-tracking-heading h3 {
+        width: 100%;
+        text-align: center;
+    }
 }
 
 .utnba-helper .plan-tracking tbody hr {
@@ -97,5 +103,3 @@
     padding: 0 3px;
     border-radius: 2px;
 }
-
-

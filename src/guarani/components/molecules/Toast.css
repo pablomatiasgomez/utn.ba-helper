@@ -1,0 +1,29 @@
+.utnba-helper .uh-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    z-index: 1100;
+    max-width: 90vw;
+    border-radius: 8px;
+    padding: 9px 16px;
+    background: #1c1c1c;
+    color: #ffffff;
+    font-size: 14px;
+    transform: translateX(-50%);
+}
+
+.utnba-helper .uh-toast:empty {
+    display: none;
+}
+
+.utnba-helper .uh-toast button {
+    margin: 0 0 0 8px;
+    border: 0;
+    padding: 2px 4px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: underline;
+    cursor: pointer;
+}
