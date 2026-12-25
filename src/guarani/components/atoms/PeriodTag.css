@@ -1,0 +1,41 @@
+.utnba-helper .uh-period {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.utnba-helper button.uh-period {
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 26px;
+    min-height: 24px;
+    border: 1px solid currentColor;
+    border-radius: 12px;
+    padding: 2px 7px;
+    cursor: pointer;
+}
+
+.utnba-helper button.uh-period:hover {
+    background: #ffffff;
+    color: #000000;
+}
+
+.utnba-helper .uh-period.current {
+    font-weight: bold;
+}
+
+.utnba-helper button.uh-period.conflict {
+    border-color: #a01813;
+    background: #ffffff;
+    color: #a01813;
+    font-weight: bold;
+}

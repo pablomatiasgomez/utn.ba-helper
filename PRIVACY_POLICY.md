@@ -61,6 +61,9 @@ Los datos recopilados se utilizan para:
 - **Chrome Storage:** Almacenamos tu identificador hasheado y las marcas de tiempo de la última recopilación de datos
   (para evitar envíos duplicados) localmente usando `chrome.storage.local`. Estos datos no se sincronizan con tu cuenta
   de Google ni son accesibles por las páginas web.
+- **Planificación de la carrera:** Si usás el planificador de "Seguimiento de Plan", guardamos localmente, asociados a tu
+  identificador hasheado, los períodos y las electivas que elegís, y el estado de tus materias en la última
+  sincronización (para avisarte qué cambió). No se envían a nuestro servidor y se borran al desinstalar la extensión.
 
 ### Almacenamiento en Servidor
 
@@ -180,6 +183,9 @@ Collected data is used to:
 - **Chrome Storage:** We store your hashed identifier and the timestamps of the last data collection (to avoid duplicate
   submissions) locally using `chrome.storage.local`. This data is not synced to your Google account and is not accessible
   to web pages.
+- **Course planning:** If you use the planner in "Seguimiento de Plan", we store locally, linked to your hashed
+  identifier, the periods and electives you choose, and the status of your courses in the last synchronization (to tell
+  you what changed). They are not sent to our server and are deleted when you uninstall the extension.
 
 ### Server Storage
 

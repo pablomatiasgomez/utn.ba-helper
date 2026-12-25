@@ -1,0 +1,98 @@
+.utnba-helper .plan-tracking .course.uh-final-exam {
+    padding: 2px 6px;
+    background: #ffcc00;
+    color: #000000;
+}
+
+.utnba-helper .plan-tracking .course.uh-final-exam.passed {
+    background: #55bb55;
+}
+
+.utnba-helper .plan-tracking .course.uh-final-exam.conflict {
+    background: #b3211c;
+    color: #ffffff;
+}
+
+.utnba-helper .uh-final-exam .name {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 30px;
+    margin: 0;
+    border: 0;
+    padding: 4px 7px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.utnba-helper .uh-final-exam button.name {
+    cursor: pointer;
+}
+
+/* The stub is glued to its course by a strip of the same color, with a row of pills on top that look like holes.
+   All of it belongs to the stub, so it moves with it. */
+.utnba-helper .plan-tracking .course.has-stub {
+    margin-bottom: 3px;
+}
+
+.utnba-helper .plan-tracking .course.stub {
+    transform-origin: 100% -3px;
+}
+
+.utnba-helper .uh-final-exam.stub::after {
+    content: "";
+    position: absolute;
+    inset: -4px 4px auto;
+    height: 5px;
+    background: inherit;
+}
+
+.utnba-helper .uh-final-exam .perforation {
+    position: absolute;
+    z-index: 1;
+    inset: -3px 0 auto;
+    height: 3px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 4px;
+    overflow: hidden;
+}
+
+.utnba-helper .uh-final-exam .perforation i {
+    flex: none;
+    width: 8px;
+    height: 3px;
+    border-radius: 2px;
+    background: #ffffff;
+}
+
+/* It tears from the left, the top right corner stays in place. */
+.utnba-helper .uh-final-exam.stub:hover {
+    z-index: 1;
+}
+
+.utnba-helper .uh-final-exam.stub:hover::after,
+.utnba-helper .uh-final-exam.stub.dragging::after,
+.utnba-helper .uh-final-exam.stub.dragging .perforation {
+    display: none;
+}
+
+/* While it tears, a strip of its own color goes behind the pills so the holes stay on the card. */
+.utnba-helper .uh-final-exam.stub:hover::before {
+    content: "";
+    position: absolute;
+    inset: -9px 0 auto;
+    height: 10px;
+    background: linear-gradient(#ffcc00, #ffcc00) bottom / calc(100% - 8px) 2.5px no-repeat;
+}
+
+.utnba-helper .uh-final-exam.stub.dragging::before {
+    display: none;
+}

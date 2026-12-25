@@ -43,4 +43,19 @@ describe('Store', () => {
 			expect(await store.readLastTimeCollected(1)).toEqual({schedules: 3000});
 		});
 	});
+
+	describe('coursePlan', () => {
+		it('returns undefined when nothing was saved', async () => {
+			expect(await store.readCoursePlan(1, "K23")).toBeUndefined();
+		});
+
+		it('keeps the plan of each student and each plan code separately', async () => {
+			await store.saveCoursePlan(1, "K23", {version: 1});
+			await store.saveCoursePlan(1, "K08", {version: 2});
+			await store.saveCoursePlan(2, "K23", {version: 3});
+			expect(await store.readCoursePlan(1, "K23")).toEqual({version: 1});
+			expect(await store.readCoursePlan(1, "K08")).toEqual({version: 2});
+			expect(await store.readCoursePlan(2, "K23")).toEqual({version: 3});
+		});
+	});
 });
