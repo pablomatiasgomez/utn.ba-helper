@@ -3,6 +3,10 @@ import './PlanTrackingCustomPage.css';
 import {CustomPages} from './CustomPages.js';
 import {getCicloLectivo} from '../CicloLectivo.js';
 import {escapeHtml} from './RenderHelpers.js';
+import {CourseCard} from '../components/molecules/CourseCard.js';
+import {PlanTable} from '../components/organisms/PlanTable.js';
+import {DependencyList} from '../components/molecules/DependencyList.js';
+import {highlightDependencies} from '../components/organisms/DependencyHighlighter.js';
 
 const TRANSLATIONS = {
 	"SIGNED": "Firmada",
@@ -27,6 +31,7 @@ export class PlanTrackingCustomPage {
 
 	#createPage(planCode, coursesHistory) {
 		let promises = [];
+		highlightDependencies(this.#container);
 
 		this.#container.insertAdjacentHTML("beforeend", `<h3>Plan ${escapeHtml(planCode)}</h3>`);
 
@@ -194,7 +199,7 @@ export class PlanTrackingCustomPage {
 				} else if (course.canRegister) {
 					status = "Puede " + TRANSLATIONS["REGISTER"].toLowerCase();
 					backgroundColor = "#5555bb";
-					color = "#f1f1f1";
+					color = "#ffffff";
 				}
 
 				let hr = "";
@@ -213,32 +218,18 @@ export class PlanTrackingCustomPage {
 					}
 				}
 
-				let getDependenciesLines = dependencyKind => course.dependencies
-					.filter(dependency => dependency.kind === dependencyKind)
-					.map(dependency => {
-						let line = `${TRANSLATIONS[dependency.requirement]} [${escapeHtml(dependency.courseCode)}] ${escapeHtml(courseNamesByCode[dependency.courseCode] || "")}`;
-						if (hasCourse(dependency.requirement, dependency.courseCode)) line = `<s>${line}</s>`;
-						return line;
-					})
-					.join("<br>");
-
 				return `
 					${hr}
 					${showExtraElectivesButton}
-					<div class="course level-${escapeHtml(level)} ${divClass}" style="background-color:${backgroundColor};color:${color}">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para ${TRANSLATIONS["REGISTER"].toLowerCase()}</u>:<br>
-								${getDependenciesLines("REGISTER")}
-								<br><br>
-								<u>Para ${TRANSLATIONS["TAKE_FINAL_EXAM"].toLowerCase()}</u>:<br>
-								${getDependenciesLines("TAKE_FINAL_EXAM")}
-							</span>
-						</span>
-						<div class="text-small">[${escapeHtml(course.courseCode)}] ${status ? " - " + status : ""}</div>
-						<div class="text-medium">${escapeHtml(course.courseName)}<a class="no-ajax" href="${escapeHtml(CustomPages.getCourseResultsUrl(course.courseCode))}" target="_blank">&#x2197;</a></div>
-					</div>`;
+					${CourseCard({
+						course,
+						status: status || "Bloqueada",
+						backgroundColor,
+						color,
+						isHidden: divClass === "hidden",
+						url: CustomPages.getCourseResultsUrl(course.courseCode),
+						details: DependencyList({course, courseNamesByCode, hasCourse}),
+					})}`;
 			}).join("");
 		};
 
@@ -247,16 +238,7 @@ export class PlanTrackingCustomPage {
 			.map(course => course.level))]
 			.sort();
 
-		let ths = levels.map(level => `<th>Nivel ${escapeHtml(level)}</th>`).join("");
-		let tds = levels.map(level => `<td>${getCoursesHtml(level)}</td>`).join("");
-		this.#planDiv.innerHTML = `
-			<table class="plan-tracking">
-				<tbody>
-					<tr>${ths}</tr>
-					<tr>${tds}</tr>
-				</tbody>
-			</table>
-		`;
+		this.#planDiv.innerHTML = PlanTable({columns: levels.map(level => ({title: `Nivel ${level}`, html: getCoursesHtml(level)}))});
 
 		this.#planDiv.querySelectorAll("table .show-electives").forEach(element => {
 			element.addEventListener("click", e => {
