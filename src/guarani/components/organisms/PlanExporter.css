@@ -1,0 +1,100 @@
+/* Always the last one of its row. */
+.utnba-helper .uh-plan-exporter {
+    order: 1;
+}
+
+.utnba-helper .uh-export-dialog {
+    box-sizing: border-box;
+    width: min(1160px, 95vw);
+    max-height: 94vh;
+    margin: auto;
+    border: 0;
+    border-radius: 12px;
+    padding: 22px;
+    background: #ffffff;
+    color: #1c1c1c;
+}
+
+.utnba-helper .uh-export-dialog::backdrop {
+    background: rgb(0 0 0 / 47%);
+}
+
+.utnba-helper .uh-export-dialog .title,
+.utnba-helper .uh-export-dialog .options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 14px;
+}
+
+.utnba-helper .uh-export-dialog .title h3 {
+    margin: 0;
+}
+
+/* Moves the X so that its drawing, and not its round background, ends where the preview ends. */
+.utnba-helper .uh-export-dialog .title .uh-button {
+    margin-right: -13px;
+}
+
+.utnba-helper .uh-export-dialog .format .uh-select {
+    display: none;
+}
+
+.utnba-helper .uh-export-dialog .options .content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.utnba-helper .uh-export-dialog .preview {
+    box-sizing: border-box;
+    max-height: 66vh;
+    overflow: auto;
+    border-radius: 8px;
+    padding: 14px;
+    background: #dedede;
+}
+
+.utnba-helper .uh-export-dialog .preview canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: 0 2px 12px rgb(0 0 0 / 20%);
+}
+
+@media (max-width: 1020px) {
+    /* The format and the download share the first line, and the options go below. */
+    .utnba-helper .uh-export-dialog {
+        padding: 16px;
+    }
+
+    .utnba-helper .uh-export-dialog .options {
+        gap: 22px 8px;
+        margin-bottom: 22px;
+    }
+
+    .utnba-helper .uh-export-dialog .options .content {
+        order: 1;
+        flex-basis: 100%;
+    }
+
+    /* On small screens it is better to scroll than to read tiny letters. */
+    .utnba-helper .uh-export-dialog .preview canvas {
+        width: 900px;
+        max-width: none;
+    }
+}
+
+/* On phones the format is a dropdown, so it fits next to the download. */
+@media (max-width: 600px) {
+    .utnba-helper .uh-export-dialog .format .uh-segmented {
+        display: none;
+    }
+
+    .utnba-helper .uh-export-dialog .format .uh-select {
+        display: block;
+    }
+}

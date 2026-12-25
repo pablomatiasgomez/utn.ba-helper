@@ -3,6 +3,8 @@ import './PlanTrackingCustomPage.css';
 import {CustomPages} from './CustomPages.js';
 import {getCicloLectivo} from '../CicloLectivo.js';
 import {escapeHtml} from './RenderHelpers.js';
+import {resolveCourseStatuses} from '../plan/CourseStatuses.js';
+import {PlanExporter} from '../components/organisms/PlanExporter.js';
 
 const TRANSLATIONS = {
 	"SIGNED": "Firmada",
@@ -19,6 +21,7 @@ export class PlanTrackingCustomPage {
 	#services;
 	#gradesSummaryDiv;
 	#planDiv;
+	#actionsDiv;
 
 	constructor(container, services) {
 		this.#container = container;
@@ -35,6 +38,11 @@ export class PlanTrackingCustomPage {
 		promises.push(this.#buildGradesSummary(coursesHistory));
 
 		this.#container.insertAdjacentHTML("beforeend", "<hr>");
+
+		this.#container.insertAdjacentHTML("beforeend", `<div class="plan-tracking-heading"><h3>Plan de estudios</h3></div>`);
+		this.#actionsDiv = document.createElement("div");
+		this.#actionsDiv.className = "plan-tracking-actions";
+		this.#container.lastElementChild.appendChild(this.#actionsDiv);
 
 		this.#planDiv = document.createElement("div");
 		this.#container.appendChild(this.#planDiv);
@@ -119,6 +127,7 @@ export class PlanTrackingCustomPage {
 	async #loadPlan(planCode, coursesHistory) {
 		if (!planCode) return;
 		let planCourses = await this.#services.apiConnector.getPlanCourses(planCode);
+		new PlanExporter(this.#actionsDiv, {planCode, planCourses, coursesHistory});
 		return this.#loadPlanCourses(planCourses, coursesHistory);
 	}
 
@@ -128,37 +137,13 @@ export class PlanTrackingCustomPage {
 			return courseNamesByCode;
 		}, {});
 
-		// For signed courses we consider both passed and signed, and remove duplicates.
-		let passedCourses = coursesHistory.finalExams.filter(course => course.isPassed).map(course => course.courseCode);
-		let signedCourses = [...new Set([...passedCourses, ...coursesHistory.courses.filter(course => course.isPassed).map(course => course.courseCode)])];
-		let inProgressCourses = coursesHistory.courses.filter(course => course.isInProgress).map(course => course.courseCode);
-		// A course is only shown as expired when every regularidad we have for it is expired.
-		// A later valid one (e.g. a recursada) or an already passed final take precedence.
-		let expiredCourses = [...new Set(coursesHistory.courses.filter(course => course.isPassed).map(course => course.courseCode))]
-			.filter(courseCode => !passedCourses.includes(courseCode)) // No final exam for this course
-			.filter(courseCode => coursesHistory.courses.filter(course => course.isPassed && course.courseCode === courseCode).every(course => course.isExpired)); // All expired
-		let courseRequirementToArray = {
-			"SIGNED": signedCourses,
-			"PASSED": passedCourses,
-		};
-		let hasCourse = (requirement, courseCode) => courseRequirementToArray[requirement].includes(courseCode);
+		let {courses, hasCourse} = resolveCourseStatuses(planCourses, coursesHistory);
 
 		let getCoursesHtml = level => {
 			let lastWasElective = false;
 			let showExtraElectivesButtonAdded = false;
-			return planCourses.filter(course => {
+			return courses.filter(course => {
 				return course.level === level;
-			}).map(course => {
-				let meetsDependencies = kind => course.dependencies
-					.filter(dependency => dependency.kind === kind)
-					.every(dependency => hasCourse(dependency.requirement, dependency.courseCode));
-				course.isSigned = hasCourse("SIGNED", course.courseCode);
-				course.isPassed = hasCourse("PASSED", course.courseCode);
-				course.isInProgress = inProgressCourses.includes(course.courseCode);
-				course.isExpired = expiredCourses.includes(course.courseCode);
-				course.canRegister = meetsDependencies("REGISTER");
-				course.canTakeFinalExam = meetsDependencies("TAKE_FINAL_EXAM");
-				return course;
 			}).sort((c1, c2) => {
 				let courseWeight = course => {
 					let w;
