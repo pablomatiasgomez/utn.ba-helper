@@ -1,0 +1,25 @@
+.utnba-helper .uh-degree-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.utnba-helper .uh-degree-summary > div {
+    flex: 1 1 320px;
+}
+
+.utnba-helper .uh-degree-summary .notes {
+    margin-top: 2px;
+    color: #626262;
+    font-size: 13px;
+}
+
+@media (max-width: 767px) {
+    .utnba-helper .uh-degree-summary {
+        justify-content: center;
+        text-align: center;
+    }
+}

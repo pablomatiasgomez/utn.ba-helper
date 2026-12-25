@@ -16,14 +16,14 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 						</ul>
 					</div>
 					<div class="footnote"><sup>c</sup> La nota ponderada es calculada por el "UTN.BA Helper" según <a href="https://www.frba.utn.edu.ar/wp-content/uploads/2019/09/ordenanza_1549.pdf" target="_blank">Ordenanza Nº 1549</a>.</div>
-				</div></div><hr><div>
+				</div></div><hr><div class="uh-toolbar"></div><div>
 			<table class="plan-tracking">
 				<tbody>
 					<tr><th>Nivel 1</th><th>Nivel 2</th><th>Nivel 5</th></tr>
 					<tr><td>
 					
 					
-					<div class="course level-1 " style="background-color:#55bb55;color:#000000">
+					<div class="course level-1 " data-course-code="950220" style="background-color:#55bb55;color:#000000">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -39,7 +39,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					
 					
-					<div class="course level-1 " style="background-color:#55bb55;color:#000000">
+					<div class="course level-1 " data-course-code="950605" style="background-color:#55bb55;color:#000000">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -55,7 +55,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					
 					
-					<div class="course level-1 " style="background-color:#55bb55;color:#000000">
+					<div class="course level-1 " data-course-code="950701" style="background-color:#55bb55;color:#000000">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -71,7 +71,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					
 					
-					<div class="course level-1 " style="background-color:#55bb55;color:#000000">
+					<div class="course level-1 " data-course-code="951604" style="background-color:#55bb55;color:#000000">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -87,7 +87,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					
 					
-					<div class="course level-1 " style="background-color:#ff8c42;color:#000000">
+					<div class="course level-1 " data-course-code="950299" style="background-color:#ff8c42;color:#000000">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -103,7 +103,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					
 					
-					<div class="course level-1 " style="background-color:#ffcc00;color:#000000">
+					<div class="course level-1 " data-course-code="950702" style="background-color:#ffcc00;color:#000000">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -119,7 +119,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					
 					
-					<div class="course level-1 " style="background-color:#ffcc00;color:#000000">
+					<div class="course level-1 " data-course-code="951407" style="background-color:#ffcc00;color:#000000">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -135,7 +135,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					
 					
-					<div class="course level-1 " style="background-color:#5555bb;color:#f1f1f1">
+					<div class="course level-1 " data-course-code="951601" style="background-color:#5555bb;color:#f1f1f1">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -151,7 +151,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div></td><td>
 					
 					
-					<div class="course level-2 " style="background-color:#ffcc00;color:#000000">
+					<div class="course level-2 " data-course-code="950703" style="background-color:#ffcc00;color:#000000">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -167,7 +167,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					
 					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
+					<div class="course level-2 " data-course-code="950221" style="background-color:#5555bb;color:#f1f1f1">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -183,7 +183,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					
 					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
+					<div class="course level-2 " data-course-code="950222" style="background-color:#5555bb;color:#f1f1f1">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -199,7 +199,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					
 					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
+					<div class="course level-2 " data-course-code="950297" style="background-color:#5555bb;color:#f1f1f1">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -215,7 +215,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					
 					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
+					<div class="course level-2 " data-course-code="950606" style="background-color:#5555bb;color:#f1f1f1">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -231,7 +231,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					
 					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
+					<div class="course level-2 " data-course-code="950704" style="background-color:#5555bb;color:#f1f1f1">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -247,7 +247,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					
 					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
+					<div class="course level-2 " data-course-code="951602" style="background-color:#5555bb;color:#f1f1f1">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -263,7 +263,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div></td><td>
 					
 					
-					<div class="course level-5 " style="background-color:#7e7e7e;color:#000000">
+					<div class="course level-5 " data-course-code="950231" style="background-color:#7e7e7e;color:#000000">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -279,7 +279,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					
 					
-					<div class="course level-5 " style="background-color:#7e7e7e;color:#000000">
+					<div class="course level-5 " data-course-code="950234" style="background-color:#7e7e7e;color:#000000">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -295,7 +295,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					<hr><div>Electivas:</div>
 					<a href="#" class="show-electives" data-level="5">&gt; Mostrar todas</a>
-					<div class="course level-5 hidden" style="background-color:#7e7e7e;color:#000000">
+					<div class="course level-5 hidden" data-course-code="950238" style="background-color:#7e7e7e;color:#000000">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -311,7 +311,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					
 					
-					<div class="course level-5 hidden" style="background-color:#7e7e7e;color:#000000">
+					<div class="course level-5 hidden" data-course-code="950241" style="background-color:#7e7e7e;color:#000000">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -327,7 +327,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					
 					
-					<div class="course level-5 hidden" style="background-color:#7e7e7e;color:#000000">
+					<div class="course level-5 hidden" data-course-code="950248" style="background-color:#7e7e7e;color:#000000">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -343,7 +343,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 					</div>
 					
 					
-					<div class="course level-5 hidden" style="background-color:#7e7e7e;color:#000000">
+					<div class="course level-5 hidden" data-course-code="950249" style="background-color:#7e7e7e;color:#000000">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
