@@ -31,6 +31,9 @@
     "jest": {
       "glob": "^14.0.7",
       "minimatch": "^11.0.10"
+    },
+    "jest-environment-jsdom": {
+      "parse5": "^8.1.1"
     }
   }
 }
