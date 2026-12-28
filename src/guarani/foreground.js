@@ -47,6 +47,13 @@
 
 	// Events used in PreInscriptionPage:
 	wrap("kernelEvents", () => {
+		// Known pages that are not part of the Guaraní app, so they don't have `kernel`: the ones outside of /autogestion/grado
+		// (which we don't handle, see main.js), and the maintenance page, which is served under any url.
+		// Any other page without `kernel` is still reported, so that we find out if something changes in the site.
+		let isInGradoPage = window.location.pathname.startsWith("/autogestion/grado");
+		let isMaintenancePage = document.title.trim() === "Sitio en Mantenimiento";
+		if (typeof kernel === "undefined" && (!isInGradoPage || isMaintenancePage)) return;
+
 		let forwardKernelEvent = kernelEventName => kernel.evts.escuchar(kernelEventName, wrap(`kernelEvent.${kernelEventName}`, e => {
 			window.dispatchEvent(new CustomEvent(`__utn_ba_event_${kernelEventName}`, {detail: e}));
 		}), true);
