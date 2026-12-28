@@ -10,6 +10,9 @@ import {Store} from './Store.js';
 import {PagesDataParser} from './PagesDataParser.js';
 
 (function () {
+	// Skip Kolla's own error page (e.g. when it fails to connect to its DB), there is no survey in it.
+	if (document.title.trim() === "Error en la operación") return;
+
 	initializeEmbrace("main-kolla");
 
 	let apiConnector = new ApiConnector();
@@ -24,7 +27,9 @@ import {PagesDataParser} from './PagesDataParser.js';
 		}
 		log.message("Entering kolla survey", 'info', {attributes: {location_href: location.href}});
 
-		document.getElementById("btn-finalizar").addEventListener("mousedown", () => {
+		let finishButton = document.getElementById("btn-finalizar");
+		if (!finishButton) throw new Error(`Couldn't find btn-finalizar in kolla page. HTML: ${document.documentElement.outerHTML}`);
+		finishButton.addEventListener("mousedown", () => {
 			utils.runAsync("surveyFinished", async function surveyFinished() {
 				let hashedStudentId = await store.readHashedStudentIdFromStore();
 				if (!hashedStudentId) throw new Error(`Couldn't find hashedStudentId within form url ${location.href}.`);
