@@ -14,7 +14,7 @@
   "content_scripts": [
     {
       "matches": [
-        "*://*.guarani.frba.utn.edu.ar/*"
+        "*://*.guarani.frba.utn.edu.ar/autogestion/grado*"
       ],
       "js": [
         "guarani/main.js"
@@ -25,7 +25,7 @@
     },
     {
       "matches": [
-        "*://*.guarani.frba.utn.edu.ar/*"
+        "*://*.guarani.frba.utn.edu.ar/autogestion/grado*"
       ],
       "js": [
         "guarani/foreground.js"

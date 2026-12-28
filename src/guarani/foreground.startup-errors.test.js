@@ -49,12 +49,11 @@ describe('foreground without kernel', () => {
 		expectHistoryToBePatched();
 	});
 
-	it.each([
-		["the landing page", "/autogestion/", "Autogestion - UTN FRBA"],
-		["the maintenance page, served under a grado url", "/autogestion/grado/noticias", "Sitio en Mantenimiento"],
-	])('does not forward an error in %s', async (_, path, title) => {
-		await loadForeground(path, title);
+	it('does nothing in the maintenance page, served under a grado url', async () => {
+		let originalPushState = window.history.pushState;
+		await loadForeground("/autogestion/grado/noticias", "Sitio en Mantenimiento");
 		expect(errorEvents).toEqual([]);
+		expect(window.history.pushState).toBe(originalPushState);
 	});
 
 	it('forwards an error in a grado page with an unknown title', async () => {

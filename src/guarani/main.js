@@ -16,6 +16,8 @@ import {InscripcionAExamenesPage} from './pages/InscripcionAExamenesPage.js';
 (function () {
 	// Skip non-HTML documents (e.g. PDF exports), they match our content script pattern but there is nothing to handle there.
 	if (document.contentType !== "text/html") return;
+	// Same for the maintenance page, which is served under any url.
+	if (document.title.trim() === "Sitio en Mantenimiento") return;
 
 	initializeEmbrace("main");
 
