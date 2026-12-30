@@ -58,6 +58,28 @@ describe('main-kolla startup', () => {
 		expect(errors[0].message).not.toContain("Something unknown");
 	});
 
+	// Builds, from the pending survey, the form that Kolla shows for a completed one.
+	let getReadOnlySurvey = () => {
+		let html = readFileSync(new URL('./__fixtures__/kolla/survey_pending.html', import.meta.url), "latin1");
+		let doc = new DOMParser().parseFromString(html, "text/html");
+		doc.getElementById("btn-finalizar").remove();
+		doc.querySelectorAll("#formulario input[type=radio], #formulario textarea").forEach(field => field.setAttribute("disabled", ""));
+		return doc;
+	};
+
+	it('does not log an error in a completed survey that is shown as read only', async () => {
+		await loadMainKolla(getReadOnlySurvey().documentElement.innerHTML);
+		expect(initializeEmbrace).toHaveBeenCalledTimes(1);
+		expect(getLoggedErrors()).toEqual([]);
+	});
+
+	it('logs an error in a survey without the finish button that still has enabled fields', async () => {
+		let doc = getReadOnlySurvey();
+		doc.querySelector("#formulario textarea").removeAttribute("disabled");
+		await loadMainKolla(doc.documentElement.innerHTML);
+		expect(getLoggedErrors().length).toBe(1);
+	});
+
 	it('subscribes to the finish button in a pending survey', async () => {
 		jest.spyOn(HTMLElement.prototype, 'addEventListener');
 		await loadMainKolla(readFileSync(new URL('./__fixtures__/kolla/survey_pending.html', import.meta.url), "latin1"));

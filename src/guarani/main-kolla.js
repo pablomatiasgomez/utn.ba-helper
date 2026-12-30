@@ -23,7 +23,11 @@ import {PagesDataParser} from './PagesDataParser.js';
 		let store = new Store();
 		let pagesDataParser = new PagesDataParser(utils);
 
-		if (pagesDataParser.kollaSurveyFormCompleted(document)) {
+		// Kolla can also show the answers of a completed survey, using the same form but with all its fields disabled and without the finish button.
+		// This is not part of kollaSurveyFormCompleted because the parser also uses it, and these forms do have the course and professor data.
+		let answerFields = Array.from(document.querySelectorAll("#formulario input[type=radio], #formulario textarea"));
+		let isReadOnly = answerFields.length > 0 && answerFields.every(field => field.disabled) && !document.getElementById("btn-finalizar");
+		if (isReadOnly || pagesDataParser.kollaSurveyFormCompleted(document)) {
 			log.message("Exiting completed kolla survey", 'info', {attributes: {location_href: location.href}});
 			return;
 		}
