@@ -13,6 +13,8 @@ const {PagesDataParser} = await import('./PagesDataParser.js');
  * Tests the parsing of kolla surveys, using a pending survey captured from kolla (anonymized: professor name and tokens).
  */
 const SURVEY_PENDING_HTML = fs.readFileSync(path.resolve(__dirname, './__fixtures__/kolla/survey_pending.html'), 'utf8');
+// Captured from a completed survey, with the professor, answers and ids replaced.
+const SURVEY_READ_ONLY_HTML = fs.readFileSync(path.resolve(__dirname, './__fixtures__/kolla/survey_completed_read_only.html'), 'utf8');
 const INICIO_ALUMNO = JSON.parse(fs.readFileSync(path.resolve(__dirname, './__fixtures__/guarani-responses/inicio_alumno.json'), 'utf8'));
 
 const QUESTIONS_COUNT = 17;
@@ -62,6 +64,51 @@ describe('PagesDataParser.parseKollaSurveyForm with a captured survey', () => {
 		let doc = parseDoc(SURVEY_PENDING_HTML);
 		doc.body.insertAdjacentHTML("afterbegin", `<div class="alert alert-success">La encuesta 'Operaciones Unitarias I (231141) - Comisión: V4573' ya ha sido respondida.</div>`);
 		expect(pagesDataParser.parseKollaSurveyForm(doc, SURVEY_PENDING_HTML)).toEqual([]);
+	});
+});
+
+describe('PagesDataParser with a completed survey that is shown as read only', () => {
+	let pagesDataParser = new PagesDataParser({logHTML: jest.fn()});
+
+	it('detects it as read only, but not as completed', () => {
+		let doc = parseDoc(SURVEY_READ_ONLY_HTML);
+		expect(pagesDataParser.kollaSurveyFormReadOnly(doc)).toBe(true);
+		expect(pagesDataParser.kollaSurveyFormCompleted(doc)).toBe(false);
+	});
+
+	it('does not detect other forms as read only', () => {
+		let withEnabledField = parseDoc(SURVEY_READ_ONLY_HTML);
+		withEnabledField.querySelector("#formulario textarea").removeAttribute("disabled");
+		expect(pagesDataParser.kollaSurveyFormReadOnly(withEnabledField)).toBe(false);
+
+		let withFinishButton = parseDoc(SURVEY_READ_ONLY_HTML);
+		withFinishButton.querySelector("#formulario").insertAdjacentHTML("beforeend", `<button id="btn-finalizar">Finalizar</button>`);
+		expect(pagesDataParser.kollaSurveyFormReadOnly(withFinishButton)).toBe(false);
+
+		expect(pagesDataParser.kollaSurveyFormReadOnly(parseDoc(SURVEY_PENDING_HTML))).toBe(false);
+	});
+
+	it('does not detect the message of a completed survey as read only', () => {
+		let doc = parseDoc(`<div class="alert alert-success">Gracias por completar la encuesta.</div>`);
+		expect(pagesDataParser.kollaSurveyFormCompleted(doc)).toBe(true);
+		expect(pagesDataParser.kollaSurveyFormReadOnly(doc)).toBe(false);
+	});
+
+	it('still parses its course, professor and answers', () => {
+		let surveys = pagesDataParser.parseKollaSurveyForm(parseDoc(SURVEY_READ_ONLY_HTML), SURVEY_READ_ONLY_HTML);
+		expect(surveys).toHaveLength(1);
+		expect(surveys[0]).toMatchObject({
+			surveyKind: "DOCENTE",
+			year: 2026,
+			quarter: "A",
+			classCode: "K2099",
+			courseCode: "082026",
+			professorName: "DOCENTE ANONIMO H",
+			professorRole: "ADJUNTO",
+		});
+		expect(surveys[0].surveyFieldValues).toHaveLength(26);
+		expect(surveys[0].surveyFieldValues[0]).toEqual({question: "¿Asiste regularmente a clases?", value: 100});
+		expect(surveys[0].surveyFieldValues.map(field => field.value)).toContain("Respuesta de ejemplo");
 	});
 });
 

@@ -595,6 +595,18 @@ export class PagesDataParser {
 	}
 
 	/**
+	 * returns whether the given kollaDoc shows the answers of a completed survey, which uses the same form but with all its
+	 * fields disabled and without the finish button.
+	 * Unlike the ones in kollaSurveyFormCompleted, these do have the course and professor data, so they can still be parsed.
+	 * @param kollaDoc Document or Element to query inside.
+	 * @returns boolean
+	 */
+	kollaSurveyFormReadOnly(kollaDoc) {
+		let answerFields = Array.from(kollaDoc.querySelectorAll("#formulario input[type=radio], #formulario textarea"));
+		return answerFields.length > 0 && answerFields.every(field => field.disabled) && !kollaDoc.querySelector("#btn-finalizar");
+	}
+
+	/**
 	 * Parses the kollaDoc of the Kolla forms, and returns the survey form data along with the answers.
 	 * @param kollaDoc Document or Element to query inside.
 	 * @param htmlForLog raw HTML used in error messages for debugging.
