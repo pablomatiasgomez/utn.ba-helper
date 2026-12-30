@@ -3,12 +3,16 @@ import {readFileSync} from 'fs';
 
 const initializeEmbrace = jest.fn();
 jest.unstable_mockModule('../Embrace.js', () => ({initializeEmbrace}));
+const log = {message: jest.fn(), logException: jest.fn()};
+jest.unstable_mockModule('@embrace-io/web-sdk', () => ({log}));
 
 /**
  * main-kolla.js runs when imported (it is a content script), using the current document.
  */
 describe('main-kolla startup', () => {
 	const SURVEY_URL = "/?ai=kolla||40000112&tm=1&h=53&t=TOKEN";
+	// Captured from a completed survey, with the professor, answers and ids replaced.
+	const READ_ONLY_SURVEY = readFileSync(new URL('./__fixtures__/kolla/survey_completed_read_only.html', import.meta.url), "utf8");
 
 	let loadMainKolla = async (html, url = SURVEY_URL) => {
 		window.history.replaceState(null, "", url);
@@ -58,23 +62,25 @@ describe('main-kolla startup', () => {
 		expect(errors[0].message).not.toContain("Something unknown");
 	});
 
-	// Builds, from the pending survey, the form that Kolla shows for a completed one.
-	let getReadOnlySurvey = () => {
-		let html = readFileSync(new URL('./__fixtures__/kolla/survey_pending.html', import.meta.url), "latin1");
-		let doc = new DOMParser().parseFromString(html, "text/html");
-		doc.getElementById("btn-finalizar").remove();
-		doc.querySelectorAll("#formulario input[type=radio], #formulario textarea").forEach(field => field.setAttribute("disabled", ""));
-		return doc;
+	let expectExitingCompletedSurvey = reason => {
+		expect(getLoggedErrors()).toEqual([]);
+		expect(log.message.mock.calls).toEqual([
+			["Exiting completed kolla survey", "info", {attributes: {location_href: window.location.href, reason: reason}}],
+		]);
 	};
 
-	it('does not log an error in a completed survey that is shown as read only', async () => {
-		await loadMainKolla(getReadOnlySurvey().documentElement.innerHTML);
-		expect(initializeEmbrace).toHaveBeenCalledTimes(1);
-		expect(getLoggedErrors()).toEqual([]);
+	it('exits in a completed survey that shows a message', async () => {
+		await loadMainKolla(`<head></head><body><div class="alert alert-success">Gracias por completar la encuesta.</div></body>`);
+		expectExitingCompletedSurvey("message");
+	});
+
+	it('exits in a completed survey that is shown as read only', async () => {
+		await loadMainKolla(READ_ONLY_SURVEY);
+		expectExitingCompletedSurvey("read_only");
 	});
 
 	it('logs an error in a survey without the finish button that still has enabled fields', async () => {
-		let doc = getReadOnlySurvey();
+		let doc = new DOMParser().parseFromString(READ_ONLY_SURVEY, "text/html");
 		doc.querySelector("#formulario textarea").removeAttribute("disabled");
 		await loadMainKolla(doc.documentElement.innerHTML);
 		expect(getLoggedErrors().length).toBe(1);

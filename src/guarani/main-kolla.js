@@ -28,7 +28,7 @@ import {PagesDataParser} from './PagesDataParser.js';
 		let answerFields = Array.from(document.querySelectorAll("#formulario input[type=radio], #formulario textarea"));
 		let isReadOnly = answerFields.length > 0 && answerFields.every(field => field.disabled) && !document.getElementById("btn-finalizar");
 		if (isReadOnly || pagesDataParser.kollaSurveyFormCompleted(document)) {
-			log.message("Exiting completed kolla survey", 'info', {attributes: {location_href: location.href}});
+			log.message("Exiting completed kolla survey", 'info', {attributes: {location_href: location.href, reason: isReadOnly ? "read_only" : "message"}});
 			return;
 		}
 		log.message("Entering kolla survey", 'info', {attributes: {location_href: location.href}});
