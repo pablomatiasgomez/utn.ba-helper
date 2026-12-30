@@ -2,6 +2,37 @@
     width: 100%;
 }
 
+.utnba-helper .plan-tracking-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+    margin: 32px 0 16px;
+}
+
+.utnba-helper .plan-tracking-heading h3 {
+    margin: 0;
+}
+
+.utnba-helper .plan-tracking-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+@media (max-width: 767px) {
+    .utnba-helper .plan-tracking-heading {
+        justify-content: center;
+    }
+
+    .utnba-helper .plan-tracking-heading h3 {
+        width: 100%;
+        text-align: center;
+    }
+}
+
 .utnba-helper .plan-tracking tbody td {
     vertical-align: top;
 }
@@ -97,5 +128,3 @@
     padding: 0 3px;
     border-radius: 2px;
 }
-
-

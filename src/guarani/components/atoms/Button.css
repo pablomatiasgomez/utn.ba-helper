@@ -1,0 +1,102 @@
+.utnba-helper .uh-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: 36px;
+    margin: 0;
+    border: 0;
+    border-radius: 6px;
+    padding: 7px 14px;
+    background: #ededed;
+    color: #1c1c1c;
+    font: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    white-space: nowrap;
+    text-decoration: none;
+    text-shadow: none;
+    cursor: pointer;
+}
+
+.utnba-helper .uh-button:hover {
+    background: #dedede;
+}
+
+.utnba-helper .uh-button:focus-visible {
+    outline: 3px solid #1c1c1c;
+    outline-offset: 2px;
+}
+
+.utnba-helper .uh-button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.utnba-helper .uh-button-dark {
+    background: #1c1c1c;
+    color: #ffffff;
+}
+
+.utnba-helper .uh-button-dark:hover {
+    background: #444444;
+}
+
+.utnba-helper .uh-button-danger {
+    background: #b3211c;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.utnba-helper .uh-button-danger:hover {
+    background: #8f1814;
+}
+
+.utnba-helper .uh-button-round {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    padding: 0;
+    background: none;
+}
+
+.utnba-helper .uh-icon {
+    flex: none;
+}
+
+/* Buttons have their own display, so hidden needs some help. */
+.utnba-helper .uh-button[hidden] {
+    display: none;
+}
+
+.utnba-helper .uh-button[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 9;
+    border-radius: 6px;
+    padding: 5px 9px;
+    background: #1c1c1c;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: normal;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s;
+}
+
+.utnba-helper .uh-button[data-tip]:hover::after,
+.utnba-helper .uh-button[data-tip]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (max-width: 767px) {
+    .utnba-helper .uh-button[data-tip]::after {
+        display: none;
+    }
+}

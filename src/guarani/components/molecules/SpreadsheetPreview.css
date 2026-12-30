@@ -1,0 +1,20 @@
+.utnba-helper .uh-spreadsheet {
+    background: #ffffff;
+    color: #1c1c1c;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.utnba-helper .uh-spreadsheet th,
+.utnba-helper .uh-spreadsheet td {
+    border: 1px solid #d4d4d4;
+    padding: 4px 9px;
+}
+
+.utnba-helper .uh-spreadsheet thead tr:first-child > th {
+    padding: 4px 9px;
+    background: #e4e4e4;
+    color: #1c1c1c;
+    text-align: left;
+    text-shadow: none;
+}

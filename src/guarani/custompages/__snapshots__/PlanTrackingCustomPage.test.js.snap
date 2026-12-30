@@ -16,7 +16,7 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 						</ul>
 					</div>
 					<div class="footnote"><sup>c</sup> La nota ponderada es calculada por el "UTN.BA Helper" según <a href="https://www.frba.utn.edu.ar/wp-content/uploads/2019/09/ordenanza_1549.pdf" target="_blank">Ordenanza Nº 1549</a>.</div>
-				</div></div><hr><div>
+				</div></div><hr><div class="plan-tracking-heading"><h3>Plan de estudios</h3><div class="plan-tracking-actions"><div class="uh-plan-exporter"><button type="button" class="uh-button uh-button-dark"><svg class="uh-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V9M10 2h4v4M14 2 7.5 8.5"></path></svg><span>Exportar</span></button></div></div></div><div>
 			<table class="plan-tracking">
 				<tbody>
 					<tr><th>Nivel 1</th><th>Nivel 2</th><th>Nivel 5</th></tr>
