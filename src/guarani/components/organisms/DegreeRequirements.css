@@ -1,0 +1,26 @@
+/* Always on the right side of the toolbar, no matter what else is there. */
+.utnba-helper .uh-degree-requirements {
+    grid-area: 1 / 3;
+    order: 1;
+    justify-self: end;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.utnba-helper .uh-degree-requirements-summary:not(:empty) {
+    margin-bottom: 12px;
+}
+
+.utnba-helper .plan-tracking .course.not-required {
+    opacity: 0.25;
+}
+
+/* In one row it can not wrap on its own, so the toolbar knows when it does not fit. */
+.utnba-helper .uh-toolbar:not(.wrapped) .uh-degree-requirements {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}

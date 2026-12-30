@@ -3,6 +3,8 @@ import './PlanTrackingCustomPage.css';
 import {CustomPages} from './CustomPages.js';
 import {getCicloLectivo} from '../CicloLectivo.js';
 import {escapeHtml} from './RenderHelpers.js';
+import {createToolbar} from '../components/organisms/Toolbar.js';
+import {DegreeRequirements} from '../components/organisms/DegreeRequirements.js';
 
 const TRANSLATIONS = {
 	"SIGNED": "Firmada",
@@ -19,6 +21,8 @@ export class PlanTrackingCustomPage {
 	#services;
 	#gradesSummaryDiv;
 	#planDiv;
+	#toolbarDiv;
+	#degreeRequirements;
 
 	constructor(container, services) {
 		this.#container = container;
@@ -36,8 +40,12 @@ export class PlanTrackingCustomPage {
 
 		this.#container.insertAdjacentHTML("beforeend", "<hr>");
 
+		this.#toolbarDiv = createToolbar();
+		this.#container.appendChild(this.#toolbarDiv);
+
 		this.#planDiv = document.createElement("div");
 		this.#container.appendChild(this.#planDiv);
+		this.#degreeRequirements = new DegreeRequirements(this.#toolbarDiv, this.#planDiv, planCode);
 		promises.push(this.#loadPlan(planCode, coursesHistory));
 
 		return Promise.all(promises);
@@ -225,7 +233,7 @@ export class PlanTrackingCustomPage {
 				return `
 					${hr}
 					${showExtraElectivesButton}
-					<div class="course level-${escapeHtml(level)} ${divClass}" style="background-color:${backgroundColor};color:${color}">
+					<div class="course level-${escapeHtml(level)} ${divClass}" data-course-code="${escapeHtml(course.courseCode)}" style="background-color:${backgroundColor};color:${color}">
 						<span class="dependency-info" tabindex="0" style="float: right;">
 							<i class="icon-info-sign"></i>
 							<span class="dependency-tooltip">
@@ -266,6 +274,8 @@ export class PlanTrackingCustomPage {
 				e.preventDefault();
 			});
 		});
+
+		this.#degreeRequirements.update(planCourses, passedCourses, coursesHistory.endOfYear);
 	}
 
 	async init() {

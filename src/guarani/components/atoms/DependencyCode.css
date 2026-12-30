@@ -1,0 +1,28 @@
+.utnba-helper .uh-dependency-code {
+    margin: 0;
+    border: 0;
+    border-radius: 3px;
+    padding: 0 2px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+
+.utnba-helper .uh-dependency-code.met {
+    font-weight: normal;
+    text-decoration: line-through;
+}
+
+.utnba-helper .uh-dependency-code:hover,
+.utnba-helper .uh-dependency-code:focus {
+    background: #ffffff;
+    color: #000000;
+}
+
+.utnba-helper .uh-dependency-code:focus-visible {
+    outline: 2px solid #000000;
+}
