@@ -23,8 +23,9 @@ import {PagesDataParser} from './PagesDataParser.js';
 		let store = new Store();
 		let pagesDataParser = new PagesDataParser(utils);
 
-		if (pagesDataParser.kollaSurveyFormCompleted(document)) {
-			log.message("Exiting completed kolla survey", 'info', {attributes: {location_href: location.href}});
+		let isReadOnly = pagesDataParser.kollaSurveyFormReadOnly(document);
+		if (isReadOnly || pagesDataParser.kollaSurveyFormCompleted(document)) {
+			log.message("Exiting completed kolla survey", 'info', {attributes: {location_href: location.href, reason: isReadOnly ? "read_only" : "message"}});
 			return;
 		}
 		log.message("Entering kolla survey", 'info', {attributes: {location_href: location.href}});
