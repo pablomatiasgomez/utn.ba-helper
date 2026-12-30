@@ -28,7 +28,8 @@ import {InscripcionAExamenesPage} from './pages/InscripcionAExamenesPage.js';
 	// Registered synchronously, before anything else, so we don't miss errors thrown while foreground.js starts up.
 	window.addEventListener("__utn_ba_event_foreground_error", event => utils.runAsync("foreground", () => {
 		let detail = JSON.parse(event.detail);
-		let error = new Error(detail.message);
+		// Include the page, as these errors usually depend on it (e.g. pages without `kernel`).
+		let error = new Error(`${detail.message}. Title: ${document.title}. Path: ${window.location.pathname}`);
 		if (detail.errorName) error.name = detail.errorName;
 		if (detail.stack) error.stack = detail.stack;
 		error.name = `${error.name} [foreground.${detail.name}]`;
