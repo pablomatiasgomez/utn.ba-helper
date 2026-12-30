@@ -16,348 +16,384 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 						</ul>
 					</div>
 					<div class="footnote"><sup>c</sup> La nota ponderada es calculada por el "UTN.BA Helper" según <a href="https://www.frba.utn.edu.ar/wp-content/uploads/2019/09/ordenanza_1549.pdf" target="_blank">Ordenanza Nº 1549</a>.</div>
-				</div></div><hr><div>
-			<table class="plan-tracking">
-				<tbody>
-					<tr><th>Nivel 1</th><th>Nivel 2</th><th>Nivel 5</th></tr>
-					<tr><td>
-					
-					
-					<div class="course level-1 " style="background-color:#55bb55;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								<s>Firmada [950220] Ingeniería Civil I</s>
+				</div></div><hr><div class="plan-tracking-heading"><h3>Plan de estudios</h3><div class="plan-tracking-actions">
+			<button type="button" class="uh-button uh-button-danger" hidden="" data-action="conflicts"><span>⚠ 0 conflictos</span></button>
+			<button type="button" class="uh-button uh-button-plain" data-tip="Sincronizar con historia académica" aria-description="Sincronizar con historia académica" data-action="sync"><svg class="uh-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7A5.6 5.6 0 0 1 12.6 4.7L14 6M14 2.5V6h-3.5M13.5 9A5.6 5.6 0 0 1 3.4 11.3L2 10M2 13.5V10h3.5"></path></svg><span>Sincronizar</span></button>
+		</div></div><div class="uh-toolbar"><div class="uh-planner-toolbar">
+			<div class="view">
+				<div class="uh-segmented" role="group" aria-label="Organizar la tabla"><button type="button" data-segment="mode" data-value="level" aria-pressed="true">Por nivel</button><button type="button" data-segment="mode" data-value="year" aria-pressed="false">Por año</button></div>
+				<select class="uh-select" aria-label="Qué materias ver"><option value="all" selected="">Plan completo</option><option value="pending">Solo lo pendiente</option></select>
+			</div>
+			<div class="uh-year-stepper" role="group" aria-label="Ver el plan en">
+		<button type="button" class="uh-button uh-button-round" data-year="2024" data-arrow="previous" aria-label="Ver 2024"><svg class="uh-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"></path></svg></button><button type="button" class="neighbor" tabindex="-1" aria-hidden="true" data-year="2024">2024</button>
+		<span class="selected" tabindex="-1" aria-current="true">Hoy</span>
+		<span class="neighbor"></span><button type="button" class="uh-button uh-button-round" disabled="" data-arrow="next" aria-label="No hay más años"><svg class="uh-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"></path></svg></button>
+	</div>
+		</div></div><div><div class="uh-plan-table">
+		<table class="plan-tracking">
+			<tbody>
+				<tr><th>Nivel 1</th><th>Nivel 2</th><th>Nivel 5</th></tr>
+				<tr><td><div class="course level-1" data-course-code="950220" style="background-color:#55bb55;color:#000000" role="group" aria-label="Ingeniería Civil I. Aprobada" tabindex="0">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950220">[IC1]</span> <span class="status">Aprobada</span></div><span class="uh-period">2C 2023</span></div>
+		<div class="text-medium">Ingeniería Civil I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950220" target="_blank" aria-label="Resultados de encuestas de Ingeniería Civil I" data-tabindex="0" tabindex="0">↗</a></div>
+		
+							<span class="dependency-info" tabindex="0" data-tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									<s>Firmada [950220] Ingeniería Civil I</s>
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[950220]  - Aprobada</div>
-						<div class="text-medium">Ingeniería Civil I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950220" target="_blank">↗</a></div>
-					</div>
-					
-					
-					<div class="course level-1 " style="background-color:#55bb55;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								<s>Firmada [950605] Física I</s>
+	</div><div class="course level-1" data-course-code="950605" style="background-color:#55bb55;color:#000000" role="group" aria-label="Física I. Aprobada" tabindex="-1">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950605">[F1]</span> <span class="status">Aprobada</span></div><span class="uh-period">Feb 2024</span></div>
+		<div class="text-medium">Física I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950605" target="_blank" aria-label="Resultados de encuestas de Física I" data-tabindex="0" tabindex="-1">↗</a></div>
+		
+							<span class="dependency-info" tabindex="-1" data-tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									<s>Firmada [950605] Física I</s>
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[950605]  - Aprobada</div>
-						<div class="text-medium">Física I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950605" target="_blank">↗</a></div>
-					</div>
-					
-					
-					<div class="course level-1 " style="background-color:#55bb55;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								<s>Firmada [950701] Álgebra y Geometría Analítica</s>
+	</div><div class="course level-1" data-course-code="950701" style="background-color:#55bb55;color:#000000" role="group" aria-label="Álgebra y Geometría Analítica. Aprobada" tabindex="-1">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950701">[AGA]</span> <span class="status">Aprobada</span></div><span class="uh-period">1C 2024</span></div>
+		<div class="text-medium">Álgebra y Geometría Analítica<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950701" target="_blank" aria-label="Resultados de encuestas de Álgebra y Geometría Analítica" data-tabindex="0" tabindex="-1">↗</a></div>
+		
+							<span class="dependency-info" tabindex="-1" data-tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									<s>Firmada [950701] Álgebra y Geometría Analítica</s>
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[950701]  - Aprobada</div>
-						<div class="text-medium">Álgebra y Geometría Analítica<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950701" target="_blank">↗</a></div>
-					</div>
-					
-					
-					<div class="course level-1 " style="background-color:#55bb55;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								<s>Firmada [951604] Ingeniería y Sociedad</s>
+	</div><div class="course level-1" data-course-code="951604" style="background-color:#55bb55;color:#000000" role="group" aria-label="Ingeniería y Sociedad. Aprobada" tabindex="-1">
+		<div class="top"><div class="text-small"><span class="label" title="Código 951604">[IngSoc]</span> <span class="status">Aprobada</span></div><span class="uh-period">2025</span></div>
+		<div class="text-medium">Ingeniería y Sociedad<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951604" target="_blank" aria-label="Resultados de encuestas de Ingeniería y Sociedad" data-tabindex="0" tabindex="-1">↗</a></div>
+		
+							<span class="dependency-info" tabindex="-1" data-tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									<s>Firmada [951604] Ingeniería y Sociedad</s>
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[951604]  - Aprobada</div>
-						<div class="text-medium">Ingeniería y Sociedad<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951604" target="_blank">↗</a></div>
-					</div>
-					
-					
-					<div class="course level-1 " style="background-color:#ff8c42;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950299] Fundamentos de Informática
+	</div><div class="course level-1" data-course-code="950299" style="background-color:#ff8c42;color:#000000" role="group" aria-label="Fundamentos de Informática. Cursando. Anual 2025" tabindex="-1">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950299">[FI]</span> <span class="status">Cursando</span></div><button type="button" class="uh-period" title="Elegir cuándo cursarla" data-action="plan" aria-label="Anual 2025, cambiar" data-tabindex="0" tabindex="-1">Anual 2025</button></div>
+		<div class="text-medium">Fundamentos de Informática<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950299" target="_blank" aria-label="Resultados de encuestas de Fundamentos de Informática" data-tabindex="0" tabindex="-1">↗</a></div>
+		
+							<span class="dependency-info" tabindex="-1" data-tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									Firmada [950299] Fundamentos de Informática
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[950299]  - Cursando</div>
-						<div class="text-medium">Fundamentos de Informática<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950299" target="_blank">↗</a></div>
-					</div>
-					
-					
-					<div class="course level-1 " style="background-color:#ffcc00;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								<s>Firmada [950702] Análisis Matemático I</s>
+	</div><div class="course level-1" data-course-code="950702" style="background-color:#ffcc00;color:#000000" role="group" aria-label="Análisis Matemático I. Puede rendir final" tabindex="-1">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950702">[AM1]</span> <span class="status">Puede rendir final</span></div><button type="button" class="uh-period" title="Elegir cuándo rendir el final" data-action="plan" aria-label="Planificar el final de Análisis Matemático I" data-tabindex="0" tabindex="-1">+ final</button></div>
+		<div class="text-medium">Análisis Matemático I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950702" target="_blank" aria-label="Resultados de encuestas de Análisis Matemático I" data-tabindex="0" tabindex="-1">↗</a></div>
+		
+							<span class="dependency-info" tabindex="-1" data-tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									<s>Firmada [950702] Análisis Matemático I</s>
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[950702]  - Puede rendir final</div>
-						<div class="text-medium">Análisis Matemático I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950702" target="_blank">↗</a></div>
-					</div>
-					
-					
-					<div class="course level-1 " style="background-color:#ffcc00;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								<s>Firmada [951407] Química General</s>
+	</div><div class="course level-1" data-course-code="951407" style="background-color:#ffcc00;color:#000000" role="group" aria-label="Química General. Puede rendir final (vencida)" tabindex="-1">
+		<div class="top"><div class="text-small"><span class="label" title="Código 951407">[QG]</span> <span class="status">Puede rendir final (vencida)</span></div><button type="button" class="uh-period" title="Elegir cuándo rendir el final" data-action="plan" aria-label="Planificar el final de Química General" data-tabindex="0" tabindex="-1">+ final</button></div>
+		<div class="text-medium">Química General<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951407" target="_blank" aria-label="Resultados de encuestas de Química General" data-tabindex="0" tabindex="-1">↗</a></div>
+		
+							<span class="dependency-info" tabindex="-1" data-tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									<s>Firmada [951407] Química General</s>
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[951407]  - Puede rendir final (vencida)</div>
-						<div class="text-medium">Química General<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951407" target="_blank">↗</a></div>
-					</div>
-					
-					
-					<div class="course level-1 " style="background-color:#5555bb;color:#f1f1f1">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [951601] Sistemas de Representación
+	</div><div class="course level-1" data-course-code="951601" style="background-color:#5555bb;color:#ffffff" role="group" aria-label="Sistemas de Representación. Puede cursar" tabindex="-1">
+		<div class="top"><div class="text-small"><span class="label" title="Código 951601">[SSRR]</span> <span class="status">Puede cursar</span></div><button type="button" class="uh-period" title="Elegir cuándo cursarla" data-action="plan" aria-label="Planificar Sistemas de Representación" data-tabindex="0" tabindex="-1">+</button></div>
+		<div class="text-medium">Sistemas de Representación<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951601" target="_blank" aria-label="Resultados de encuestas de Sistemas de Representación" data-tabindex="0" tabindex="-1">↗</a></div>
+		
+							<span class="dependency-info" tabindex="-1" data-tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									Firmada [951601] Sistemas de Representación
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[951601]  - Puede cursar</div>
-						<div class="text-medium">Sistemas de Representación<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951601" target="_blank">↗</a></div>
-					</div></td><td>
+	</div>
 					
 					
-					<div class="course level-2 " style="background-color:#ffcc00;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								<s>Firmada [950701] Álgebra y Geometría Analítica</s><br><s>Firmada [950702] Análisis Matemático I</s>
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								<s>Firmada [950703] Análisis Matemático II</s><br><s>Aprobada [950701] Álgebra y Geometría Analítica</s><br>Aprobada [950702] Análisis Matemático I
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					</td><td><div class="course level-2" data-course-code="950703" style="background-color:#ffcc00;color:#000000" role="group" aria-label="Análisis Matemático II. Firmada" tabindex="-1">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950703">[AM2]</span> <span class="status">Firmada</span></div><button type="button" class="uh-period" title="Elegir cuándo rendir el final" data-action="plan" aria-label="Planificar el final de Análisis Matemático II" data-tabindex="0" tabindex="-1">+ final</button></div>
+		<div class="text-medium">Análisis Matemático II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950703" target="_blank" aria-label="Resultados de encuestas de Análisis Matemático II" data-tabindex="0" tabindex="-1">↗</a></div>
+		
+							<span class="dependency-info" tabindex="-1" data-tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									<s>Firmada [950701] Álgebra y Geometría Analítica</s><br><s>Firmada [950702] Análisis Matemático I</s>
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									<s>Firmada [950703] Análisis Matemático II</s><br><s>Aprobada [950701] Álgebra y Geometría Analítica</s><br>Aprobada [950702] Análisis Matemático I
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[950703]  - Firmada</div>
-						<div class="text-medium">Análisis Matemático II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950703" target="_blank">↗</a></div>
-					</div>
-					
-					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								<s>Firmada [950605] Física I</s><br><s>Firmada [950701] Álgebra y Geometría Analítica</s><br><s>Firmada [950702] Análisis Matemático I</s>
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950221] Estabilidad<br><s>Aprobada [950605] Física I</s><br><s>Aprobada [950701] Álgebra y Geometría Analítica</s><br>Aprobada [950702] Análisis Matemático I
+	</div><div class="course level-2" data-course-code="950221" style="background-color:#5555bb;color:#ffffff" role="group" aria-label="Estabilidad. Puede cursar" tabindex="-1">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950221">[Est]</span> <span class="status">Puede cursar</span></div><button type="button" class="uh-period" title="Elegir cuándo cursarla" data-action="plan" aria-label="Planificar Estabilidad" data-tabindex="0" tabindex="-1">+</button></div>
+		<div class="text-medium">Estabilidad<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950221" target="_blank" aria-label="Resultados de encuestas de Estabilidad" data-tabindex="0" tabindex="-1">↗</a></div>
+		
+							<span class="dependency-info" tabindex="-1" data-tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									<s>Firmada [950605] Física I</s><br><s>Firmada [950701] Álgebra y Geometría Analítica</s><br><s>Firmada [950702] Análisis Matemático I</s>
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									Firmada [950221] Estabilidad<br><s>Aprobada [950605] Física I</s><br><s>Aprobada [950701] Álgebra y Geometría Analítica</s><br>Aprobada [950702] Análisis Matemático I
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[950221]  - Puede cursar</div>
-						<div class="text-medium">Estabilidad<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950221" target="_blank">↗</a></div>
-					</div>
-					
-					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								<s>Firmada [950220] Ingeniería Civil I</s><br><s>Firmada [950605] Física I</s>
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950222] Ingeniería Civil II<br><s>Aprobada [950220] Ingeniería Civil I</s><br><s>Aprobada [950605] Física I</s>
+	</div><div class="course level-2" data-course-code="950222" style="background-color:#5555bb;color:#ffffff" role="group" aria-label="Ingeniería Civil II. Puede cursar" tabindex="-1">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950222">[IC2]</span> <span class="status">Puede cursar</span></div><button type="button" class="uh-period" title="Elegir cuándo cursarla" data-action="plan" aria-label="Planificar Ingeniería Civil II" data-tabindex="0" tabindex="-1">+</button></div>
+		<div class="text-medium">Ingeniería Civil II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950222" target="_blank" aria-label="Resultados de encuestas de Ingeniería Civil II" data-tabindex="0" tabindex="-1">↗</a></div>
+		
+							<span class="dependency-info" tabindex="-1" data-tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									<s>Firmada [950220] Ingeniería Civil I</s><br><s>Firmada [950605] Física I</s>
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									Firmada [950222] Ingeniería Civil II<br><s>Aprobada [950220] Ingeniería Civil I</s><br><s>Aprobada [950605] Física I</s>
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[950222]  - Puede cursar</div>
-						<div class="text-medium">Ingeniería Civil II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950222" target="_blank">↗</a></div>
-					</div>
-					
-					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								<s>Firmada [950605] Física I</s><br><s>Firmada [951407] Química General</s>
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950297] Tecnología de los Materiales<br><s>Aprobada [950605] Física I</s><br>Aprobada [951407] Química General
+	</div><div class="course level-2" data-course-code="950297" style="background-color:#5555bb;color:#ffffff" role="group" aria-label="Tecnología de los Materiales. Puede cursar" tabindex="-1">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950297">[TM]</span> <span class="status">Puede cursar</span></div><button type="button" class="uh-period" title="Elegir cuándo cursarla" data-action="plan" aria-label="Planificar Tecnología de los Materiales" data-tabindex="0" tabindex="-1">+</button></div>
+		<div class="text-medium">Tecnología de los Materiales<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950297" target="_blank" aria-label="Resultados de encuestas de Tecnología de los Materiales" data-tabindex="0" tabindex="-1">↗</a></div>
+		
+							<span class="dependency-info" tabindex="-1" data-tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									<s>Firmada [950605] Física I</s><br><s>Firmada [951407] Química General</s>
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									Firmada [950297] Tecnología de los Materiales<br><s>Aprobada [950605] Física I</s><br>Aprobada [951407] Química General
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[950297]  - Puede cursar</div>
-						<div class="text-medium">Tecnología de los Materiales<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950297" target="_blank">↗</a></div>
-					</div>
-					
-					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								<s>Firmada [950605] Física I</s><br><s>Firmada [950702] Análisis Matemático I</s>
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950606] Física II<br><s>Aprobada [950605] Física I</s><br>Aprobada [950702] Análisis Matemático I
+	</div><div class="course level-2" data-course-code="950606" style="background-color:#5555bb;color:#ffffff" role="group" aria-label="Física II. Puede cursar" tabindex="-1">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950606">[F2]</span> <span class="status">Puede cursar</span></div><button type="button" class="uh-period" title="Elegir cuándo cursarla" data-action="plan" aria-label="Planificar Física II" data-tabindex="0" tabindex="-1">+</button></div>
+		<div class="text-medium">Física II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950606" target="_blank" aria-label="Resultados de encuestas de Física II" data-tabindex="0" tabindex="-1">↗</a></div>
+		
+							<span class="dependency-info" tabindex="-1" data-tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									<s>Firmada [950605] Física I</s><br><s>Firmada [950702] Análisis Matemático I</s>
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									Firmada [950606] Física II<br><s>Aprobada [950605] Física I</s><br>Aprobada [950702] Análisis Matemático I
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[950606]  - Puede cursar</div>
-						<div class="text-medium">Física II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950606" target="_blank">↗</a></div>
-					</div>
-					
-					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								<s>Firmada [950701] Álgebra y Geometría Analítica</s><br><s>Firmada [950702] Análisis Matemático I</s>
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950704] Probabilidad y Estadística<br><s>Aprobada [950701] Álgebra y Geometría Analítica</s><br>Aprobada [950702] Análisis Matemático I
+	</div><div class="course level-2" data-course-code="950704" style="background-color:#5555bb;color:#ffffff" role="group" aria-label="Probabilidad y Estadística. Puede cursar" tabindex="-1">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950704">[PyE]</span> <span class="status">Puede cursar</span></div><button type="button" class="uh-period" title="Elegir cuándo cursarla" data-action="plan" aria-label="Planificar Probabilidad y Estadística" data-tabindex="0" tabindex="-1">+</button></div>
+		<div class="text-medium">Probabilidad y Estadística<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950704" target="_blank" aria-label="Resultados de encuestas de Probabilidad y Estadística" data-tabindex="0" tabindex="-1">↗</a></div>
+		
+							<span class="dependency-info" tabindex="-1" data-tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									<s>Firmada [950701] Álgebra y Geometría Analítica</s><br><s>Firmada [950702] Análisis Matemático I</s>
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									Firmada [950704] Probabilidad y Estadística<br><s>Aprobada [950701] Álgebra y Geometría Analítica</s><br>Aprobada [950702] Análisis Matemático I
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[950704]  - Puede cursar</div>
-						<div class="text-medium">Probabilidad y Estadística<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950704" target="_blank">↗</a></div>
-					</div>
-					
-					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [951602] Inglés Técnico Nivel I
+	</div><div class="course level-2" data-course-code="951602" style="background-color:#5555bb;color:#ffffff" role="group" aria-label="Inglés Técnico Nivel I. Puede cursar" tabindex="-1">
+		<div class="top"><div class="text-small"><span class="label" title="Código 951602">[IT1]</span> <span class="status">Puede cursar</span></div><button type="button" class="uh-period" title="Elegir cuándo cursarla" data-action="plan" aria-label="Planificar Inglés Técnico Nivel I" data-tabindex="0" tabindex="-1">+</button></div>
+		<div class="text-medium">Inglés Técnico Nivel I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951602" target="_blank" aria-label="Resultados de encuestas de Inglés Técnico Nivel I" data-tabindex="0" tabindex="-1">↗</a></div>
+		
+							<span class="dependency-info" tabindex="-1" data-tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									Firmada [951602] Inglés Técnico Nivel I
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[951602]  - Puede cursar</div>
-						<div class="text-medium">Inglés Técnico Nivel I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951602" target="_blank">↗</a></div>
-					</div></td><td>
+	</div>
 					
 					
-					<div class="course level-5 " style="background-color:#7e7e7e;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								Firmada [950226] <br>Firmada [950229] <br>Aprobada [950224] <br>Aprobada [950227] <br>Aprobada [950244] <br>Aprobada [950262] 
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950231] Análisis Estructural II<br>Aprobada [950226] <br>Aprobada [950229] 
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					</td><td><div class="course level-5" data-course-code="950231" style="background-color:#7e7e7e;color:#000000" role="group" aria-label="Análisis Estructural II. Bloqueada" tabindex="-1">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950231">[AE2]</span> <span class="status">Bloqueada</span></div><button type="button" class="uh-period" title="Elegir cuándo cursarla" data-action="plan" aria-label="Planificar Análisis Estructural II" data-tabindex="0" tabindex="-1">+</button></div>
+		<div class="text-medium">Análisis Estructural II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950231" target="_blank" aria-label="Resultados de encuestas de Análisis Estructural II" data-tabindex="0" tabindex="-1">↗</a></div>
+		
+							<span class="dependency-info" tabindex="-1" data-tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									Firmada [950226] <br>Firmada [950229] <br>Aprobada [950224] <br>Aprobada [950227] <br>Aprobada [950244] <br>Aprobada [950262] 
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									Firmada [950231] Análisis Estructural II<br>Aprobada [950226] <br>Aprobada [950229] 
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[950231] </div>
-						<div class="text-medium">Análisis Estructural II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950231" target="_blank">↗</a></div>
-					</div>
-					
-					
-					<div class="course level-5 " style="background-color:#7e7e7e;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								Firmada [950229] <br>Firmada [950247] <br>Firmada [950293] <br>Firmada [950294] <br>Firmada [950296] <br>Firmada [950309] <br>Aprobada [950222] Ingeniería Civil II<br>Aprobada [950224] <br>Aprobada [950225] <br>Aprobada [950227] <br>Aprobada [951603] 
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950234] Organización y Conducción de Obras<br>Aprobada [950229] <br>Aprobada [950247] <br>Aprobada [950293] <br>Aprobada [950294] <br>Aprobada [950296] <br>Aprobada [950298] <br>Aprobada [950309] 
+	</div><div class="course level-5" data-course-code="950234" style="background-color:#7e7e7e;color:#000000" role="group" aria-label="Organización y Conducción de Obras. Bloqueada" tabindex="-1">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950234">[OCO]</span> <span class="status">Bloqueada</span></div><button type="button" class="uh-period" title="Elegir cuándo cursarla" data-action="plan" aria-label="Planificar Organización y Conducción de Obras" data-tabindex="0" tabindex="-1">+</button></div>
+		<div class="text-medium">Organización y Conducción de Obras<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950234" target="_blank" aria-label="Resultados de encuestas de Organización y Conducción de Obras" data-tabindex="0" tabindex="-1">↗</a></div>
+		
+							<span class="dependency-info" tabindex="-1" data-tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									Firmada [950229] <br>Firmada [950247] <br>Firmada [950293] <br>Firmada [950294] <br>Firmada [950296] <br>Firmada [950309] <br>Aprobada [950222] Ingeniería Civil II<br>Aprobada [950224] <br>Aprobada [950225] <br>Aprobada [950227] <br>Aprobada [951603] 
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									Firmada [950234] Organización y Conducción de Obras<br>Aprobada [950229] <br>Aprobada [950247] <br>Aprobada [950293] <br>Aprobada [950294] <br>Aprobada [950296] <br>Aprobada [950298] <br>Aprobada [950309] 
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[950234] </div>
-						<div class="text-medium">Organización y Conducción de Obras<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950234" target="_blank">↗</a></div>
-					</div>
+	</div>
+					
+					
+					
+					
+					
+					
 					<hr><div>Electivas:</div>
-					<a href="#" class="show-electives" data-level="5">&gt; Mostrar todas</a>
-					<div class="course level-5 hidden" style="background-color:#7e7e7e;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								Firmada [950224] <br><s>Firmada [950703] Análisis Matemático II</s><br>Aprobada [950221] Estabilidad<br><s>Aprobada [950701] Álgebra y Geometría Analítica</s><br>Aprobada [950702] Análisis Matemático I
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950238] Elasticidad y Plasticidad<br>Aprobada [950224] <br>Aprobada [950703] Análisis Matemático II
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					
+					<a href="#" class="show-electives" data-level="5">&gt; Mostrar todas</a><div class="course level-5 hidden" data-course-code="950238" style="background-color:#7e7e7e;color:#000000" role="group" aria-label="Elasticidad y Plasticidad. Bloqueada">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950238">[950238]</span> <span class="status">Bloqueada</span></div><button type="button" class="uh-period" title="Elegir cuándo cursarla" data-action="plan" aria-label="Planificar Elasticidad y Plasticidad">+</button></div>
+		<div class="text-medium">Elasticidad y Plasticidad<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950238" target="_blank" aria-label="Resultados de encuestas de Elasticidad y Plasticidad">↗</a></div>
+		
+							<span class="dependency-info" tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									Firmada [950224] <br><s>Firmada [950703] Análisis Matemático II</s><br>Aprobada [950221] Estabilidad<br><s>Aprobada [950701] Álgebra y Geometría Analítica</s><br>Aprobada [950702] Análisis Matemático I
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									Firmada [950238] Elasticidad y Plasticidad<br>Aprobada [950224] <br>Aprobada [950703] Análisis Matemático II
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[950238] </div>
-						<div class="text-medium">Elasticidad y Plasticidad<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950238" target="_blank">↗</a></div>
-					</div>
-					
-					
-					<div class="course level-5 hidden" style="background-color:#7e7e7e;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								Firmada [950290] <br>Aprobada [950225] <br>Aprobada [950227] <br>Aprobada [950230] <br>Aprobada [950244] 
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950241] Construcción de Carreteras<br>Aprobada [950290] 
+	</div><div class="course level-5 hidden" data-course-code="950241" style="background-color:#7e7e7e;color:#000000" role="group" aria-label="Construcción de Carreteras. Bloqueada">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950241">[950241]</span> <span class="status">Bloqueada</span></div><button type="button" class="uh-period" title="Elegir cuándo cursarla" data-action="plan" aria-label="Planificar Construcción de Carreteras">+</button></div>
+		<div class="text-medium">Construcción de Carreteras<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950241" target="_blank" aria-label="Resultados de encuestas de Construcción de Carreteras">↗</a></div>
+		
+							<span class="dependency-info" tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									Firmada [950290] <br>Aprobada [950225] <br>Aprobada [950227] <br>Aprobada [950230] <br>Aprobada [950244] 
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									Firmada [950241] Construcción de Carreteras<br>Aprobada [950290] 
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[950241] </div>
-						<div class="text-medium">Construcción de Carreteras<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950241" target="_blank">↗</a></div>
-					</div>
-					
-					
-					<div class="course level-5 hidden" style="background-color:#7e7e7e;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								Firmada [950229] <br>Firmada [950230] <br>Aprobada [950225] 
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950248] Geología Aplicada<br>Aprobada [950229] <br>Aprobada [950230] 
+	</div><div class="course level-5 hidden" data-course-code="950248" style="background-color:#7e7e7e;color:#000000" role="group" aria-label="Geología Aplicada. Bloqueada">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950248">[950248]</span> <span class="status">Bloqueada</span></div><button type="button" class="uh-period" title="Elegir cuándo cursarla" data-action="plan" aria-label="Planificar Geología Aplicada">+</button></div>
+		<div class="text-medium">Geología Aplicada<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950248" target="_blank" aria-label="Resultados de encuestas de Geología Aplicada">↗</a></div>
+		
+							<span class="dependency-info" tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									Firmada [950229] <br>Firmada [950230] <br>Aprobada [950225] 
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									Firmada [950248] Geología Aplicada<br>Aprobada [950229] <br>Aprobada [950230] 
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[950248] </div>
-						<div class="text-medium">Geología Aplicada<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950248" target="_blank">↗</a></div>
-					</div>
-					
-					
-					<div class="course level-5 hidden" style="background-color:#7e7e7e;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								Firmada [950229] <br>Firmada [950244] <br>Aprobada [950227] 
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950249] Prefabricación<br>Aprobada [950229] <br>Aprobada [950244] 
+	</div><div class="course level-5 hidden" data-course-code="950249" style="background-color:#7e7e7e;color:#000000" role="group" aria-label="Prefabricación. Bloqueada">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950249">[950249]</span> <span class="status">Bloqueada</span></div><button type="button" class="uh-period" title="Elegir cuándo cursarla" data-action="plan" aria-label="Planificar Prefabricación">+</button></div>
+		<div class="text-medium">Prefabricación<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950249" target="_blank" aria-label="Resultados de encuestas de Prefabricación">↗</a></div>
+		
+							<span class="dependency-info" tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para cursar</u>:<br>
+									Firmada [950229] <br>Firmada [950244] <br>Aprobada [950227] 
+									<br><br>
+									<u>Para rendir final</u>:<br>
+									Firmada [950249] Prefabricación<br>Aprobada [950229] <br>Aprobada [950244] 
+								</span>
 							</span>
-						</span>
-						<div class="text-small">[950249] </div>
-						<div class="text-medium">Prefabricación<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950249" target="_blank">↗</a></div>
-					</div></td></tr>
-				</tbody>
-			</table>
-		</div>"
+	</div></td></tr>
+			</tbody>
+		</table>
+	</div></div><div class="uh-planner-footer"><p class="summary" role="status"><b>Tu situación actual.</b> 4 aprobadas, 3 finales pendientes, 7 materias habilitadas para cursar.</p><div class="legend"><ul class="uh-legend"><li><i style="background-color:#55bb55"></i>Aprobada</li><li><i style="background-color:#ffcc00"></i>Falta el final</li><li><i style="background-color:#ff8c42"></i>Cursando</li><li><i style="background-color:#5555bb"></i>Puede cursar</li><li><i style="background-color:#7e7e7e"></i>Bloqueada</li><li><i style="background-color:#b3211c"></i>Conflicto</li><li>★ Prioritarias: aparecen cuando todas las materias tienen período (faltan 9)</li></ul></div>
+			<p class="notes">Orientativo. Los períodos de lo que ya cursaste se estiman por la fecha del acta. No contempla la "Opción 2" de correlativas, y una "Cursada simultánea" se toma como materia previa. <button type="button" class="uh-button uh-button-plain" data-action="reset" hidden=""><span>Reiniciar planificación</span></button></p>
+			<p class="keyboard-help"><kbd>Flechas</kbd> moverse · <kbd>Enter</kbd> cambiar período · <kbd>Tab</kbd> opciones de la materia · <kbd>Ctrl+Z</kbd> deshacer</p></div><div class="uh-toast" role="status"></div>"
 `;

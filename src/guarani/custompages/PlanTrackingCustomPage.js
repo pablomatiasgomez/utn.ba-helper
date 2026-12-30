@@ -3,6 +3,11 @@ import './PlanTrackingCustomPage.css';
 import {CustomPages} from './CustomPages.js';
 import {getCicloLectivo} from '../CicloLectivo.js';
 import {escapeHtml} from './RenderHelpers.js';
+import {createToolbar} from '../components/organisms/Toolbar.js';
+import {CourseCard} from '../components/molecules/CourseCard.js';
+import {PlanTable} from '../components/organisms/PlanTable.js';
+import {Store} from '../Store.js';
+import {CoursePlanner} from '../components/organisms/CoursePlanner.js';
 
 const TRANSLATIONS = {
 	"SIGNED": "Firmada",
@@ -19,6 +24,8 @@ export class PlanTrackingCustomPage {
 	#services;
 	#gradesSummaryDiv;
 	#planDiv;
+	#actionsDiv;
+	#toolbarDiv;
 
 	constructor(container, services) {
 		this.#container = container;
@@ -35,6 +42,14 @@ export class PlanTrackingCustomPage {
 		promises.push(this.#buildGradesSummary(coursesHistory));
 
 		this.#container.insertAdjacentHTML("beforeend", "<hr>");
+
+		this.#container.insertAdjacentHTML("beforeend", `<div class="plan-tracking-heading"><h3>Plan de estudios</h3></div>`);
+		this.#actionsDiv = document.createElement("div");
+		this.#actionsDiv.className = "plan-tracking-actions";
+		this.#container.lastElementChild.appendChild(this.#actionsDiv);
+
+		this.#toolbarDiv = createToolbar();
+		this.#container.appendChild(this.#toolbarDiv);
 
 		this.#planDiv = document.createElement("div");
 		this.#container.appendChild(this.#planDiv);
@@ -119,7 +134,19 @@ export class PlanTrackingCustomPage {
 	async #loadPlan(planCode, coursesHistory) {
 		if (!planCode) return;
 		let planCourses = await this.#services.apiConnector.getPlanCourses(planCode);
-		return this.#loadPlanCourses(planCourses, coursesHistory);
+		return new CoursePlanner({
+			actionsDiv: this.#actionsDiv,
+			toolbarDiv: this.#toolbarDiv,
+			planDiv: this.#planDiv,
+			planCode,
+			planCourses,
+			coursesHistory,
+			renderPlan: (planCourses, coursesHistory) => this.#loadPlanCourses(planCourses, coursesHistory),
+			fetchCoursesHistory: () => this.#services.pagesDataParser.getCoursesHistory(),
+			store: new Store(),
+			hashedStudentId: this.#services.dataCollector.getHashedStudentId(),
+			runAsync: (name, fn) => this.#services.utils.runAsync(name, fn),
+		}).init();
 	}
 
 	#loadPlanCourses(planCourses, coursesHistory) {
@@ -194,7 +221,7 @@ export class PlanTrackingCustomPage {
 				} else if (course.canRegister) {
 					status = "Puede " + TRANSLATIONS["REGISTER"].toLowerCase();
 					backgroundColor = "#5555bb";
-					color = "#f1f1f1";
+					color = "#ffffff";
 				}
 
 				let hr = "";
@@ -225,20 +252,25 @@ export class PlanTrackingCustomPage {
 				return `
 					${hr}
 					${showExtraElectivesButton}
-					<div class="course level-${escapeHtml(level)} ${divClass}" style="background-color:${backgroundColor};color:${color}">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para ${TRANSLATIONS["REGISTER"].toLowerCase()}</u>:<br>
-								${getDependenciesLines("REGISTER")}
-								<br><br>
-								<u>Para ${TRANSLATIONS["TAKE_FINAL_EXAM"].toLowerCase()}</u>:<br>
-								${getDependenciesLines("TAKE_FINAL_EXAM")}
-							</span>
-						</span>
-						<div class="text-small">[${escapeHtml(course.courseCode)}] ${status ? " - " + status : ""}</div>
-						<div class="text-medium">${escapeHtml(course.courseName)}<a class="no-ajax" href="${escapeHtml(CustomPages.getCourseResultsUrl(course.courseCode))}" target="_blank">&#x2197;</a></div>
-					</div>`;
+					${CourseCard({
+						course,
+						status: status || "Bloqueada",
+						backgroundColor,
+						color,
+						isHidden: divClass === "hidden",
+						url: CustomPages.getCourseResultsUrl(course.courseCode),
+						details: `
+							<span class="dependency-info" tabindex="0">
+								<i class="icon-info-sign"></i>
+								<span class="dependency-tooltip">
+									<u>Para ${TRANSLATIONS["REGISTER"].toLowerCase()}</u>:<br>
+									${getDependenciesLines("REGISTER")}
+									<br><br>
+									<u>Para ${TRANSLATIONS["TAKE_FINAL_EXAM"].toLowerCase()}</u>:<br>
+									${getDependenciesLines("TAKE_FINAL_EXAM")}
+								</span>
+							</span>`,
+					})}`;
 			}).join("");
 		};
 
@@ -247,16 +279,7 @@ export class PlanTrackingCustomPage {
 			.map(course => course.level))]
 			.sort();
 
-		let ths = levels.map(level => `<th>Nivel ${escapeHtml(level)}</th>`).join("");
-		let tds = levels.map(level => `<td>${getCoursesHtml(level)}</td>`).join("");
-		this.#planDiv.innerHTML = `
-			<table class="plan-tracking">
-				<tbody>
-					<tr>${ths}</tr>
-					<tr>${tds}</tr>
-				</tbody>
-			</table>
-		`;
+		this.#planDiv.innerHTML = PlanTable({columns: levels.map(level => ({title: `Nivel ${level}`, html: getCoursesHtml(level)}))});
 
 		this.#planDiv.querySelectorAll("table .show-electives").forEach(element => {
 			element.addEventListener("click", e => {

@@ -1,0 +1,129 @@
+.utnba-helper .uh-year-column {
+    position: relative;
+    min-width: 0;
+    background: #ffffff;
+}
+
+.utnba-helper .uh-year-column[hidden] {
+    display: none;
+}
+
+.utnba-helper .uh-year-column:not(:has(.course)) {
+    border-radius: 6px;
+    background: #f1f1f1;
+    color: #626262;
+}
+
+/* All of them leave room for the second line, so the first cards are always aligned. */
+.utnba-helper .uh-year-column .year {
+    min-height: 34px;
+    padding-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    background: inherit;
+    box-shadow: 0 -6px #ffffff;
+}
+
+/* The years stay on top while you scroll the page. The board scrolls sideways, and inside of it sticky does not follow the page.
+   So they go down as much as the board goes up, and 9999px is just more than any board. The shadow covers the padding above them. */
+@supports (animation-timeline: view()) {
+    .utnba-helper .uh-year-column .year {
+        animation: uh-stay-on-top linear both;
+        animation-timeline: --uh-year-board;
+        animation-range: exit-crossing 0px exit-crossing 9999px;
+    }
+}
+
+@keyframes uh-stay-on-top {
+    to {
+        transform: translateY(9999px);
+    }
+}
+
+.utnba-helper .uh-year-column .year button {
+    margin: -4px 0;
+    border: 0;
+    border-radius: 6px;
+    padding: 4px 12px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.utnba-helper .uh-year-column .year button:hover {
+    background: #ededed;
+}
+
+.utnba-helper .uh-year-column .year button[aria-pressed="true"] {
+    background: #1c1c1c;
+    color: #ffffff;
+}
+
+.utnba-helper .uh-year-column .year small {
+    display: block;
+    color: #626262;
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 16px;
+}
+
+.utnba-helper .uh-year-column .drop-zones {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    grid-auto-rows: 1fr;
+    gap: 4px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    padding: 4px;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px #dcdcdc;
+}
+
+.utnba-helper .uh-year-column.hovered .drop-zones {
+    display: grid;
+}
+
+.utnba-helper .uh-year-column.unavailable {
+    opacity: 0.3;
+}
+
+.utnba-helper .uh-year-column .drop-zone {
+    display: grid;
+    place-items: center;
+    border-radius: 4px;
+    background: #f1f1f1;
+    color: #1c1c1c;
+    font-weight: 600;
+    text-align: center;
+}
+
+.utnba-helper .uh-year-column .drop-zone small {
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.utnba-helper .uh-year-column .drop-zone.missing {
+    color: #b3211c;
+}
+
+.utnba-helper .uh-year-column .drop-zone.unavailable {
+    display: none;
+}
+
+.utnba-helper .uh-year-column .drop-zone.over {
+    background: #1c1c1c;
+    color: #ffffff;
+}
+
+.utnba-helper .uh-year-column .drop-zone.missing.over {
+    background: #b3211c;
+}

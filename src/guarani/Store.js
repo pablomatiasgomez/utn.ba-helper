@@ -1,5 +1,6 @@
 const HASHED_STUDENT_ID_DATASTORE_KEY = "UtnBaHelper.HashedStudentId";
 const LAST_TIME_COLLECTED_DATASTORE_KEY = "UtnBaHelper.DataCollector";
+const COURSE_PLANS_DATASTORE_KEY = "UtnBaHelper.CoursePlans";
 
 export class Store {
 	async readHashedStudentIdFromStore() {
@@ -28,5 +29,24 @@ export class Store {
 	async #readLastTimeCollectedByHashedStudentId() {
 		let result = await chrome.storage.local.get(LAST_TIME_COLLECTED_DATASTORE_KEY);
 		return result[LAST_TIME_COLLECTED_DATASTORE_KEY] || {};
+	}
+
+	/**
+	 * Returns what the given student planned for the given plan, or undefined if there is nothing saved.
+	 */
+	async readCoursePlan(hashedStudentId, planCode) {
+		let coursePlans = await this.#readCoursePlans();
+		return coursePlans[hashedStudentId]?.[planCode];
+	}
+
+	async saveCoursePlan(hashedStudentId, planCode, coursePlan) {
+		let coursePlans = await this.#readCoursePlans();
+		coursePlans[hashedStudentId] = {...coursePlans[hashedStudentId], [planCode]: coursePlan};
+		return chrome.storage.local.set({[COURSE_PLANS_DATASTORE_KEY]: coursePlans});
+	}
+
+	async #readCoursePlans() {
+		let result = await chrome.storage.local.get(COURSE_PLANS_DATASTORE_KEY);
+		return result[COURSE_PLANS_DATASTORE_KEY] || {};
 	}
 }

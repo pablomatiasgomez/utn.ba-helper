@@ -1,0 +1,22 @@
+.utnba-helper .uh-popover {
+    box-sizing: border-box;
+    width: 300px;
+    max-width: calc(100vw - 16px);
+    max-height: calc(100vh - 16px);
+    margin: auto;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    padding: 0;
+    background: #ffffff;
+    color: #1c1c1c;
+    box-shadow: 0 8px 34px rgb(0 0 0 / 27%);
+    overflow: auto;
+}
+
+.utnba-helper .uh-popover > div {
+    padding: 14px;
+}
+
+.utnba-helper .uh-popover::backdrop {
+    background: none;
+}

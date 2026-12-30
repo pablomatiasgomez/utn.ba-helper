@@ -1,0 +1,108 @@
+.utnba-helper .uh-period-picker {
+    text-align: center;
+}
+
+.utnba-helper .uh-period-picker h4 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 20px;
+}
+
+.utnba-helper .uh-period-picker p {
+    margin: 3px 0 8px;
+    color: #626262;
+    font-size: 13px;
+}
+
+.utnba-helper .uh-period-picker p.conflict {
+    color: #b3211c;
+}
+
+.utnba-helper .uh-period-picker .periods {
+    display: flex;
+    gap: 4px;
+    margin: 8px 0;
+}
+
+.utnba-helper .uh-period-picker .periods button {
+    flex: 1;
+    min-height: 38px;
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 0 2px;
+    background: #ededed;
+    color: #1c1c1c;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.utnba-helper .uh-period-picker .periods button:hover {
+    background: #dedede;
+}
+
+.utnba-helper .uh-period-picker .periods button.missing {
+    border: 1px dashed currentColor;
+    color: #b3211c;
+}
+
+.utnba-helper .uh-period-picker .periods button[aria-pressed="true"] {
+    border: 1px solid #1c1c1c;
+    background: #1c1c1c;
+    color: #ffffff;
+}
+
+.utnba-helper .uh-period-picker .periods button:focus-visible {
+    outline: 3px solid #1c1c1c;
+    outline-offset: 1px;
+}
+
+.utnba-helper .uh-period-picker details {
+    margin-top: 10px;
+    color: #626262;
+    font-size: 13px;
+}
+
+.utnba-helper .uh-period-picker summary {
+    color: #1c1c1c;
+    cursor: pointer;
+}
+
+.utnba-helper .uh-period-picker details ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    text-align: left;
+}
+
+/* The remove button says what it does, and turns into a red bin when you are about to use it. */
+.utnba-helper .uh-period-picker .remove {
+    position: relative;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.utnba-helper .uh-period-picker .remove .uh-icon {
+    position: absolute;
+    inset: 0;
+    width: 20px;
+    height: 20px;
+    margin: auto;
+    opacity: 0;
+}
+
+.utnba-helper .uh-period-picker .remove:hover,
+.utnba-helper .uh-period-picker .remove:focus-visible {
+    background: #b3211c;
+    color: #ffffff;
+}
+
+.utnba-helper .uh-period-picker .remove:hover span,
+.utnba-helper .uh-period-picker .remove:focus-visible span {
+    opacity: 0;
+}
+
+.utnba-helper .uh-period-picker .remove:hover .uh-icon,
+.utnba-helper .uh-period-picker .remove:focus-visible .uh-icon {
+    opacity: 1;
+}

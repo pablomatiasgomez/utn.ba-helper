@@ -53,6 +53,10 @@ describe('PlanTrackingCustomPage', () => {
 			},
 			dataCollector: {
 				logUserStat: jest.fn(async () => undefined),
+				getHashedStudentId: jest.fn(() => 123),
+			},
+			utils: {
+				runAsync: jest.fn((name, fn) => fn()),
 			},
 		};
 		await new PlanTrackingCustomPage(container, services).init();
@@ -63,8 +67,7 @@ describe('PlanTrackingCustomPage', () => {
 	});
 
 	const courseStatus = courseCode => {
-		let course = Array.from(container.querySelectorAll(".course")).find(div => div.querySelector(".text-small").textContent.startsWith(`[${courseCode}]`));
-		return course.querySelector(".text-small").textContent.replace(`[${courseCode}]`, "").replace(" - ", "").trim();
+		return container.querySelector(`.course[data-course-code="${courseCode}"] .status`).textContent.trim();
 	};
 
 	it('renders the page', () => {
@@ -106,11 +109,11 @@ describe('PlanTrackingCustomPage', () => {
 		expect(courseStatus("951601")).toBe("Puede cursar"); // Abandoned, no requirements to register
 		expect(courseStatus("950703")).toBe("Firmada"); // Missing 950702 passed to take the final
 		expect(courseStatus("950704")).toBe("Puede cursar"); // Requires 950701 and 950702 signed
-		expect(courseStatus("950231")).toBe(""); // Missing requirements
+		expect(courseStatus("950231")).toBe("Bloqueada"); // Missing requirements
 	});
 
 	it('sorts each level by status', () => {
-		let level1 = Array.from(container.querySelectorAll(".plan-tracking td")[0].querySelectorAll(".course .text-small")).map(div => div.textContent.slice(1, 7));
+		let level1 = Array.from(container.querySelectorAll(".plan-tracking td")[0].querySelectorAll(".course")).map(div => div.dataset.courseCode);
 		expect(level1).toEqual(["950220", "950605", "950701", "951604", "950299", "950702", "951407", "951601"]);
 	});
 

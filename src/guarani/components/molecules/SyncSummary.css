@@ -1,0 +1,14 @@
+.utnba-helper .uh-sync-summary {
+    text-align: center;
+}
+
+.utnba-helper .uh-sync-summary h4 {
+    margin: 0 0 10px;
+    font-size: 18px;
+}
+
+.utnba-helper .uh-sync-summary ul {
+    margin: 0 0 12px;
+    padding-left: 20px;
+    text-align: left;
+}
