@@ -24,7 +24,7 @@
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "mini-css-extract-plugin": "^2.10.2",
-    "webpack": "^5.114.4",
+    "webpack": "^5.114.5",
     "webpack-cli": "^8.0.0"
   },
   "overrides": {
