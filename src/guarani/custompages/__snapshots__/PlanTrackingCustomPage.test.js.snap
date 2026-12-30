@@ -16,348 +16,159 @@ exports[`PlanTrackingCustomPage renders the page 1`] = `
 						</ul>
 					</div>
 					<div class="footnote"><sup>c</sup> La nota ponderada es calculada por el "UTN.BA Helper" según <a href="https://www.frba.utn.edu.ar/wp-content/uploads/2019/09/ordenanza_1549.pdf" target="_blank">Ordenanza Nº 1549</a>.</div>
-				</div></div><hr><div>
-			<table class="plan-tracking">
-				<tbody>
-					<tr><th>Nivel 1</th><th>Nivel 2</th><th>Nivel 5</th></tr>
-					<tr><td>
+				</div></div><hr><div><div class="uh-plan-table">
+		<table class="plan-tracking">
+			<tbody>
+				<tr><th>Nivel 1</th><th>Nivel 2</th><th>Nivel 5</th></tr>
+				<tr><td>
 					
 					
-					<div class="course level-1 " style="background-color:#55bb55;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								<s>Firmada [950220] Ingeniería Civil I</s>
-							</span>
-						</span>
-						<div class="text-small">[950220]  - Aprobada</div>
-						<div class="text-medium">Ingeniería Civil I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950220" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-1" data-course-code="950220" style="background-color:#55bb55;color:#000000">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950220">[IC1]</span> <span class="status">Aprobada</span></div></div>
+		<div class="text-medium">Ingeniería Civil I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950220" target="_blank" aria-label="Resultados de encuestas de Ingeniería Civil I">↗</a></div>
+		
+	</div>
 					
 					
-					<div class="course level-1 " style="background-color:#55bb55;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								<s>Firmada [950605] Física I</s>
-							</span>
-						</span>
-						<div class="text-small">[950605]  - Aprobada</div>
-						<div class="text-medium">Física I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950605" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-1" data-course-code="950605" style="background-color:#55bb55;color:#000000">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950605">[F1]</span> <span class="status">Aprobada</span></div></div>
+		<div class="text-medium">Física I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950605" target="_blank" aria-label="Resultados de encuestas de Física I">↗</a></div>
+		
+	</div>
 					
 					
-					<div class="course level-1 " style="background-color:#55bb55;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								<s>Firmada [950701] Álgebra y Geometría Analítica</s>
-							</span>
-						</span>
-						<div class="text-small">[950701]  - Aprobada</div>
-						<div class="text-medium">Álgebra y Geometría Analítica<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950701" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-1" data-course-code="950701" style="background-color:#55bb55;color:#000000">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950701">[AGA]</span> <span class="status">Aprobada</span></div></div>
+		<div class="text-medium">Álgebra y Geometría Analítica<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950701" target="_blank" aria-label="Resultados de encuestas de Álgebra y Geometría Analítica">↗</a></div>
+		
+	</div>
 					
 					
-					<div class="course level-1 " style="background-color:#55bb55;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								<s>Firmada [951604] Ingeniería y Sociedad</s>
-							</span>
-						</span>
-						<div class="text-small">[951604]  - Aprobada</div>
-						<div class="text-medium">Ingeniería y Sociedad<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951604" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-1" data-course-code="951604" style="background-color:#55bb55;color:#000000">
+		<div class="top"><div class="text-small"><span class="label" title="Código 951604">[IngSoc]</span> <span class="status">Aprobada</span></div></div>
+		<div class="text-medium">Ingeniería y Sociedad<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951604" target="_blank" aria-label="Resultados de encuestas de Ingeniería y Sociedad">↗</a></div>
+		
+	</div>
 					
 					
-					<div class="course level-1 " style="background-color:#ff8c42;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950299] Fundamentos de Informática
-							</span>
-						</span>
-						<div class="text-small">[950299]  - Cursando</div>
-						<div class="text-medium">Fundamentos de Informática<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950299" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-1" data-course-code="950299" style="background-color:#ff8c42;color:#000000">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950299">[FI]</span> <span class="status">Cursando</span></div></div>
+		<div class="text-medium">Fundamentos de Informática<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950299" target="_blank" aria-label="Resultados de encuestas de Fundamentos de Informática">↗</a></div>
+		
+	</div>
 					
 					
-					<div class="course level-1 " style="background-color:#ffcc00;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								<s>Firmada [950702] Análisis Matemático I</s>
-							</span>
-						</span>
-						<div class="text-small">[950702]  - Puede rendir final</div>
-						<div class="text-medium">Análisis Matemático I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950702" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-1" data-course-code="950702" style="background-color:#ffcc00;color:#000000">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950702">[AM1]</span> <span class="status">Puede rendir final</span></div></div>
+		<div class="text-medium">Análisis Matemático I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950702" target="_blank" aria-label="Resultados de encuestas de Análisis Matemático I">↗</a></div>
+		
+	</div>
 					
 					
-					<div class="course level-1 " style="background-color:#ffcc00;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								<s>Firmada [951407] Química General</s>
-							</span>
-						</span>
-						<div class="text-small">[951407]  - Puede rendir final (vencida)</div>
-						<div class="text-medium">Química General<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951407" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-1" data-course-code="951407" style="background-color:#ffcc00;color:#000000">
+		<div class="top"><div class="text-small"><span class="label" title="Código 951407">[QG]</span> <span class="status">Puede rendir final (vencida)</span></div></div>
+		<div class="text-medium">Química General<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951407" target="_blank" aria-label="Resultados de encuestas de Química General">↗</a></div>
+		
+	</div>
 					
 					
-					<div class="course level-1 " style="background-color:#5555bb;color:#f1f1f1">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [951601] Sistemas de Representación
-							</span>
-						</span>
-						<div class="text-small">[951601]  - Puede cursar</div>
-						<div class="text-medium">Sistemas de Representación<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951601" target="_blank">↗</a></div>
-					</div></td><td>
+					<div class="course level-1" data-course-code="951601" style="background-color:#5555bb;color:#ffffff">
+		<div class="top"><div class="text-small"><span class="label" title="Código 951601">[SSRR]</span> <span class="status">Puede cursar</span></div></div>
+		<div class="text-medium">Sistemas de Representación<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951601" target="_blank" aria-label="Resultados de encuestas de Sistemas de Representación">↗</a></div>
+		
+	</div></td><td>
 					
 					
-					<div class="course level-2 " style="background-color:#ffcc00;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								<s>Firmada [950701] Álgebra y Geometría Analítica</s><br><s>Firmada [950702] Análisis Matemático I</s>
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								<s>Firmada [950703] Análisis Matemático II</s><br><s>Aprobada [950701] Álgebra y Geometría Analítica</s><br>Aprobada [950702] Análisis Matemático I
-							</span>
-						</span>
-						<div class="text-small">[950703]  - Firmada</div>
-						<div class="text-medium">Análisis Matemático II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950703" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-2" data-course-code="950703" style="background-color:#ffcc00;color:#000000">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950703">[AM2]</span> <span class="status">Firmada</span></div></div>
+		<div class="text-medium">Análisis Matemático II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950703" target="_blank" aria-label="Resultados de encuestas de Análisis Matemático II">↗</a></div>
+		<div class="uh-dependency-list"><div>Aprobadas para el final: <button type="button" class="uh-dependency-code met" tabindex="0" data-dependency-code="950701" title="Álgebra y Geometría Analítica (950701)" aria-label="AGA, Álgebra y Geometría Analítica, cumplida">AGA</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950702" title="Análisis Matemático I (950702)" aria-label="AM1, Análisis Matemático I, pendiente">AM1</button></div></div>
+	</div>
 					
 					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								<s>Firmada [950605] Física I</s><br><s>Firmada [950701] Álgebra y Geometría Analítica</s><br><s>Firmada [950702] Análisis Matemático I</s>
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950221] Estabilidad<br><s>Aprobada [950605] Física I</s><br><s>Aprobada [950701] Álgebra y Geometría Analítica</s><br>Aprobada [950702] Análisis Matemático I
-							</span>
-						</span>
-						<div class="text-small">[950221]  - Puede cursar</div>
-						<div class="text-medium">Estabilidad<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950221" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-2" data-course-code="950221" style="background-color:#5555bb;color:#ffffff">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950221">[Est]</span> <span class="status">Puede cursar</span></div></div>
+		<div class="text-medium">Estabilidad<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950221" target="_blank" aria-label="Resultados de encuestas de Estabilidad">↗</a></div>
+		<div class="uh-dependency-list" title="Para rendir el final: aprobadas F1, AGA, AM1"><div>Regularizadas: <button type="button" class="uh-dependency-code met" tabindex="0" data-dependency-code="950605" title="Física I (950605)" aria-label="F1, Física I, cumplida">F1</button> <button type="button" class="uh-dependency-code met" tabindex="-1" data-dependency-code="950701" title="Álgebra y Geometría Analítica (950701)" aria-label="AGA, Álgebra y Geometría Analítica, cumplida">AGA</button> <button type="button" class="uh-dependency-code met" tabindex="-1" data-dependency-code="950702" title="Análisis Matemático I (950702)" aria-label="AM1, Análisis Matemático I, cumplida">AM1</button></div></div>
+	</div>
 					
 					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								<s>Firmada [950220] Ingeniería Civil I</s><br><s>Firmada [950605] Física I</s>
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950222] Ingeniería Civil II<br><s>Aprobada [950220] Ingeniería Civil I</s><br><s>Aprobada [950605] Física I</s>
-							</span>
-						</span>
-						<div class="text-small">[950222]  - Puede cursar</div>
-						<div class="text-medium">Ingeniería Civil II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950222" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-2" data-course-code="950222" style="background-color:#5555bb;color:#ffffff">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950222">[IC2]</span> <span class="status">Puede cursar</span></div></div>
+		<div class="text-medium">Ingeniería Civil II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950222" target="_blank" aria-label="Resultados de encuestas de Ingeniería Civil II">↗</a></div>
+		<div class="uh-dependency-list" title="Para rendir el final: aprobadas IC1, F1"><div>Regularizadas: <button type="button" class="uh-dependency-code met" tabindex="0" data-dependency-code="950220" title="Ingeniería Civil I (950220)" aria-label="IC1, Ingeniería Civil I, cumplida">IC1</button> <button type="button" class="uh-dependency-code met" tabindex="-1" data-dependency-code="950605" title="Física I (950605)" aria-label="F1, Física I, cumplida">F1</button></div></div>
+	</div>
 					
 					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								<s>Firmada [950605] Física I</s><br><s>Firmada [951407] Química General</s>
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950297] Tecnología de los Materiales<br><s>Aprobada [950605] Física I</s><br>Aprobada [951407] Química General
-							</span>
-						</span>
-						<div class="text-small">[950297]  - Puede cursar</div>
-						<div class="text-medium">Tecnología de los Materiales<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950297" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-2" data-course-code="950297" style="background-color:#5555bb;color:#ffffff">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950297">[TM]</span> <span class="status">Puede cursar</span></div></div>
+		<div class="text-medium">Tecnología de los Materiales<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950297" target="_blank" aria-label="Resultados de encuestas de Tecnología de los Materiales">↗</a></div>
+		<div class="uh-dependency-list" title="Para rendir el final: aprobadas F1, QG"><div>Regularizadas: <button type="button" class="uh-dependency-code met" tabindex="0" data-dependency-code="950605" title="Física I (950605)" aria-label="F1, Física I, cumplida">F1</button> <button type="button" class="uh-dependency-code met" tabindex="-1" data-dependency-code="951407" title="Química General (951407)" aria-label="QG, Química General, cumplida">QG</button></div></div>
+	</div>
 					
 					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								<s>Firmada [950605] Física I</s><br><s>Firmada [950702] Análisis Matemático I</s>
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950606] Física II<br><s>Aprobada [950605] Física I</s><br>Aprobada [950702] Análisis Matemático I
-							</span>
-						</span>
-						<div class="text-small">[950606]  - Puede cursar</div>
-						<div class="text-medium">Física II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950606" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-2" data-course-code="950606" style="background-color:#5555bb;color:#ffffff">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950606">[F2]</span> <span class="status">Puede cursar</span></div></div>
+		<div class="text-medium">Física II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950606" target="_blank" aria-label="Resultados de encuestas de Física II">↗</a></div>
+		<div class="uh-dependency-list" title="Para rendir el final: aprobadas F1, AM1"><div>Regularizadas: <button type="button" class="uh-dependency-code met" tabindex="0" data-dependency-code="950605" title="Física I (950605)" aria-label="F1, Física I, cumplida">F1</button> <button type="button" class="uh-dependency-code met" tabindex="-1" data-dependency-code="950702" title="Análisis Matemático I (950702)" aria-label="AM1, Análisis Matemático I, cumplida">AM1</button></div></div>
+	</div>
 					
 					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								<s>Firmada [950701] Álgebra y Geometría Analítica</s><br><s>Firmada [950702] Análisis Matemático I</s>
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950704] Probabilidad y Estadística<br><s>Aprobada [950701] Álgebra y Geometría Analítica</s><br>Aprobada [950702] Análisis Matemático I
-							</span>
-						</span>
-						<div class="text-small">[950704]  - Puede cursar</div>
-						<div class="text-medium">Probabilidad y Estadística<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950704" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-2" data-course-code="950704" style="background-color:#5555bb;color:#ffffff">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950704">[PyE]</span> <span class="status">Puede cursar</span></div></div>
+		<div class="text-medium">Probabilidad y Estadística<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950704" target="_blank" aria-label="Resultados de encuestas de Probabilidad y Estadística">↗</a></div>
+		<div class="uh-dependency-list" title="Para rendir el final: aprobadas AGA, AM1"><div>Regularizadas: <button type="button" class="uh-dependency-code met" tabindex="0" data-dependency-code="950701" title="Álgebra y Geometría Analítica (950701)" aria-label="AGA, Álgebra y Geometría Analítica, cumplida">AGA</button> <button type="button" class="uh-dependency-code met" tabindex="-1" data-dependency-code="950702" title="Análisis Matemático I (950702)" aria-label="AM1, Análisis Matemático I, cumplida">AM1</button></div></div>
+	</div>
 					
 					
-					<div class="course level-2 " style="background-color:#5555bb;color:#f1f1f1">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [951602] Inglés Técnico Nivel I
-							</span>
-						</span>
-						<div class="text-small">[951602]  - Puede cursar</div>
-						<div class="text-medium">Inglés Técnico Nivel I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951602" target="_blank">↗</a></div>
-					</div></td><td>
+					<div class="course level-2" data-course-code="951602" style="background-color:#5555bb;color:#ffffff">
+		<div class="top"><div class="text-small"><span class="label" title="Código 951602">[IT1]</span> <span class="status">Puede cursar</span></div></div>
+		<div class="text-medium">Inglés Técnico Nivel I<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=951602" target="_blank" aria-label="Resultados de encuestas de Inglés Técnico Nivel I">↗</a></div>
+		
+	</div></td><td>
 					
 					
-					<div class="course level-5 " style="background-color:#7e7e7e;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								Firmada [950226] <br>Firmada [950229] <br>Aprobada [950224] <br>Aprobada [950227] <br>Aprobada [950244] <br>Aprobada [950262] 
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950231] Análisis Estructural II<br>Aprobada [950226] <br>Aprobada [950229] 
-							</span>
-						</span>
-						<div class="text-small">[950231] </div>
-						<div class="text-medium">Análisis Estructural II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950231" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-5" data-course-code="950231" style="background-color:#7e7e7e;color:#000000">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950231">[AE2]</span> <span class="status">Bloqueada</span></div></div>
+		<div class="text-medium">Análisis Estructural II<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950231" target="_blank" aria-label="Resultados de encuestas de Análisis Estructural II">↗</a></div>
+		<div class="uh-dependency-list" title="Para rendir el final: aprobadas AE1, EH"><div>Regularizadas: <button type="button" class="uh-dependency-code" tabindex="0" data-dependency-code="950226" title="(950226)" aria-label="AE1, pendiente">AE1</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950229" title="(950229)" aria-label="EH, pendiente">EH</button></div><div>Aprobadas: <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950224" title="(950224)" aria-label="RM, pendiente">RM</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950227" title="(950227)" aria-label="TC, pendiente">TC</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950244" title="(950244)" aria-label="TH, pendiente">TH</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950262" title="(950262)" aria-label="950262, pendiente">950262</button></div></div>
+	</div>
 					
 					
-					<div class="course level-5 " style="background-color:#7e7e7e;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								Firmada [950229] <br>Firmada [950247] <br>Firmada [950293] <br>Firmada [950294] <br>Firmada [950296] <br>Firmada [950309] <br>Aprobada [950222] Ingeniería Civil II<br>Aprobada [950224] <br>Aprobada [950225] <br>Aprobada [950227] <br>Aprobada [951603] 
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950234] Organización y Conducción de Obras<br>Aprobada [950229] <br>Aprobada [950247] <br>Aprobada [950293] <br>Aprobada [950294] <br>Aprobada [950296] <br>Aprobada [950298] <br>Aprobada [950309] 
-							</span>
-						</span>
-						<div class="text-small">[950234] </div>
-						<div class="text-medium">Organización y Conducción de Obras<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950234" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-5" data-course-code="950234" style="background-color:#7e7e7e;color:#000000">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950234">[OCO]</span> <span class="status">Bloqueada</span></div></div>
+		<div class="text-medium">Organización y Conducción de Obras<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950234" target="_blank" aria-label="Resultados de encuestas de Organización y Conducción de Obras">↗</a></div>
+		<div class="uh-dependency-list" title="Para rendir el final: aprobadas EH, ISG, DAPU, 950294, 950296, IL, ECO"><div>Regularizadas: <button type="button" class="uh-dependency-code" tabindex="0" data-dependency-code="950229" title="(950229)" aria-label="EH, pendiente">EH</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950247" title="(950247)" aria-label="ISG, pendiente">ISG</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950293" title="(950293)" aria-label="DAPU, pendiente">DAPU</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950294" title="(950294)" aria-label="950294, pendiente">950294</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950296" title="(950296)" aria-label="950296, pendiente">950296</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950309" title="(950309)" aria-label="ECO, pendiente">ECO</button></div><div>Aprobadas: <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950222" title="Ingeniería Civil II (950222)" aria-label="IC2, Ingeniería Civil II, pendiente">IC2</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950224" title="(950224)" aria-label="RM, pendiente">RM</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950225" title="(950225)" aria-label="HGA, pendiente">HGA</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950227" title="(950227)" aria-label="TC, pendiente">TC</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="951603" title="(951603)" aria-label="IT2, pendiente">IT2</button></div></div>
+	</div>
 					<hr><div>Electivas:</div>
 					<a href="#" class="show-electives" data-level="5">&gt; Mostrar todas</a>
-					<div class="course level-5 hidden" style="background-color:#7e7e7e;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								Firmada [950224] <br><s>Firmada [950703] Análisis Matemático II</s><br>Aprobada [950221] Estabilidad<br><s>Aprobada [950701] Álgebra y Geometría Analítica</s><br>Aprobada [950702] Análisis Matemático I
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950238] Elasticidad y Plasticidad<br>Aprobada [950224] <br>Aprobada [950703] Análisis Matemático II
-							</span>
-						</span>
-						<div class="text-small">[950238] </div>
-						<div class="text-medium">Elasticidad y Plasticidad<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950238" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-5 hidden" data-course-code="950238" style="background-color:#7e7e7e;color:#000000">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950238">[950238]</span> <span class="status">Bloqueada</span></div></div>
+		<div class="text-medium">Elasticidad y Plasticidad<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950238" target="_blank" aria-label="Resultados de encuestas de Elasticidad y Plasticidad">↗</a></div>
+		<div class="uh-dependency-list" title="Para rendir el final: aprobadas RM, AM2"><div>Regularizadas: <button type="button" class="uh-dependency-code" tabindex="0" data-dependency-code="950224" title="(950224)" aria-label="RM, pendiente">RM</button> <button type="button" class="uh-dependency-code met" tabindex="-1" data-dependency-code="950703" title="Análisis Matemático II (950703)" aria-label="AM2, Análisis Matemático II, cumplida">AM2</button></div><div>Aprobadas: <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950221" title="Estabilidad (950221)" aria-label="Est, Estabilidad, pendiente">Est</button> <button type="button" class="uh-dependency-code met" tabindex="-1" data-dependency-code="950701" title="Álgebra y Geometría Analítica (950701)" aria-label="AGA, Álgebra y Geometría Analítica, cumplida">AGA</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950702" title="Análisis Matemático I (950702)" aria-label="AM1, Análisis Matemático I, pendiente">AM1</button></div></div>
+	</div>
 					
 					
-					<div class="course level-5 hidden" style="background-color:#7e7e7e;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								Firmada [950290] <br>Aprobada [950225] <br>Aprobada [950227] <br>Aprobada [950230] <br>Aprobada [950244] 
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950241] Construcción de Carreteras<br>Aprobada [950290] 
-							</span>
-						</span>
-						<div class="text-small">[950241] </div>
-						<div class="text-medium">Construcción de Carreteras<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950241" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-5 hidden" data-course-code="950241" style="background-color:#7e7e7e;color:#000000">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950241">[950241]</span> <span class="status">Bloqueada</span></div></div>
+		<div class="text-medium">Construcción de Carreteras<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950241" target="_blank" aria-label="Resultados de encuestas de Construcción de Carreteras">↗</a></div>
+		<div class="uh-dependency-list" title="Para rendir el final: aprobadas VC1"><div>Regularizadas: <button type="button" class="uh-dependency-code" tabindex="0" data-dependency-code="950290" title="(950290)" aria-label="VC1, pendiente">VC1</button></div><div>Aprobadas: <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950225" title="(950225)" aria-label="HGA, pendiente">HGA</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950227" title="(950227)" aria-label="TC, pendiente">TC</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950230" title="(950230)" aria-label="Gtecnia, pendiente">Gtecnia</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950244" title="(950244)" aria-label="TH, pendiente">TH</button></div></div>
+	</div>
 					
 					
-					<div class="course level-5 hidden" style="background-color:#7e7e7e;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								Firmada [950229] <br>Firmada [950230] <br>Aprobada [950225] 
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950248] Geología Aplicada<br>Aprobada [950229] <br>Aprobada [950230] 
-							</span>
-						</span>
-						<div class="text-small">[950248] </div>
-						<div class="text-medium">Geología Aplicada<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950248" target="_blank">↗</a></div>
-					</div>
+					<div class="course level-5 hidden" data-course-code="950248" style="background-color:#7e7e7e;color:#000000">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950248">[950248]</span> <span class="status">Bloqueada</span></div></div>
+		<div class="text-medium">Geología Aplicada<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950248" target="_blank" aria-label="Resultados de encuestas de Geología Aplicada">↗</a></div>
+		<div class="uh-dependency-list" title="Para rendir el final: aprobadas EH, Gtecnia"><div>Regularizadas: <button type="button" class="uh-dependency-code" tabindex="0" data-dependency-code="950229" title="(950229)" aria-label="EH, pendiente">EH</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950230" title="(950230)" aria-label="Gtecnia, pendiente">Gtecnia</button></div><div>Aprobadas: <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950225" title="(950225)" aria-label="HGA, pendiente">HGA</button></div></div>
+	</div>
 					
 					
-					<div class="course level-5 hidden" style="background-color:#7e7e7e;color:#000000">
-						<span class="dependency-info" tabindex="0" style="float: right;">
-							<i class="icon-info-sign"></i>
-							<span class="dependency-tooltip">
-								<u>Para cursar</u>:<br>
-								Firmada [950229] <br>Firmada [950244] <br>Aprobada [950227] 
-								<br><br>
-								<u>Para rendir final</u>:<br>
-								Firmada [950249] Prefabricación<br>Aprobada [950229] <br>Aprobada [950244] 
-							</span>
-						</span>
-						<div class="text-small">[950249] </div>
-						<div class="text-medium">Prefabricación<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950249" target="_blank">↗</a></div>
-					</div></td></tr>
-				</tbody>
-			</table>
-		</div>"
+					<div class="course level-5 hidden" data-course-code="950249" style="background-color:#7e7e7e;color:#000000">
+		<div class="top"><div class="text-small"><span class="label" title="Código 950249">[950249]</span> <span class="status">Bloqueada</span></div></div>
+		<div class="text-medium">Prefabricación<a class="no-ajax" href="/autogestion/grado/?customPage=Buscar%20cursos&amp;courseCode=950249" target="_blank" aria-label="Resultados de encuestas de Prefabricación">↗</a></div>
+		<div class="uh-dependency-list" title="Para rendir el final: aprobadas EH, TH"><div>Regularizadas: <button type="button" class="uh-dependency-code" tabindex="0" data-dependency-code="950229" title="(950229)" aria-label="EH, pendiente">EH</button> <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950244" title="(950244)" aria-label="TH, pendiente">TH</button></div><div>Aprobadas: <button type="button" class="uh-dependency-code" tabindex="-1" data-dependency-code="950227" title="(950227)" aria-label="TC, pendiente">TC</button></div></div>
+	</div></td></tr>
+			</tbody>
+		</table>
+	</div></div>"
 `;

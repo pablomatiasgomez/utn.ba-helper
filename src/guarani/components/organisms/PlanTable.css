@@ -1,0 +1,33 @@
+/* The extra space on the sides is for the outline of the cards, and it does not move the table. */
+.utnba-helper .uh-plan-table {
+    margin: 0 -7px;
+    padding: 0 3px 7px;
+    overflow-x: auto;
+}
+
+.utnba-helper .uh-plan-table .plan-tracking {
+    width: 100%;
+    min-width: 1020px;
+    border: 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.utnba-helper .uh-plan-table .plan-tracking tr:first-child > th {
+    border: 0;
+    padding: 6px 4px;
+    background: none;
+    color: #1c1c1c;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    text-shadow: none;
+}
+
+.utnba-helper .uh-plan-table .plan-tracking tr > td,
+.utnba-helper .uh-plan-table .plan-tracking tr:hover > td {
+    border: 0;
+    padding: 6px 4px;
+    background: none;
+    vertical-align: top;
+}

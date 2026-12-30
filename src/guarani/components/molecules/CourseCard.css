@@ -1,0 +1,41 @@
+.utnba-helper .plan-tracking .course {
+    position: relative;
+    box-sizing: border-box;
+    margin: 0 0 6px;
+    border: 0;
+    border-radius: 4px;
+    padding: 7px 9px 8px;
+    line-height: 1.4;
+    text-align: left;
+    transition: background-color 0.25s, opacity 0.15s;
+}
+
+.utnba-helper .plan-tracking .course .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 24px;
+}
+
+.utnba-helper .plan-tracking .course .text-small {
+    font-size: 11px;
+    text-align: left;
+}
+
+.utnba-helper .plan-tracking .course .text-medium {
+    margin: 4px 0 6px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: left;
+    overflow-wrap: break-word;
+}
+
+.utnba-helper .plan-tracking .course .text-medium a {
+    margin-left: 4px;
+    color: inherit;
+    font-size: 12px;
+    font-weight: normal;
+    text-decoration: none;
+}

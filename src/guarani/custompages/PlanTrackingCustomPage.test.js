@@ -63,8 +63,7 @@ describe('PlanTrackingCustomPage', () => {
 	});
 
 	const courseStatus = courseCode => {
-		let course = Array.from(container.querySelectorAll(".course")).find(div => div.querySelector(".text-small").textContent.startsWith(`[${courseCode}]`));
-		return course.querySelector(".text-small").textContent.replace(`[${courseCode}]`, "").replace(" - ", "").trim();
+		return container.querySelector(`.course[data-course-code="${courseCode}"] .status`).textContent.trim();
 	};
 
 	it('renders the page', () => {
@@ -106,24 +105,66 @@ describe('PlanTrackingCustomPage', () => {
 		expect(courseStatus("951601")).toBe("Puede cursar"); // Abandoned, no requirements to register
 		expect(courseStatus("950703")).toBe("Firmada"); // Missing 950702 passed to take the final
 		expect(courseStatus("950704")).toBe("Puede cursar"); // Requires 950701 and 950702 signed
-		expect(courseStatus("950231")).toBe(""); // Missing requirements
+		expect(courseStatus("950231")).toBe("Bloqueada"); // Missing requirements
 	});
 
 	it('sorts each level by status', () => {
-		let level1 = Array.from(container.querySelectorAll(".plan-tracking td")[0].querySelectorAll(".course .text-small")).map(div => div.textContent.slice(1, 7));
+		let level1 = Array.from(container.querySelectorAll(".plan-tracking td")[0].querySelectorAll(".course")).map(div => div.dataset.courseCode);
 		expect(level1).toEqual(["950220", "950605", "950701", "951604", "950299", "950702", "951407", "951601"]);
 	});
 
-	it('strikes through the requirements that are met', () => {
-		let tooltip = Array.from(container.querySelectorAll(".course")).find(div => div.textContent.includes("[950703]")).querySelector(".dependency-tooltip");
-		let struck = Array.from(tooltip.querySelectorAll("s")).map(s => s.textContent);
-		expect(struck).toEqual([
-			"Firmada [950701] Álgebra y Geometría Analítica",
-			"Firmada [950702] Análisis Matemático I",
-			"Firmada [950703] Análisis Matemático II",
-			"Aprobada [950701] Álgebra y Geometría Analítica",
+	const getCourse = courseCode => container.querySelector(`.course[data-course-code="${courseCode}"]`);
+	const getCode = (courseCode, dependencyCode) => getCourse(courseCode).querySelector(`[data-dependency-code="${dependencyCode}"]`);
+
+	it('shows the required courses, and strikes through the ones that are met', () => {
+		let dependencies = getCourse("950703").querySelector(".uh-dependency-list");
+		expect(Array.from(dependencies.children).map(row => row.textContent)).toEqual([
+			"Aprobadas para el final: AGA AM1",
 		]);
-		expect(tooltip.textContent).toContain("Aprobada [950702] Análisis Matemático I");
+		let met = Array.from(dependencies.querySelectorAll(".met")).map(code => code.getAttribute("aria-label"));
+		expect(met).toEqual([
+			"AGA, Álgebra y Geometría Analítica, cumplida",
+		]);
+		expect(dependencies.querySelector(".uh-dependency-code:not(.met)").getAttribute("aria-label")).toBe("AM1, Análisis Matemático I, pendiente");
+		expect(getCourse("950220").querySelector(".uh-dependency-list")).toBeNull();
+		expect(getCourse("950703").querySelector(".label").textContent).toBe("[AM2]");
+
+		// Before taking it, what matters is what you need to take it. The rest is one hover away.
+		let toRegister = getCourse("950704").querySelector(".uh-dependency-list");
+		expect(toRegister.textContent).toBe("Regularizadas: AGA AM1");
+		expect(toRegister.title).toContain("Para rendir el final: ");
+	});
+
+	it('highlights the required course while its code is hovered', () => {
+				getCode("950703", "950701").dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
+		expect(container.classList.contains("highlighting-dependency")).toBe(true);
+		expect(Array.from(container.querySelectorAll(".dependency-target"))).toEqual([getCourse("950701")]);
+		expect(Array.from(container.querySelectorAll(".dependency-source"))).toEqual([getCourse("950703")]);
+
+		getCourse("950220").dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
+		expect(container.classList.contains("highlighting-dependency")).toBe(false);
+		expect(container.querySelector(".dependency-target, .dependency-source")).toBeNull();
+	});
+
+	it('moves between the codes of a course with the arrow keys', () => {
+		let [first, second] = getCourse("950703").querySelectorAll(".uh-dependency-code");
+		first.focus();
+		expect([first.tabIndex, second.tabIndex]).toEqual([0, -1]);
+		expect(getCourse("950701").classList.contains("dependency-target")).toBe(true);
+		first.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowRight", bubbles: true, cancelable: true}));
+		expect(document.activeElement).toBe(second);
+		expect([first.tabIndex, second.tabIndex]).toEqual([-1, 0]);
+		expect(getCourse("950702").classList.contains("dependency-target")).toBe(true);
+		second.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true, cancelable: true}));
+		expect(container.querySelector(".dependency-target")).toBeNull();
+	});
+
+	it('scrolls to the required course when clicking its code', () => {
+		let scrollIntoView = jest.fn();
+		getCourse("950701").scrollIntoView = scrollIntoView;
+		getCode("950703", "950701").click();
+		expect(scrollIntoView).toHaveBeenCalledTimes(1);
+		expect(getCourse("950701").classList.contains("dependency-target")).toBe(true);
 	});
 
 	it('hides the electives that are not started until clicking "Mostrar todas"', () => {
