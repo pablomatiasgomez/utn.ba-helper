@@ -10,6 +10,8 @@ import {Store} from './Store.js';
 import {PagesDataParser} from './PagesDataParser.js';
 
 (function () {
+	// Survey urls always have a token (e.g. /?ai=kolla||40000112&tm=1&h=53&t=TOKEN), without it Kolla shows its login page.
+	if (!new URLSearchParams(window.location.search).has("t")) return;
 	// Skip Kolla's own error page (e.g. when it fails to connect to its DB), there is no survey in it.
 	if (document.title.trim() === "Error en la operación") return;
 
@@ -28,7 +30,7 @@ import {PagesDataParser} from './PagesDataParser.js';
 		log.message("Entering kolla survey", 'info', {attributes: {location_href: location.href}});
 
 		let finishButton = document.getElementById("btn-finalizar");
-		if (!finishButton) throw new Error(`Couldn't find btn-finalizar in kolla page. HTML: ${document.documentElement.outerHTML}`);
+		if (!finishButton) throw new Error(`Couldn't find btn-finalizar in kolla page. Title: ${document.title}. Url: ${location.href}`);
 		finishButton.addEventListener("mousedown", () => {
 			utils.runAsync("surveyFinished", async function surveyFinished() {
 				let hashedStudentId = await store.readHashedStudentIdFromStore();

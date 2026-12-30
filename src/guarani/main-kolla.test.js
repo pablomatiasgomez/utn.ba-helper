@@ -8,7 +8,10 @@ jest.unstable_mockModule('../Embrace.js', () => ({initializeEmbrace}));
  * main-kolla.js runs when imported (it is a content script), using the current document.
  */
 describe('main-kolla startup', () => {
-	let loadMainKolla = async html => {
+	const SURVEY_URL = "/?ai=kolla||40000112&tm=1&h=53&t=TOKEN";
+
+	let loadMainKolla = async (html, url = SURVEY_URL) => {
+		window.history.replaceState(null, "", url);
 		document.documentElement.innerHTML = html;
 		await import('./main-kolla.js');
 		await new Promise(resolve => setTimeout(resolve, 0)); // Let runAsync finish.
@@ -38,13 +41,21 @@ describe('main-kolla startup', () => {
 		expect(getLoggedErrors()).toEqual([]);
 	});
 
-	it('logs an error with the HTML in an unknown page without the finish button', async () => {
+	it('does nothing in the login page, which does not have a survey token in the url', async () => {
+		await loadMainKolla(`<head><title>Kolla - Autentificación de Usuarios</title></head><body></body>`, "/");
+		expect(initializeEmbrace).not.toHaveBeenCalled();
+		expect(getLoggedErrors()).toEqual([]);
+	});
+
+	it('logs an error with the title and url, but not the HTML, in an unknown page without the finish button', async () => {
 		await loadMainKolla(`<head><title>Otra página</title></head><body><p>Something unknown</p></body>`);
 		let errors = getLoggedErrors();
 		expect(errors.length).toBe(1);
 		expect(errors[0].method).toBe("mainKolla");
 		expect(errors[0].message).toContain("Couldn't find btn-finalizar in kolla page");
-		expect(errors[0].message).toContain("Something unknown");
+		expect(errors[0].message).toContain("Title: Otra página.");
+		expect(errors[0].message).toContain(`Url: ${window.location.origin}${SURVEY_URL}`);
+		expect(errors[0].message).not.toContain("Something unknown");
 	});
 
 	it('subscribes to the finish button in a pending survey', async () => {
